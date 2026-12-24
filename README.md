@@ -26,10 +26,11 @@ kARA AI is a voice and screen agent for Mac, Windows and Linux (Windows and Linu
 
 > **Security:** the only official downloads are the release assets at [https://github.com/teambugbusters00/kARA-AI/releases](https://github.com/teambugbusters00/kARA-AI/releases) and the one-line installer from [https://teambugbusters00.github.io/kARA-AI](https://teambugbusters00.github.io/kARA-AI/) (the `install.sh` command below) or [kARA AI.run](https://kARA AI.run). Check each download against the release's `SHA256SUMS` before you install it. Copies of this README elsewhere may point to other files: report a look-alike repo or site in [an issue](https://github.com/teambugbusters00/kARA-AI/issues).
 
-Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/teambugbusters00/kARA-AI/releases/latest).
+Version 0.3.1 ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (unsigned preview) and a Linux AppImage are on the [releases page](https://github.com/teambugbusters00/kARA-AI/releases/latest). Download Windows below:
 
 <p>
   <a href="https://github.com/teambugbusters00/kARA-AI/releases/latest/download/kARA AI-macOS.dmg"><img src="https://img.shields.io/badge/Download-kARA AI%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download kARA AI for macOS (DMG)"></a>
+  <a href="https://github.com/teambugbusters00/kARA-AI/releases/latest/download/kARA AI-Windows.msi"><img src="https://img.shields.io/badge/Download-kARA AI%20for%20Windows-black?style=for-the-badge&logo=windows" alt="Download kARA AI for Windows (MSI)"></a>
 </p>
 
 <p align="center">
