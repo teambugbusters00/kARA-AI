@@ -1,4 +1,4 @@
-//! The deny patterns stay linear on adversarial input in the Rust engine
+﻿//! The deny patterns stay linear on adversarial input in the Rust engine
 //! (review of #321). Same list and rules as
 //! tests/test_gate_backtracking.py: every prefix with every unit of
 //! fixtures/backtracking.json, repeated n times and to the 2,000-character
@@ -10,8 +10,8 @@ use std::path::PathBuf;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use freefall_gate::agent::{agent_search, starts_freefall_agent};
-use freefall_gate::deny::{deny_text, normalize_for_deny, windows_asks, windows_deny_text};
+use kARA AI_gate::agent::{agent_search, starts_kARA AI_agent};
+use kARA AI_gate::deny::{deny_text, normalize_for_deny, windows_asks, windows_deny_text};
 use serde_json::Value;
 
 /// Below this a timing is mostly noise, so growth is not judged on it.
@@ -24,7 +24,7 @@ const CAP_MS: f64 = 15.0;
 const ABORT_MS: f64 = 500.0;
 
 /// A check: Python deny_text after normalize_for_deny, windows_deny, or the
-/// typed Freefall agent rule.
+/// typed kARA AI agent rule.
 type Check = fn(&str) -> bool;
 
 fn ms(check: Check, text: &str, runs: usize) -> f64 {
@@ -89,9 +89,9 @@ fn deny(t: &str) -> bool {
     deny_text(&normalize_for_deny(t))
 }
 
-/// The typed Freefall agent rule (agent.rs): denies or asks, or neither.
+/// The typed kARA AI agent rule (agent.rs): denies or asks, or neither.
 fn agent(t: &str) -> bool {
-    starts_freefall_agent(t).is_some()
+    starts_kARA AI_agent(t).is_some()
 }
 
 #[test]
@@ -198,11 +198,12 @@ fn no_adversarial_repeat_reaches_the_backtrack_limit() {
         for unit in data["units"].as_array().unwrap() {
             let t = whole(prefix.as_str().unwrap(), unit.as_str().unwrap(), cap);
             assert!(
-                freefall_gate::deny::deny_search(&normalize_for_deny(&t)).is_ok(),
+                kARA AI_gate::deny::deny_search(&normalize_for_deny(&t)).is_ok(),
                 "deny {t:?}"
             );
-            assert!(freefall_gate::deny::windows_search(&t).is_ok(), "windows {t:?}");
+            assert!(kARA AI_gate::deny::windows_search(&t).is_ok(), "windows {t:?}");
             assert!(agent_search(&t).is_ok(), "agent {t:?}");
         }
     }
 }
+

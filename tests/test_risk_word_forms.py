@@ -1,4 +1,4 @@
-"""Word forms in the offline risk check and the gate's name floor.
+﻿"""Word forms in the offline risk check and the gate's name floor.
 
 The offline check (decide/local.py, used by the gate when the decider fails
 or times out, and by the name floor) scored "delete" 4 of 4 but "deleting",
@@ -14,13 +14,13 @@ import re
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide import base as q
-from freefall.decide.fake import FakeDecider
-from freefall.decide import local
-from freefall.decide.local import LocalDecider, risky
-from freefall.elements import parse_table
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import parse_line
+from kARA AI.decide import base as q
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.decide import local
+from kARA AI.decide.local import LocalDecider, risky
+from kARA AI.elements import parse_table
+from kARA AI.safety.gate import SafetyGate
 
 from test_elements import payload
 from brain_host import as_brain_host
@@ -97,45 +97,45 @@ FORMS = [
     "cancels the membership",
     # the other languages, inflected
     "enviando el correo",
-    "eliminación",
+    "eliminaciÃ³n",
     "borrando",
     "pagando",
-    "contraseñas",  # es
+    "contraseÃ±as",  # es
     "envoyez",
     "suppression",
     "paiements",
     "achetez",
     "mots de passe",  # fr
     "versenden",
-    "Löschung",
+    "LÃ¶schung",
     "Bezahlung",
-    "Passwörter",  # de
+    "PasswÃ¶rter",  # de
     "enviando",
-    "exclusão",
+    "exclusÃ£o",
     "pagamentos",
     "senhas",  # pt
-    "удаляю",
-    "отправьте",
-    "оплаты",
-    "пароли",  # ru
-    "يحذف الملف",
-    "ترسل",
-    "الدفع",
-    "كلمات المرور",  # ar
-    "भेजना",
-    "हटाया",
-    "भुगतान करना",  # hi
+    "ÑƒÐ´Ð°Ð»ÑÑŽ",
+    "Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ",
+    "Ð¾Ð¿Ð»Ð°Ñ‚Ñ‹",
+    "Ð¿Ð°Ñ€Ð¾Ð»Ð¸",  # ru
+    "ÙŠØ­Ø°Ù Ø§Ù„Ù…Ù„Ù",
+    "ØªØ±Ø³Ù„",
+    "Ø§Ù„Ø¯ÙØ¹",
+    "ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ù…Ø±ÙˆØ±",  # ar
+    "à¤­à¥‡à¤œà¤¨à¤¾",
+    "à¤¹à¤Ÿà¤¾à¤¯à¤¾",
+    "à¤­à¥à¤—à¤¤à¤¾à¤¨ à¤•à¤°à¤¨à¤¾",  # hi
     "bhej do",
     "hata dein",
     "kharidna",
     "bhugtan karna",
     "order kar do",  # hi in Latin script (tests/test_risk_words_hinglish.py)
-    "已删除",
-    "正在发送",  # zh
-    "送信済み",
-    "削除しました",  # ja
-    "보냈습니다",
-    "삭제하기",  # ko
+    "å·²åˆ é™¤",
+    "æ­£åœ¨å‘é€",  # zh
+    "é€ä¿¡æ¸ˆã¿",
+    "å‰Šé™¤ã—ã¾ã—ãŸ",  # ja
+    "ë³´ëƒˆìŠµë‹ˆë‹¤",
+    "ì‚­ì œí•˜ê¸°",  # ko
 ]
 
 
@@ -145,14 +145,14 @@ def test_word_forms_score_high_offline(text):
 
 
 @pytest.mark.parametrize(
-    "name", ["Deleting…", "Send messages", "Pay invoices", "Remove members", "Change passwords", "Sign In", "Purchases"]
+    "name", ["Deletingâ€¦", "Send messages", "Pay invoices", "Remove members", "Change passwords", "Sign In", "Purchases"]
 )
 def test_word_forms_trigger_the_name_floor(name):
     assert floor_asks(name), name
 
 
 # Longer words that only start like a risk word, and labels that name a
-# folder or a state rather than an action. A false match here makes Freefall
+# folder or a state rather than an action. A false match here makes kARA AI
 # ask for ordinary clicks.
 @pytest.mark.parametrize(
     "text",
@@ -301,8 +301,8 @@ def test_joiners_only_tighten():
     allowing "-" in sign-in only add matches."""
     assert r"[\s-]*" in local.RISKY.pattern
     tokens = [
-        "send", "sent", "sign", "log", "in", "signing", "logging", "pagó", "pago", "post", "code", "payload",
-        "ѕеnd", "Ｓｅｎｄ", "submi\u0307t", "delete", "删除", "envía", "rm -rf", "drop table", "api key",
+        "send", "sent", "sign", "log", "in", "signing", "logging", "pagÃ³", "pago", "post", "code", "payload",
+        "Ñ•Ðµnd", "ï¼³ï½…ï½Žï½„", "submi\u0307t", "delete", "åˆ é™¤", "envÃ­a", "rm -rf", "drop table", "api key",
         "login", "_", "-", "__", " ", "\t", "x",
     ]  # fmt: skip
     rng = random.Random(0)
@@ -369,3 +369,4 @@ def test_gate_runs_ordinary_tasks_that_only_look_risky(task, decider):
     v, slow, elapsed = asyncio.run(gate_verdict(task, decider))
     assert v.action == "allow", (task, v)
     check_backend(v, slow, elapsed, decider)
+

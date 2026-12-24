@@ -1,4 +1,4 @@
-"""Issue #328: a terminal confirmation never reads keys that were waiting
+﻿"""Issue #328: a terminal confirmation never reads keys that were waiting
 before it opened. A `y` and Return typed into the terminal earlier (the agent
 typing while the terminal was in front, or the user typing ahead) must not
 approve the next prompt. Keys typed after the prompt opens still answer it,
@@ -19,10 +19,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import cli
-from freefall.commands import parse_line
-from freefall.safety import terminal, terminal_confirm
-from freefall.safety.gate import Verdict
+from kARA AI import cli
+from kARA AI.commands import parse_line
+from kARA AI.safety import terminal, terminal_confirm
+from kARA AI.safety.gate import Verdict
 
 posix_only = pytest.mark.skipif(sys.platform == "win32", reason="pseudo-terminals are POSIX")
 
@@ -183,3 +183,4 @@ def test_the_live_prompt_still_takes_live_typed_after_it(tty, monkeypatch):
     assert cli.main(["run", "--provider", "ollama:test", "--live", "--text", "hi"]) == 0
     reader.join(5)
     start.assert_awaited_once()
+

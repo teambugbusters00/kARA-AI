@@ -1,8 +1,8 @@
-import Foundation
+﻿import Foundation
 
 /// A small local memory of the user's recent tasks and stated preferences.
 ///
-/// Stored only in `~/.freefall/memory.json` (folder 0700, file 0600). It
+/// Stored only in `~/.kARA AI/memory.json` (folder 0700, file 0600). It
 /// leaves the Mac only inside the planner prompt sent to the model the user
 /// chose (`memory.set`, PROTOCOL.md). Viewable and clearable in Settings.
 public final class MemoryStore {
@@ -34,7 +34,7 @@ public final class MemoryStore {
     public private(set) var contents = Contents()
 
     public static var defaultDirectory: URL {
-        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".freefall")
+        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".kARA AI")
     }
 
     public init(directory: URL = MemoryStore.defaultDirectory) {
@@ -162,3 +162,4 @@ extension JSONDecoder {
         return d
     }
 }
+

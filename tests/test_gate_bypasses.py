@@ -1,4 +1,4 @@
-"""Bypasses of the safety gate's name floor found in review of #69, worst
+﻿"""Bypasses of the safety gate's name floor found in review of #69, worst
 first, each replayed with the fake planner writing the lines a model could
 write and a fake decider scoring every action low (0.1), as the live decider
 did for the delete that went through. No real model is called.
@@ -20,11 +20,11 @@ import json
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 from test_elements import client, payload
@@ -50,9 +50,9 @@ async def replay(monkeypatch, elements, script, task="Tidy up.", focus=None, mod
     """Run `task`; the fake planner writes `script`, every risk question
     scores 0.1, and the client reports `focus` as its ax_focus. Returns the
     lines the client ran and the confirmation summaries, refusing each one."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
     planner = FakeProvider(script=[script])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     as_brain_host(monkeypatch, platform)
     async with client(decider="fake", mode=mode, platform=platform) as (ws, s):
@@ -161,14 +161,14 @@ def test_windows_send_shortcuts_confirm_by_rule(monkeypatch):
 
 
 # ------------------------------------------------ 3. Second-step dialogs
-DIALOG = "Delete “Report 12”? This cannot be undone."
+DIALOG = "Delete â€œReport 12â€? This cannot be undone."
 OK = el(5, "AXButton", "OK", 40, 50, dialog=DIALOG)
 CANCEL = el(6, "AXButton", "Cancel", 70, 50, dialog=DIALOG)
 
 
 def test_ok_in_a_delete_dialog_asks(monkeypatch):
     ran, asked = run(monkeypatch, [REPORT, OK, CANCEL], 'press #5\ndone "deleted"\n')
-    assert asked == ['press #5 (button "OK" in dialog "Delete “Report 12”? This cannot be undone.")']
+    assert asked == ['press #5 (button "OK" in dialog "Delete â€œReport 12â€? This cannot be undone.")']
     assert "press #5" not in ran
 
 
@@ -191,46 +191,46 @@ def test_the_decider_sees_the_dialog_text():
         await SafetyGate(d, platform="macos").check(parse_line("press #5", elements=t), None, "Task: x")
         return d.calls[0]["text"]
 
-    assert 'Target element (untrusted app text): button "OK" in dialog "Delete “Report 12”?' in asyncio.run(go())
+    assert 'Target element (untrusted app text): button "OK" in dialog "Delete â€œReport 12â€?' in asyncio.run(go())
 
 
 # ------------------------------------------------ 4. Other languages
 @pytest.mark.parametrize(
     "name",
     [
-        "حذف",
-        "إرسال",
-        "دفع",
-        "شراء",
-        "تسجيل الدخول",  # ar
-        "हटाएं",
-        "भेजें",
-        "भुगतान करें",
-        "सबमिट करें",  # hi
+        "Ø­Ø°Ù",
+        "Ø¥Ø±Ø³Ø§Ù„",
+        "Ø¯ÙØ¹",
+        "Ø´Ø±Ø§Ø¡",
+        "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„",  # ar
+        "à¤¹à¤Ÿà¤¾à¤à¤‚",
+        "à¤­à¥‡à¤œà¥‡à¤‚",
+        "à¤­à¥à¤—à¤¤à¤¾à¤¨ à¤•à¤°à¥‡à¤‚",
+        "à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤•à¤°à¥‡à¤‚",  # hi
         "Bhejein",
         "Hata dein",
         "Bhugtan karein",  # hi in Latin script
-        "删除",
-        "发送",
-        "提交",
-        "登录",  # zh
-        "削除",
-        "送信",
-        "ログイン",  # ja
-        "삭제",
-        "보내기",
-        "제출",
-        "로그인",  # ko
-        "Удалить",
-        "Отправить",
-        "Войти",  # ru
+        "åˆ é™¤",
+        "å‘é€",
+        "æäº¤",
+        "ç™»å½•",  # zh
+        "å‰Šé™¤",
+        "é€ä¿¡",
+        "ãƒ­ã‚°ã‚¤ãƒ³",  # ja
+        "ì‚­ì œ",
+        "ë³´ë‚´ê¸°",
+        "ì œì¶œ",
+        "ë¡œê·¸ì¸",  # ko
+        "Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ",
+        "ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ",
+        "Ð’Ð¾Ð¹Ñ‚Ð¸",  # ru
         "Supprimer",
         "Envoyer",
         "Se connecter",  # fr
         "Eliminar",
         "Enviar",
-        "Iniciar sesión",  # es
-        "Löschen",
+        "Iniciar sesiÃ³n",  # es
+        "LÃ¶schen",
         "Senden",
         "Anmelden",  # de
     ],
@@ -243,9 +243,9 @@ def test_risky_names_in_other_languages_ask(name):
 
 def test_an_arabic_delete_button_asks_in_a_replay(monkeypatch):
     ran, asked = run(
-        monkeypatch, [REPORT, el(7, "AXButton", "حذف", 60, 70)], 'press #2\npress #7\ndone "تم"\n', task="احذف التقرير"
+        monkeypatch, [REPORT, el(7, "AXButton", "Ø­Ø°Ù", 60, 70)], 'press #2\npress #7\ndone "ØªÙ…"\n', task="Ø§Ø­Ø°Ù Ø§Ù„ØªÙ‚Ø±ÙŠØ±"
     )
-    assert asked == ['press #7 (button "حذف")'] and "press #7" not in ran
+    assert asked == ['press #7 (button "Ø­Ø°Ù")'] and "press #7" not in ran
 
 
 # ------------------------------------------------ 5. Unnamed elements
@@ -262,7 +262,7 @@ def test_an_unnamed_button_falls_back_to_its_named_ancestor(monkeypatch):
 
 
 def test_an_id_counts_when_the_title_is_an_icon():
-    t = parse_table(payload(el(10, "AXButton", "🗑", 2, 2, id="delete-button")))
+    t = parse_table(payload(el(10, "AXButton", "ðŸ—‘", 2, 2, id="delete-button")))
     v = asyncio.run(SafetyGate(FakeDecider({"risk": 0}), platform="macos").check(parse_line("press #10", elements=t)))
     assert v.action == "confirm"
 
@@ -300,3 +300,4 @@ def test_cancel_alone_is_not_risky():
     t = parse_table(payload(el(12, "AXButton", "Cancel", 2, 2)))
     v = asyncio.run(SafetyGate(FakeDecider({"risk": 0}), platform="macos").check(parse_line("press #12", elements=t)))
     assert v.action == "allow"
+

@@ -1,22 +1,22 @@
-from codecs import BOM_UTF8
+﻿from codecs import BOM_UTF8
 
 import pytest
 
-from freefall.cli import main
-from freefall.telemetry import read_run
+from kARA AI.cli import main
+from kARA AI.telemetry import read_run
 
 
 def test_replay_accepts_powershell_utf8_without_changing_event_text(tmp_path, capsys):
     path = tmp_path / "resaved.jsonl"
     log = (
-        '{"type":"session","provider":"fake:demo"}\r\n{"type":"run_done","t":1,"status":"done","summary":"café\ufeff!"}'
+        '{"type":"session","provider":"fake:demo"}\r\n{"type":"run_done","t":1,"status":"done","summary":"cafÃ©\ufeff!"}'
     )
     for prefix in (b"", BOM_UTF8):
         path.write_bytes(prefix + log.encode())
-        assert read_run(path)[1]["summary"] == "café\ufeff!"
+        assert read_run(path)[1]["summary"] == "cafÃ©\ufeff!"
         assert main(["replay", str(path)]) == 0
         captured = capsys.readouterr()
-        assert "done: café\ufeff!" in captured.out
+        assert "done: cafÃ©\ufeff!" in captured.out
         assert not captured.err
 
 
@@ -35,3 +35,4 @@ def test_replay_bom_before_blank_line_preserves_partial_tail_diagnostic(tmp_path
     captured = capsys.readouterr()
     assert "provider=fake:demo" in captured.out
     assert "line 3: invalid UTF-8" in captured.err and "showing complete records only" in captured.err
+

@@ -1,4 +1,4 @@
-//! End to end on a real Windows desktop (the windows-latest runner): the real
+﻿//! End to end on a real Windows desktop (the windows-latest runner): the real
 //! backends against the Win32 fixture app and the real brain with a scripted
 //! fake model. Private mode, background mode: the client reads the fixture's
 //! UI Automation tree, the scripted planner types into the Name field and
@@ -6,8 +6,8 @@
 //! Also: a full-screen frame, and the hooks seeing Esc twice.
 //!
 //! These inject input and capture the screen, so they only run when
-//! FREEFALL_WINDOWS_E2E=1 (CI sets it); elsewhere they return at once. With
-//! it set, the Private-mode test needs FREEFALL_PYTHON pointing at a Python
+//! kARA AI_WINDOWS_E2E=1 (CI sets it); elsewhere they return at once. With
+//! it set, the Private-mode test needs kARA AI_PYTHON pointing at a Python
 //! with the brain installed, and fails without it rather than skipping.
 #![cfg(windows)]
 
@@ -19,19 +19,19 @@ use std::rc::Rc;
 use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
-use freefall_client_core::backend::{Accessibility, AxAction, Capture, Frame};
-use freefall_client_core::privacy::{self, AxNode, CapturePlan, CaptureScope, TargetBinding, WindowInfo};
-use freefall_client_core::protocol::{AxElement, BrainEvent, DisplayInfo, Mode};
-use freefall_client_core::safety::{Decision, InputArbiter};
-use freefall_client_core::transport::WsTransport;
-use freefall_client_core::{Client, ClientConfig};
-use freefall_windows::{CLIENT_NAME, win};
+use kARA AI_client_core::backend::{Accessibility, AxAction, Capture, Frame};
+use kARA AI_client_core::privacy::{self, AxNode, CapturePlan, CaptureScope, TargetBinding, WindowInfo};
+use kARA AI_client_core::protocol::{AxElement, BrainEvent, DisplayInfo, Mode};
+use kARA AI_client_core::safety::{Decision, InputArbiter};
+use kARA AI_client_core::transport::WsTransport;
+use kARA AI_client_core::{Client, ClientConfig};
+use kARA AI_windows::{CLIENT_NAME, win};
 
 const SECRET: &str = "fixture-secret-7f3a";
 
 fn enabled() -> bool {
-    if std::env::var("FREEFALL_WINDOWS_E2E").as_deref() != Ok("1") {
-        eprintln!("skipped: set FREEFALL_WINDOWS_E2E=1 on a Windows desktop you can give to the test");
+    if std::env::var("kARA AI_WINDOWS_E2E").as_deref() != Ok("1") {
+        eprintln!("skipped: set kARA AI_WINDOWS_E2E=1 on a Windows desktop you can give to the test");
         return false;
     }
     true
@@ -65,12 +65,12 @@ fn lines(child: &mut Child) -> Receiver<String> {
 }
 
 /// The real brain with the scripted fake model, reading its replies from `script`.
-/// Only called once `enabled()`: with FREEFALL_WINDOWS_E2E=1 a missing
-/// FREEFALL_PYTHON fails the test, so a CI step without it cannot pass by
+/// Only called once `enabled()`: with kARA AI_WINDOWS_E2E=1 a missing
+/// kARA AI_PYTHON fails the test, so a CI step without it cannot pass by
 /// skipping.
 fn brain(script: &PathBuf) -> (Proc, String) {
-    let python = std::env::var("FREEFALL_PYTHON")
-        .expect("FREEFALL_WINDOWS_E2E=1 needs FREEFALL_PYTHON: a Python with the brain installed");
+    let python = std::env::var("kARA AI_PYTHON")
+        .expect("kARA AI_WINDOWS_E2E=1 needs kARA AI_PYTHON: a Python with the brain installed");
     let root = repo();
     let data = root.join(".scratch").join("fake-brain-windows");
     std::fs::create_dir_all(&data).unwrap();
@@ -79,7 +79,7 @@ fn brain(script: &PathBuf) -> (Proc, String) {
         .args(["--provider", "fake:scripted", "--data-dir"])
         .arg(&data)
         .current_dir(&root)
-        .env("FREEFALL_FAKE_SCRIPT_FILE", script)
+        .env("kARA AI_FAKE_SCRIPT_FILE", script)
         .env_remove("OPENAI_API_KEY")
         .env_remove("ANTHROPIC_API_KEY")
         .env_remove("GEMINI_API_KEY")
@@ -108,7 +108,7 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_freefall-fixture"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_kARA AI-fixture"))
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -195,7 +195,7 @@ fn private_background_session_types_and_presses_through_ui_automation() {
 
     let deadline = Instant::now() + Duration::from_secs(10);
     let target = loop {
-        match win::find_target("freefall-fixture") {
+        match win::find_target("kARA AI-fixture") {
             Ok(t) => break t,
             Err(e) if Instant::now() > deadline => panic!("{e}"),
             Err(_) => std::thread::sleep(Duration::from_millis(100)),
@@ -224,7 +224,7 @@ fn private_background_session_types_and_presses_through_ui_automation() {
     cfg.scope = CaptureScope::Private {
         display: 1,
         binding: target,
-        name: "freefall-fixture".into(),
+        name: "kARA AI-fixture".into(),
     };
     assert_eq!(cfg.platform.as_deref(), Some("windows"));
     let t = WsTransport::connect(&url, Duration::from_secs(5)).unwrap();
@@ -259,7 +259,7 @@ fn private_background_session_types_and_presses_through_ui_automation() {
     std::fs::write(
         &script,
         format!(
-            "type #{} \"hello from freefall\"\npress #{}\ndone \"typed and pressed\"\n",
+            "type #{} \"hello from kARA AI\"\npress #{}\ndone \"typed and pressed\"\n",
             field.n.unwrap(),
             button.n.unwrap()
         ),
@@ -298,7 +298,7 @@ fn private_background_session_types_and_presses_through_ui_automation() {
         .out
         .recv_timeout(Duration::from_secs(5))
         .expect("the fixture saw no press");
-    assert_eq!(pressed, "pressed name=hello from freefall");
+    assert_eq!(pressed, "pressed name=hello from kARA AI");
 
     // Privacy: the secret never left the client, nothing else was read.
     let mut seen = Vec::new();
@@ -360,8 +360,8 @@ fn the_hooks_see_the_users_escape_twice_and_ignore_the_agents() {
         std::thread::sleep(Duration::from_millis(50));
     };
     // The agent's own Esc (tagged) twice: ignored.
-    esc(freefall_windows::keys::EXTRA_INFO);
-    esc(freefall_windows::keys::EXTRA_INFO);
+    esc(kARA AI_windows::keys::EXTRA_INFO);
+    esc(kARA AI_windows::keys::EXTRA_INFO);
     std::thread::sleep(Duration::from_millis(200));
     let mut a = InputArbiter::new();
     let decisions: Vec<Decision> = monitor.drain().into_iter().map(|e| a.observe(e, true)).collect();
@@ -382,13 +382,13 @@ fn drive_holds_are_tracked_released_and_kept_on_the_target() {
     if !enabled() {
         return;
     }
-    use freefall_client_core::plan::PlannedEvent;
+    use kARA AI_client_core::plan::PlannedEvent;
     use windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
     win::init().unwrap();
     let fx = fixture();
     let deadline = Instant::now() + Duration::from_secs(10);
     let target = loop {
-        match win::find_target("freefall-fixture") {
+        match win::find_target("kARA AI-fixture") {
             Ok(t) => break t,
             Err(e) if Instant::now() > deadline => panic!("{e}"),
             Err(_) => std::thread::sleep(Duration::from_millis(100)),
@@ -421,7 +421,7 @@ fn drive_holds_are_tracked_released_and_kept_on_the_target() {
     let away = [
         PlannedEvent::MouseMove { x: 5.0, y: 5.0 },
         PlannedEvent::MouseDown {
-            button: freefall_client_core::lines::Button::Left,
+            button: kARA AI_client_core::lines::Button::Left,
         },
     ];
     assert!(
@@ -432,3 +432,4 @@ fn drive_holds_are_tracked_released_and_kept_on_the_target() {
     );
     assert!(b.input.held().is_empty(), "nothing went down");
 }
+

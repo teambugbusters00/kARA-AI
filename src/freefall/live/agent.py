@@ -1,15 +1,15 @@
-"""The always-on live session: one realtime model hears the user and watches
-the screen; its function calls become Freefall line commands.
+﻿"""The always-on live session: one realtime model hears the user and watches
+the screen; its function calls become kARA AI line commands.
 
-    mic PCM ──────────────┐
-    screen frames (≤fps) ─┼─> LiveBackend (Gemini Live / OpenAI Realtime / Qwen)
-                          │         │ tool calls          │ transcripts, audio
-                          │         v                     v
-                          │   act / find / check / say / task   -> client bubble, speaker
-                          │     │      │      │            └─ delegate -> planner loop
-                          │     │      │      └─ Decider (Decisions API)
-                          │     │      └─ Resolver: AX tree -> grounding model
-                          │     └─ Session.live_act -> safety gate -> computer.commands
+    mic PCM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+    screen frames (â‰¤fps) â”€â”¼â”€> LiveBackend (Gemini Live / OpenAI Realtime / Qwen)
+                          â”‚         â”‚ tool calls          â”‚ transcripts, audio
+                          â”‚         v                     v
+                          â”‚   act / find / check / say / task   -> client bubble, speaker
+                          â”‚     â”‚      â”‚      â”‚            â””â”€ delegate -> planner loop
+                          â”‚     â”‚      â”‚      â””â”€ Decider (Decisions API)
+                          â”‚     â”‚      â””â”€ Resolver: AX tree -> grounding model
+                          â”‚     â””â”€ Session.live_act -> safety gate -> computer.commands
 """
 
 from __future__ import annotations
@@ -33,15 +33,15 @@ from ..types import Frame, ToolSpec
 from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
 from .resolve import Found, Resolver
 
-LIVE_PROMPT = f"""You are Freefall, a voice and screen assistant on the user's {"Windows PC" if sys.platform == "win32" else "Mac"}. You hear the user live and see their screen as a video (about one frame per second; the newest frame is the current screen).
+LIVE_PROMPT = f"""You are kARA AI, a voice and screen assistant on the user's {"Windows PC" if sys.platform == "win32" else "Mac"}. You hear the user live and see their screen as a video (about one frame per second; the newest frame is the current screen).
 
 Act with tools as soon as the request is clear, even mid-sentence; harmless steps need no permission. Keep spoken replies to a few words and never read out coordinates.
 
 Tools:
-- act(lines): run Freefall command lines in order, one per item:
+- act(lines): run kARA AI command lines in order, one per item:
     click @"target"    double @"target"    move @"target"    scroll @"target" 0 5
     type "text"        press enter         press {"ctrl" if sys.platform == "win32" else "cmd"}+a       wait 300
-  @"target" is a short description of a visible element ("search field", "Search button", "second result"); Freefall locates it. A ref from find (@t1) also works. Never write pixel coordinates.
+  @"target" is a short description of a visible element ("search field", "Search button", "second result"); kARA AI locates it. A ref from find (@t1) also works. Never write pixel coordinates.
   To fill a field: click @"the field", then type "text", then press enter if it should submit.
 - find(target): check whether an element exists and where; returns a ref like t1.
 - check(question): yes/no question about the current screen, answered by a fast verifier. Use it to confirm an outcome instead of guessing.
@@ -66,7 +66,7 @@ HEARD_STOP = "refused: the user said stop; nothing runs until they ask again"
 TOOLS = [
     ToolSpec(
         "act",
-        'Run Freefall command lines in order (click @"target", type "text", press KEY, scroll, wait). Use @"description" or a find ref instead of coordinates.',
+        'Run kARA AI command lines in order (click @"target", type "text", press KEY, scroll, wait). Use @"description" or a find ref instead of coordinates.',
         {
             "type": "object",
             "properties": {
@@ -119,7 +119,7 @@ TOOLS = [
     ),
 ]
 
-_VERB = re.compile(r"^\s*(?:[-*•>]+\s*|\d+[.)]\s+|`+)?([A-Za-z_]+)\b")
+_VERB = re.compile(r"^\s*(?:[-*â€¢>]+\s*|\d+[.)]\s+|`+)?([A-Za-z_]+)\b")
 REF = re.compile(r'(?:(?<=^)|(?<=[\s(,]))@(?:"([^"]+)"|\'([^\']+)\'|(t\d+)\b)')
 # Lines whose @"target" / @tN become coordinates: pointer actions, and
 # Guide's `point` (it shows a place, never acts), whose target is only the
@@ -545,7 +545,7 @@ class LiveAgent:
             await s.emit("live.activity", who="agent", active=False, interrupted=True)
 
     async def _spoken_stop(self) -> None:
-        """The user's whole utterance was a stop word ("stop", "arrête"...):
+        """The user's whole utterance was a stop word ("stop", "arrÃªte"...):
         stop like Esc twice (tools, a delegated job), drop the agent's queued
         voice, and refuse its tool calls until the user speaks again."""
         s = self.s
@@ -796,7 +796,7 @@ class LiveAgent:
             await asyncio.gather(job, return_exceptions=True)
         d = self.s.describe(self.s.tasks.get(task_id))
         note = (d.get("notes") or [""])[-1]
-        await self.backend.send_text(f"[Freefall note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
+        await self.backend.send_text(f"[kARA AI note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
 
     # ----------------------------------------------------------------- report
     def summary(self) -> dict[str, Any]:
@@ -816,3 +816,4 @@ class LiveAgent:
             "interrupts": m.interrupts,
             "errors": m.errors[-5:],
         }
+

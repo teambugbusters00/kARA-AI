@@ -1,11 +1,11 @@
-import asyncio
+﻿import asyncio
 
 import httpx
 import pytest
 
-from freefall.providers import _http
-from freefall.providers.base import Message, ProviderError
-from freefall.providers.openai_compatible import OpenAICompatibleProvider
+from kARA AI.providers import _http
+from kARA AI.providers.base import Message, ProviderError
+from kARA AI.providers.openai_compatible import OpenAICompatibleProvider
 
 
 def collect(monkeypatch, body: str) -> list[str]:
@@ -59,3 +59,4 @@ def test_single_line_events_without_blank_separators(monkeypatch):
 def test_bad_line_does_not_hide_next_complete_object(monkeypatch):
     body = 'data: not-json\ndata: {"choices": [{"delta": {"content": "ok"}}]}\n\n'
     assert collect(monkeypatch, body) == ["ok"]
+

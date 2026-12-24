@@ -1,4 +1,4 @@
-"""Per-provider coordinate conventions: Gemini points on a 0-1000 grid.
+﻿"""Per-provider coordinate conventions: Gemini points on a 0-1000 grid.
 
 The numbers below are the lines Gemini 3.1 Flash Lite actually wrote in the
 live FixtureApp benchmark, for the search field (center 361 220 in the
@@ -10,12 +10,12 @@ import asyncio
 
 import pytest
 
-from freefall.brain import Brain, BrainConfig, system_prompt
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.commands import (
+from kARA AI.brain import Brain, BrainConfig, system_prompt
+from kARA AI.capture.ring import FrameRing
+from kARA AI.clock import SessionClock
+from kARA AI.act.executor import Executor
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.commands import (
     NORM1000,
     PIXELS,
     Command,
@@ -25,13 +25,13 @@ from freefall.commands import (
     parse_all,
     parse_line,
 )
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.providers import get_provider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers import get_provider
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.safety.killswitch import KillSwitch
+from kARA AI.types import Frame
 from brain_host import as_brain_host
 
 
@@ -212,7 +212,7 @@ def test_prompt_names_the_grid_only_for_grid_models():
 
 def test_prompt_uses_menus_by_keyboard_and_its_keys_parse(monkeypatch):
     from types import SimpleNamespace
-    from freefall import platforms
+    from kARA AI import platforms
 
     monkeypatch.setattr(platforms, "sys", SimpleNamespace(platform="darwin"))
     for space in (PIXELS, NORM1000):
@@ -258,3 +258,4 @@ def test_brain_executes_grid_lines_in_frame_pixels(w, h, line, expected):
     ctx2 = provider.calls[1]["messages"][1].content
     assert f"{line} (ok, simulated)" in ctx2 and expected not in ctx2
     assert "0-1000 grid" in provider.calls[0]["messages"][0].content
+

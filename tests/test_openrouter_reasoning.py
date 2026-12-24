@@ -1,4 +1,4 @@
-"""OpenRouter models whose reasoning cannot be turned off.
+﻿"""OpenRouter models whose reasoning cannot be turned off.
 
 gemini-3.5-flash-lite, gemini-3.8-flash and the Gemini 4 models answer HTTP 400
 "Reasoning is mandatory for this endpoint and cannot be disabled" to the
@@ -16,8 +16,8 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.providers.base import Message, ProviderError
-from freefall.providers.openrouter import REASONING_HEADROOM, OpenRouterProvider
+from kARA AI.providers.base import Message, ProviderError
+from kARA AI.providers.openrouter import REASONING_HEADROOM, OpenRouterProvider
 
 MANDATORY = {"error": {"message": "Reasoning is mandatory for this endpoint and cannot be disabled.", "code": 400}}
 
@@ -46,7 +46,7 @@ def run(provider, replies, max_tokens=600):
             out += chunk
         return out
 
-    with patch("freefall.providers._http.client", return_value=client):
+    with patch("kARA AI.providers._http.client", return_value=client):
         return asyncio.run(go()), seen
 
 
@@ -90,3 +90,4 @@ def test_a_second_refusal_is_raised_not_looped():
 def test_a_500_mentioning_reasoning_is_not_retried():
     with pytest.raises(ProviderError):
         run(provider(), [httpx.Response(500, json=MANDATORY)])
+

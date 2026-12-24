@@ -1,8 +1,8 @@
-import AppKit
+﻿import AppKit
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// FixtureApp opens a popover or its in-window Actions menu (AXMenu, as web
 /// and Electron apps draw menus) by itself (FIXTURE_SCENARIO), never
@@ -12,13 +12,13 @@ import Testing
 /// nothing but FixtureApp.
 /// Opt in:
 ///
-///   FREEFALL_CONFIG=debug app/scripts/bundle.sh
-///   FREEFALL_E2E_TRANSIENT=1 app/scripts/test.sh --filter TransientTargetsEndToEndTests
+///   kARA AI_CONFIG=debug app/scripts/bundle.sh
+///   kARA AI_E2E_TRANSIENT=1 app/scripts/test.sh --filter TransientTargetsEndToEndTests
 @Suite(.serialized) struct TransientTargetsEndToEndTests {
     static let env = ProcessInfo.processInfo.environment
     static let fixture = BrainProcessTests.root + "/app/build/FixtureApp.app"
     static var enabled: Bool {
-        env["FREEFALL_E2E_TRANSIENT"] == "1" && FileManager.default.fileExists(atPath: fixture) && AXIsProcessTrusted()
+        env["kARA AI_E2E_TRANSIENT"] == "1" && FileManager.default.fileExists(atPath: fixture) && AXIsProcessTrusted()
     }
 
     func run(_ path: String, _ args: [String]) throws {
@@ -35,7 +35,7 @@ import Testing
         try run("/usr/bin/open", ["-g", "-n", "--env", "FIXTURE_SCENARIO=\(scenario)", Self.fixture])
         for _ in 0..<50 {
             try await Task.sleep(nanoseconds: 100_000_000)
-            if let app = NSRunningApplication.runningApplications(withBundleIdentifier: "ai.freefall.fixture").first { return app }
+            if let app = NSRunningApplication.runningApplications(withBundleIdentifier: "ai.kARA AI.fixture").first { return app }
         }
         throw CocoaError(.featureUnsupported)
     }
@@ -92,3 +92,4 @@ import Testing
         try check(entries, app: app, layer: "menu", first: ["menu-rename", "menu-archive"])
     }
 }
+

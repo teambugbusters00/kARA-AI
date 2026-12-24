@@ -1,4 +1,4 @@
-"""Word forms in the offline decider's risk check (issue #193).
+﻿"""Word forms in the offline decider's risk check (issue #193).
 
 The safety gate falls back to `risk_level` when the remote decider fails, so
 "deleting the file" must score like "delete the file". Only the risky words
@@ -8,7 +8,7 @@ everyday text that merely starts the same way still scores 0.
 
 import pytest
 
-from freefall.decide.local import risk_level
+from kARA AI.decide.local import risk_level
 
 TOP = 4.0
 
@@ -101,3 +101,4 @@ def test_everyday_words_that_share_a_prefix_stay_safe(text):
 def test_word_forms_follow_the_levels(text):
     assert risk_level(text, levels=10) == 9.0
     assert risk_level(text, levels=3) == 2.0
+

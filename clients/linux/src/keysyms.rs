@@ -1,11 +1,11 @@
-//! Key names (the brain's `press` grammar) to X keysyms, and pointer buttons
+﻿//! Key names (the brain's `press` grammar) to X keysyms, and pointer buttons
 //! to X button numbers and evdev codes. Pure, so it is tested on any OS.
 //!
 //! XTest (X11 drive mode) needs a keycode: the backend looks the keysym up
 //! in the keyboard map. The RemoteDesktop portal (Wayland drive mode) takes
 //! the keysym itself.
 
-use freefall_client_core::lines::Button;
+use kARA AI_client_core::lines::Button;
 
 const NAMED: &[(&str, u32)] = &[
     // The brain names keys the macOS way: "delete" is backspace.
@@ -97,7 +97,7 @@ pub fn x_button(b: Button) -> u8 {
 /// (`LINES_PER_NOTCH`, the brain's 120 px `NOTCH_PX`), rounded to the nearest
 /// notch, at least one for any non-zero distance and at most 100.
 pub fn scroll_buttons(dx: i64, dy: i64) -> Vec<(u8, u32)> {
-    use freefall_client_core::plan::LINES_PER_NOTCH;
+    use kARA AI_client_core::plan::LINES_PER_NOTCH;
     let notches = |lines: i64| {
         let n = lines.unsigned_abs().saturating_add(LINES_PER_NOTCH as u64 / 2) / LINES_PER_NOTCH as u64;
         n.clamp(1, 100) as u32
@@ -136,8 +136,8 @@ mod tests {
         assert_eq!(keysym("/"), Ok(0x2f));
         assert!(keysym("f13").is_err());
         assert!(keysym("hyper").is_err());
-        assert_eq!(char_keysym('é'), Some(0xe9));
-        assert_eq!(char_keysym('€'), Some(0x0100_20ac));
+        assert_eq!(char_keysym('Ã©'), Some(0xe9));
+        assert_eq!(char_keysym('â‚¬'), Some(0x0100_20ac));
         assert_eq!(char_keysym('\u{7}'), None);
         // Lines, positive up and left; a click is a notch of three lines.
         assert_eq!(scroll_buttons(0, 9), vec![(4, 3)]);
@@ -149,3 +149,4 @@ mod tests {
         assert!(MODIFIERS.contains(&keysym("ctrl").unwrap()));
     }
 }
+

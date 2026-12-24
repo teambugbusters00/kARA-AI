@@ -1,9 +1,9 @@
-import CryptoKit
+﻿import CryptoKit
 import Foundation
 
 /// Pure logic for starting the local brain from the app: which provider spec,
 /// which keys, which command, and what to tell the user when it fails.
-/// The process itself lives in FreefallClient/BrainProcess.swift.
+/// The process itself lives in kARA AIClient/BrainProcess.swift.
 public enum BrainLaunch {
     /// A provider the app offers, with the brain's vendor prefix and key name.
     public struct Provider: Equatable, Sendable {
@@ -103,15 +103,15 @@ public enum BrainLaunch {
         let given = keys.filter { !$0.value.isEmpty }
         for (k, v) in given { env[k] = v }
         if let ownerToken { env[ownerTokenEnv] = ownerToken }
-        env["FREEFALL_APP_KEYS"] = given.keys.sorted().joined(separator: ",")
-        env["FREEFALL_EXIT_WITH_APP"] = "1"
+        env["kARA AI_APP_KEYS"] = given.keys.sorted().joined(separator: ",")
+        env["kARA AI_EXIT_WITH_APP"] = "1"
         env["PYTHONUNBUFFERED"] = "1"
         return env
     }
 
     /// The brain reads its owner token from here once at start and removes
     /// it from its environment (public #958).
-    public static let ownerTokenEnv = "FREEFALL_OWNER_TOKEN"
+    public static let ownerTokenEnv = "kARA AI_OWNER_TOKEN"
 
     /// A fresh owner token for each brain the app starts: 32 random bytes
     /// as hex. The app sends it in session.create so the brain knows the
@@ -124,10 +124,10 @@ public enum BrainLaunch {
     }
 
     /// Who signs an owner proof. The two labels keep the app's proof from
-    /// being replayed as the brain's (src/freefall/server/__init__.py).
+    /// being replayed as the brain's (src/kARA AI/server/__init__.py).
     public enum OwnerRole: String, Sendable {
-        case app = "freefall owner app\n"
-        case brain = "freefall owner brain\n"
+        case app = "kARA AI owner app\n"
+        case brain = "kARA AI owner brain\n"
     }
 
     /// hex HMAC-SHA256(token, role + nonce). The token never crosses the
@@ -143,21 +143,21 @@ public enum BrainLaunch {
     /// would start. That program gets no session.
     public static func foreignListenerNote(url: String) -> String {
         let place = localEndpoint(url).map { "port \($0.port)" } ?? "the brain's port"
-        return "A Freefall brain this app did not start is using \(place), so Freefall did not connect to it. "
+        return "A kARA AI brain this app did not start is using \(place), so kARA AI did not connect to it. "
             + "Quit that brain, or to use a brain you started yourself, turn off Start the brain automatically "
             + "in Settings > Brain."
     }
 
     /// The brain URL's port and the next `count` are all held by other programs.
     public static func portsTakenMessage(port: Int, count: Int) -> String {
-        "Port \(port) and the next \(count) are used by other programs (not a Freefall brain), so Freefall's brain "
+        "Port \(port) and the next \(count) are used by other programs (not a kARA AI brain), so kARA AI's brain "
             + "could not start. Quit one of them (to see which: lsof -nP -iTCP:\(port) -sTCP:LISTEN), "
             + "or set another port in Settings > Brain."
     }
 
     /// What the app says when auto-start is on but the brain it started is
     /// not there to prove itself; it opens no session then.
-    public static let ownBrainMissingNote = "The brain Freefall started is not running, so Freefall did not connect. Retry, "
+    public static let ownBrainMissingNote = "The brain kARA AI started is not running, so kARA AI did not connect. Retry, "
         + "or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain."
 
     /// Constant-time comparison of two proofs.
@@ -184,12 +184,12 @@ public enum BrainLaunch {
         let p = provider(named: name)
         var note = "Using the brain already running at \(brainURL)."
         if let account = p.keyAccount, keySaved {
-            note += " Your \(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\(account))."
+            note += " Your \(p.name) key is saved in kARA AI, but this brain was started outside the app and uses its own environment (\(account))."
         }
         return note
     }
 
-    /// Auth schemes beyond Bearer and Basic (src/freefall/redact.py
+    /// Auth schemes beyond Bearer and Basic (src/kARA AI/redact.py
     /// `_AUTH_SCHEMES`): after `Authorization:` the token is the word after
     /// the scheme.
     static let authSchemes = #"(?:Token|ApiKey|API-Key|OAuth|Digest|Negotiate|Hawk|Mutual|HOBA|MAC|HMAC|AWS4-HMAC-SHA256|SCRAM-SHA-[0-9]+)"#
@@ -277,14 +277,14 @@ public enum BrainLaunch {
 
     /// What to run once before the Local model works: the exact `ollama pull`
     /// for the model that will be used (the default when the field is empty).
-    /// Freefall never downloads it, so the onboarding names the command.
+    /// kARA AI never downloads it, so the onboarding names the command.
     public static func localPullHint(model: String) -> String {
         let m = model.trimmingCharacters(in: .whitespacesAndNewlines)
         let local = provider(named: "Local")
         let name = m.isEmpty ? local.defaultModel : m
         let size = name == local.defaultModel ? " (a 3.3 GB download)" : ""
         return "Ollama on this Mac. No key, no cloud. Install Ollama, then run ollama pull \(name) once in "
-            + "Terminal\(size). Freefall never downloads it for you."
+            + "Terminal\(size). kARA AI never downloads it for you."
     }
 
     /// "OpenRouter" + "google/gemini-3.1-flash-lite" -> "openrouter:google/gemini-3.1-flash-lite".
@@ -326,11 +326,11 @@ public enum BrainLaunch {
     public struct Command: Equatable, Sendable {
         public var executable: String
         public var arguments: [String]
-        /// True for the brain shipped inside Freefall.app (the DMG build).
+        /// True for the brain shipped inside kARA AI.app (the DMG build).
         public var bundled = false
     }
 
-    /// The brain shipped inside Freefall.app by scripts/build_dmg.sh: a
+    /// The brain shipped inside kARA AI.app by scripts/build_dmg.sh: a
     /// relocatable CPython with the pinned brain in its site-packages.
     public static let bundledBrainDir = "Contents/Resources/brain"
     public static func bundledPython(bundlePath: String) -> String {
@@ -347,7 +347,7 @@ public enum BrainLaunch {
         case notInstalled
     }
 
-    /// The repo root when the app runs from `<root>/app/build/Freefall.app`.
+    /// The repo root when the app runs from `<root>/app/build/kARA AI.app`.
     public static func rootNextTo(bundlePath: String) -> String {
         URL(fileURLWithPath: bundlePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().path
@@ -411,22 +411,22 @@ public enum BrainLaunch {
     public static func command(install: Install?, bundlePath: String, uvCandidates: [String],
                                host: String, port: Int, providerSpec: String, extraArguments: [String] = [],
                                exists: (String) -> Bool) throws -> Command {
-        let serve = ["-m", "freefall.cli", "serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
+        let serve = ["-m", "kARA AI.cli", "serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
             + extraArguments
         return try pythonCommand(serve, install: install, bundlePath: bundlePath, uvCandidates: uvCandidates,
                                  exists: exists)
     }
 
-    /// Any `freefall-client` subcommand (Settings > Voice runs `speech-model`), with the
+    /// Any `kARA AI-client` subcommand (Settings > Voice runs `speech-model`), with the
     /// same Python as the brain: the one bundled in the app first.
     public static func tool(install: Install?, bundlePath: String, uvCandidates: [String], arguments: [String],
                             exists: (String) -> Bool) throws -> Command {
-        try pythonCommand(["-m", "freefall.cli"] + arguments, install: install, bundlePath: bundlePath,
+        try pythonCommand(["-m", "kARA AI.cli"] + arguments, install: install, bundlePath: bundlePath,
                           uvCandidates: uvCandidates, exists: exists)
     }
 
     /// The same interpreter search for any `python ARGS` (the updater runs
-    /// `-m freefall.cli update ...` with it).
+    /// `-m kARA AI.cli update ...` with it).
     public static func pythonCommand(_ pythonArguments: [String], install: Install?, bundlePath: String,
                                      uvCandidates: [String], exists: (String) -> Bool) throws -> Command {
         let cli = pythonArguments
@@ -447,7 +447,7 @@ public enum BrainLaunch {
     }
 
     public static let notInstalledMessage =
-        "Freefall could not find its brain. In the Freefall folder, run: make app"
+        "kARA AI could not find its brain. In the kARA AI folder, run: make app"
 
     /// Turn the tail of the brain's log into one plain sentence. `bundled`:
     /// the brain shipped inside the app, so the fix is a fresh download, not
@@ -456,16 +456,16 @@ public enum BrainLaunch {
         let t = logTail
         if bundled && (t.contains("No module named") || t.contains("ModuleNotFoundError")
             || t.contains("Library not loaded") || t.contains("code signature")) {
-            return "Freefall's built-in brain is damaged. Download Freefall again and replace the app."
+            return "kARA AI's built-in brain is damaged. Download kARA AI again and replace the app."
         }
         if t.contains("No module named") || t.contains("ModuleNotFoundError") {
-            return "The brain's Python setup is incomplete. In the Freefall folder, run: make app"
+            return "The brain's Python setup is incomplete. In the kARA AI folder, run: make app"
         }
         if t.contains("already in use") || t.contains("Address already in use") || t.contains("Errno 48") {
             return "Port \(port) is taken by another program. Quit it, or change the brain URL in Settings."
         }
         if t.contains("must be private") {
-            return "The folder ~/.freefall is shared with other users. Run: chmod 700 ~/.freefall"
+            return "The folder ~/.kARA AI is shared with other users. Run: chmod 700 ~/.kARA AI"
         }
         if t.contains("requires a different Python") || t.contains("SyntaxError") {
             return "The brain needs Python 3.11 or newer. Run: make app"
@@ -474,6 +474,7 @@ public enum BrainLaunch {
         if let last, !last.isEmpty {
             return "The brain stopped: \(last.prefix(160))"
         }
-        return "The brain did not start. See ~/Library/Logs/Freefall/brain.log"
+        return "The brain did not start. See ~/Library/Logs/kARA AI/brain.log"
     }
 }
+

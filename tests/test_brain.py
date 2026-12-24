@@ -1,17 +1,17 @@
-import asyncio
+﻿import asyncio
 from unittest.mock import patch
 
-from freefall.act.ax import AXElement
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.brain import Brain, BrainConfig, timing_table
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import DisplayGeometry, Frame
+from kARA AI.act.ax import AXElement
+from kARA AI.act.executor import Executor
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.brain import Brain, BrainConfig, timing_table
+from kARA AI.capture.ring import FrameRing
+from kARA AI.clock import SessionClock
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.safety.killswitch import KillSwitch
+from kARA AI.types import DisplayGeometry, Frame
 
 DISPLAY = DisplayGeometry(1, 0, 0, 1512, 982, 2.0)
 
@@ -305,7 +305,7 @@ def test_step_done_timeout_does_not_report_success_or_repeat_an_action():
 
 
 def test_missing_step_done_probability_is_unverified():
-    from freefall.decide.base import Answer
+    from kARA AI.decide.base import Answer
 
     class NoProbability(FakeDecider):
         async def decide(self, questions, **kwargs):
@@ -545,3 +545,4 @@ def test_a_change_stamped_with_the_dispatch_time_still_counts_as_a_change():
     _screen_moves_after_each_action(brain)
     result = asyncio.run(brain.run("submit the form"))
     assert result.status == "done" and result.turns == 1 and len(provider.calls) == 1
+

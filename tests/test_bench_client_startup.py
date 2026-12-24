@@ -1,17 +1,17 @@
-"""The benchmark owns the process and its log until the first frame arrives."""
+﻿"""The benchmark owns the process and its log until the first frame arrives."""
 
 import asyncio
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from freefall.bench_live import Bench
-from freefall.config import Config
+from kARA AI.bench_live import Bench
+from kARA AI.config import Config
 
 
 @pytest.fixture
 def bench(tmp_path):
-    bench = Bench(Config(), freefall=tmp_path / "client", fixture=tmp_path, out_dir=tmp_path)
+    bench = Bench(Config(), kARA AI=tmp_path / "client", fixture=tmp_path, out_dir=tmp_path)
     bench.hub = Mock(sessions=set())
     return bench
 
@@ -61,3 +61,4 @@ def test_first_frame_hands_the_running_client_and_log_to_the_caller(bench, conne
         assert child is proc and active is session and log is proc.log and not log.closed
         proc.kill.assert_not_called()
         proc.wait.assert_not_awaited()
+

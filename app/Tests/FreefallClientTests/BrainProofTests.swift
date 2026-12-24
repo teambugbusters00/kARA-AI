@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// The app and the brain it starts prove the owner token to each other
 /// without sending it. A program that answers on the brain's port without
@@ -33,7 +33,7 @@ import Testing
     }
 
     func created(proof: String?) -> Envelope {
-        var data: [String: JSONValue] = ["session": "s_fake", "brain": "freefall/0.2", "provider": "fake:demo"]
+        var data: [String: JSONValue] = ["session": "s_fake", "brain": "kARA AI/0.2", "provider": "fake:demo"]
         if let proof { data["owner_proof"] = .string(proof) }
         return Envelope(type: EventType.sessionCreated, ts: 0, data: .object(data))
     }
@@ -160,3 +160,4 @@ import Testing
         #expect(note.contains("port 8765") && note.contains("Start the brain automatically"))
     }
 }
+

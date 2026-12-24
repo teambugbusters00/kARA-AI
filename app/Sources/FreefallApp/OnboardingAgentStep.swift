@@ -1,5 +1,5 @@
-import FreefallClient
-import FreefallCore
+﻿import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 /// Where a pasted key is: not checked yet, being checked, or the answer.
@@ -54,14 +54,14 @@ extension OnboardingView {
     /// speech to text and the safety check still go to that company.
     static let demoLine = "Demo runs on this Mac and never acts. It shows a plan and where it would act. Pick a real model to get work done."
 
-    static let firstLookHint = "A dry run with no model, no key and no permission: Freefall turns the words into a "
+    static let firstLookHint = "A dry run with no model, no key and no permission: kARA AI turns the words into a "
         + "scroll and shows it. Nothing moves, nothing is captured and nothing leaves this Mac."
 
     /// What the first look did, in one line; nil before it ran.
     var firstLookLine: String? {
         switch state.firstLookState {
         case .idle: return nil
-        case .running: return state.brainNote ?? "Starting Freefall on this Mac"
+        case .running: return state.brainNote ?? "Starting kARA AI on this Mac"
         case .done:
             let time = state.firstLookMS.map { " in \($0) ms" } ?? ""
             return "Done\(time): \u{201C}\(AppState.instantDemoText)\u{201D} became a scroll, with no model. Dry run, nothing moved."
@@ -148,7 +148,7 @@ extension OnboardingView {
                     ChatGPTSignInControls(state: state)
                 }
             }
-            Text("Freefall only asks each tool whether it is signed in. It never opens their sign-in files.")
+            Text("kARA AI only asks each tool whether it is signed in. It never opens their sign-in files.")
                 .font(.caption).foregroundStyle(OB.ink2)
         }
     }
@@ -320,7 +320,7 @@ extension OnboardingView {
         Task { @MainActor in
             // Where the brain will send this key: a custom base URL (a gateway) when one is set.
             let base = KeyCheck.vendor(provider: provider).flatMap { state.brainBaseURL(vendor: $0) }
-            let cleartext = ProcessInfo.processInfo.environment["FREEFALL_ALLOW_CLEARTEXT_BASE_URL"] == "1"
+            let cleartext = ProcessInfo.processInfo.environment["kARA AI_ALLOW_CLEARTEXT_BASE_URL"] == "1"
             let verdict = await KeyCheck.check(provider: provider, key: key, baseURL: base, allowCleartext: cleartext,
                                                send: Self.send)
             guard state.provider == provider, keyDraft.value == key else { return }  // changed meanwhile
@@ -344,3 +344,4 @@ extension OnboardingView {
         return (response as? HTTPURLResponse)?.statusCode
     }
 }
+

@@ -1,4 +1,4 @@
-"""Live frame rate right after an act (public #71), on simulated time.
+﻿"""Live frame rate right after an act (public #71), on simulated time.
 
 The fake backend counts the frames the Live agent sends while the client
 pushes a changed screen four times a second: a burst after an act, the slow
@@ -12,13 +12,13 @@ from unittest.mock import AsyncMock, Mock
 
 from PIL import Image
 
-from freefall.capture.ring import FrameRing
-from freefall.live import Resolver
-from freefall.live.agent import LiveAgent
-from freefall.live.fake import FakeLiveBackend
-from freefall.live.gemini import GeminiLiveBackend
-from freefall.live.openai import OpenAIRealtimeBackend
-from freefall.types import Frame
+from kARA AI.capture.ring import FrameRing
+from kARA AI.live import Resolver
+from kARA AI.live.agent import LiveAgent
+from kARA AI.live.fake import FakeLiveBackend
+from kARA AI.live.gemini import GeminiLiveBackend
+from kARA AI.live.openai import OpenAIRealtimeBackend
+from kARA AI.types import Frame
 
 real_sleep = asyncio.sleep
 
@@ -70,8 +70,8 @@ def run_frames(monkeypatch, *, act_t, until, held=()):
     agent.last_act_t = act_t
     agent.last_tool_t = act_t if act_t is not None else -1e9
     # Simulated time for the pacing loop only (built after the agent's queues and locks).
-    monkeypatch.setattr("freefall.live.agent.asyncio", SimpleNamespace(sleep=sleep))
-    monkeypatch.setattr("freefall.live.agent.time", SimpleNamespace(monotonic=lambda: now[0]))
+    monkeypatch.setattr("kARA AI.live.agent.asyncio", SimpleNamespace(sleep=sleep))
+    monkeypatch.setattr("kARA AI.live.agent.time", SimpleNamespace(monotonic=lambda: now[0]))
 
     async def go():
         try:
@@ -127,7 +127,7 @@ def test_burst_rates_stay_within_each_api():
 
 def test_resolver_retries_when_a_changed_frame_arrives(monkeypatch):
     # A poll so long that only the frame can wake the retry in time.
-    monkeypatch.setattr("freefall.live.resolve.AX_POLL_S", 30)
+    monkeypatch.setattr("kARA AI.live.resolve.AX_POLL_S", 30)
     target = {"role": "AXButton", "title": "Open", "x": 10, "y": 10, "w": 40, "h": 20}
 
     async def run():
@@ -162,3 +162,4 @@ def test_resolver_retries_when_a_changed_frame_arrives(monkeypatch):
         assert found is not None and found.via == "ax" and query.await_count == 3
 
     asyncio.run(run())
+

@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Public #1242: the brain's resting label is "Listening" whether or not the
 /// microphone is open. The companion shows it only while the microphone is
@@ -90,3 +90,4 @@ import Testing
         #expect(!s.acceptsTakeover)
     }
 }
+

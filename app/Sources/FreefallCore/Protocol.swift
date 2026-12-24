@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// Client <-> brain wire contract (protocol v1).
 public enum EventType {
@@ -120,9 +120,9 @@ public struct SessionCreate: Codable, Equatable, Sendable {
     /// "draw" (shapes, ink and the answer card), "draw.visible" (drawings are in the frames).
     public var capabilities: [String]?
 
-    public init(client: String = Freefall.clientName, displays: [DisplayInfo], mode: InputMode, inputBackend: String, targetApp: String? = nil,
+    public init(client: String = kARA AI.clientName, displays: [DisplayInfo], mode: InputMode, inputBackend: String, targetApp: String? = nil,
                 capture: CaptureMode = .defaultMode, confirmations: Bool = true,
-                capabilities: [String]? = Freefall.capabilities) {
+                capabilities: [String]? = kARA AI.capabilities) {
         self.client = client
         self.displays = displays
         self.modes = mode == .dryRun ? ["dry-run"] : ["dry-run", mode.rawValue]
@@ -138,7 +138,7 @@ public struct SessionCreate: Codable, Equatable, Sendable {
 // MARK: - Live mode (README: Live mode)
 
 /// Live backends the app may start. Untested ones (the Qwen Omni stub) and
-/// the offline fake stay reachable from `freefall-client` for development only.
+/// the offline fake stay reachable from `kARA AI-client` for development only.
 public enum LiveProviders {
     public static let appDefault = "gemini-live:gemini-live-1"
     public static let appVendors: Set<String> = ["gemini-live", "gemini", "gemini-duplex", "openai-realtime", "realtime", "openai"]
@@ -151,7 +151,7 @@ public enum LiveProviders {
     }
 }
 
-/// A speech model the brain can run on this Mac (src/freefall/audio/local_speech.py).
+/// A speech model the brain can run on this Mac (src/kARA AI/audio/local_speech.py).
 public struct LocalSpeechModel: Equatable, Sendable, Identifiable {
     public let id: String  // the brain's --stt spec
     public let name: String
@@ -180,7 +180,7 @@ public struct LocalSpeechModel: Equatable, Sendable, Identifiable {
     }
 }
 
-/// One line of `freefall speech-model install` output.
+/// One line of `kARA AI speech-model install` output.
 public enum SpeechModelState: Equatable, Sendable {
     case checking, unavailable, missing, ready
     case downloading(Double)
@@ -200,7 +200,7 @@ public enum SpeechModelState: Equatable, Sendable {
         }
     }
 
-    /// Why `freefall speech-model remove` failed, or nil when it removed the
+    /// Why `kARA AI speech-model remove` failed, or nil when it removed the
     /// model (exit status 0). The tool prints `error <reason>` and exits 1
     /// when files stay behind; without such a line the reason is a general one.
     public static func removalError(succeeded: Bool, output: [String]) -> String? {
@@ -706,14 +706,15 @@ public struct ErrorEvent: Codable, Equatable, Sendable {
     }
 }
 
-public enum Freefall {
+public enum kARA AI {
     public static let version = "0.3.1"
-    public static let clientName = "Freefall.app/0.3"
-    /// Value put in kCGEventSourceUserData on every event Freefall posts, so the
+    public static let clientName = "kARA AI.app/0.3"
+    /// Value put in kCGEventSourceUserData on every event kARA AI posts, so the
     /// listen-only tap can tell agent input from user input. Same as the Python core.
     public static let eventTag: Int64 = 0x05C7_D1FE
     public static let defaultBrainURL = "ws://127.0.0.1:8765/v1/session"
     public static let capabilities = ["ax.query", "ax.elements", "live", "voice.out"]
-    /// Instant commands that need no model or key (src/freefall/instant.py).
+    /// Instant commands that need no model or key (src/kARA AI/instant.py).
     public static let instantExamples = ["scroll down", "next tab", "zoom in", "open Safari", "again"]
 }
+

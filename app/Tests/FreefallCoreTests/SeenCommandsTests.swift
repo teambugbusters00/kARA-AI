@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 @Suite struct SeenCommandsTests {
     @Test func aCommandDeliveredAgainIsNotTakenTwice() {
@@ -24,3 +24,4 @@ import Testing
         #expect(taken == [true, true, true, false, false, true])
     }
 }
+

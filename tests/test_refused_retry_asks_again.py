@@ -1,4 +1,4 @@
-"""Public #391 + #416: a refused action that the planner retries asks the user again.
+﻿"""Public #391 + #416: a refused action that the planner retries asks the user again.
 
 Background mode, a line the gate always asks about (cmd+delete). The user
 writes the same line again. The retry must ask again (no remembered yes, no
@@ -13,7 +13,7 @@ import json
 
 import pytest
 
-from freefall.decide.fake import FakeDecider
+from kARA AI.decide.fake import FakeDecider
 from brain_host import as_brain_host
 from test_background_recovery import planner, refuse
 from test_server import DELETE, ack, client, send, until
@@ -44,7 +44,7 @@ async def to_the_end(ws, timeout=20):
 def run_task(monkeypatch, turns, step_done, script):
     seen = []
     planner(monkeypatch, turns, seen)
-    monkeypatch.setattr("freefall.server.session.get_decider", lambda *_: FakeDecider({"step_done": step_done}))
+    monkeypatch.setattr("kARA AI.server.session.get_decider", lambda *_: FakeDecider({"step_done": step_done}))
 
     async def run():
         async with client("background", platform="macos") as (ws, s):
@@ -100,3 +100,4 @@ def test_a_third_identical_attempt_is_neither_asked_nor_posted(monkeypatch):
 
     (state, posted, asked), _ = run_task(monkeypatch, [[DELETE], [DELETE], [DELETE]], 0.1, script)
     assert state == "stopped" and posted == [] and asked == 0
+

@@ -1,11 +1,11 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// Settings kept in memory, so the test touches no file in ~/Library/Preferences.
 private final class MemoryDefaults: UserDefaults {
     private var values: [String: Any] = [:]
-    init() { super.init(suiteName: "freefall.tests.memory")! }
+    init() { super.init(suiteName: "kARA AI.tests.memory")! }
     override func object(forKey key: String) -> Any? { values[key] }
     override func set(_ value: Any?, forKey key: String) { values[key] = value }
     override func string(forKey key: String) -> String? { values[key] as? String }
@@ -19,7 +19,7 @@ private final class MemoryDefaults: UserDefaults {
     let marker = "shots-isolation-\(UUID().uuidString)"
 
     // A shot's own store is a named throwaway suite, never the standard settings.
-    #expect(Shots.suite == "ai.freefall.app.shots")
+    #expect(Shots.suite == "ai.kARA AI.app.shots")
     #expect(Shots.suite != Bundle.main.bundleIdentifier)
 
     Shots.isolateSettings(store: MemoryDefaults())
@@ -31,3 +31,4 @@ private final class MemoryDefaults: UserDefaults {
     #expect(AppState.store.string(forKey: marker) == "Demo")
     #expect(UserDefaults.standard.object(forKey: marker) == nil)
 }
+

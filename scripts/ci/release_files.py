@@ -1,4 +1,4 @@
-"""Check the release folder before anything is attested or uploaded. Stdlib only.
+﻿"""Check the release folder before anything is attested or uploaded. Stdlib only.
 
     python3 scripts/ci/release_files.py <dist-dir>
 
@@ -14,8 +14,8 @@ import hashlib
 import sys
 from pathlib import Path
 
-INSTALLERS = ("Freefall-macOS.dmg", "Freefall-linux-x86_64.AppImage", "Freefall-windows-x64.msi")
-ALLOWED = frozenset(INSTALLERS + ("freefall.rb", "freefall-sbom.spdx.json", "SHA256SUMS"))
+INSTALLERS = ("kARA AI-macOS.dmg", "kARA AI-linux-x86_64.AppImage", "kARA AI-windows-x64.msi")
+ALLOWED = frozenset(INSTALLERS + ("kARA AI.rb", "kARA AI-sbom.spdx.json", "SHA256SUMS"))
 
 
 def sha256(path: Path) -> str:
@@ -66,3 +66,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+

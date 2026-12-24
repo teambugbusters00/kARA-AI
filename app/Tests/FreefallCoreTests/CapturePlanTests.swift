@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 @Suite struct CapturePlanTests {
     // Screen mode (the default): the whole display, with or without a target app.
@@ -28,7 +28,7 @@ import Testing
         #expect(!CaptureMode.app.guardsFrames(targetApp: nil))
     }
 
-    /// freefall-client connect: --capture wins; --target-app alone keeps Private mode so
+    /// kARA AI-client connect: --capture wins; --target-app alone keeps Private mode so
     /// older scripts never stream the whole screen; nothing named = screen.
     @Test func clientCaptureFlagResolution() {
         #expect(CaptureMode.resolve(nil, targetApp: nil) == .screen)
@@ -171,3 +171,4 @@ import Testing
         for r in rects { #expect(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= 872 && r[1] + r[3] <= 576) }
     }
 }
+

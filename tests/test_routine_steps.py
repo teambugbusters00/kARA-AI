@@ -1,12 +1,12 @@
-"""Recording and resolving routine steps does not need a screen or a model."""
+﻿"""Recording and resolving routine steps does not need a screen or a model."""
 
 import json
 
 import pytest
 
-from freefall.commands import Command, parse_line
-from freefall.elements import parse_table
-from freefall.tasks.routines import MAX_STEPS, Recording, Routine
+from kARA AI.commands import Command, parse_line
+from kARA AI.elements import parse_table
+from kARA AI.tasks.routines import MAX_STEPS, Recording, Routine
 
 FIELD = dict(n=1, role="AXTextField", placeholder="Search", x=4, y=10, w=80, h=16)
 BUTTON = dict(n=2, role="AXButton", title="Search", x=90, y=10, w=30, h=16)
@@ -107,7 +107,7 @@ def test_no_free_typing_unrequested_values_or_partial_overflow():
 
 
 def test_no_credentials_in_the_original_request(monkeypatch):
-    monkeypatch.setenv("FREEFALL_TEST_TOKEN", "synthetic-value")
+    monkeypatch.setenv("kARA AI_TEST_TOKEN", "synthetic-value")
     for text in ("reset the password", "search for synthetic-value"):
         rec = Recording(text, "FixtureApp")
         rec.acknowledge(command("press #2", BUTTON))
@@ -140,3 +140,4 @@ def test_even_an_element_type_tagged_as_dictation_cannot_enter_history():
     cmd.args["dictation_id"] = "fixture"
     rec.acknowledge(cmd)
     assert rec.candidate("done") is None
+

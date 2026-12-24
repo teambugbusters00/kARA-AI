@@ -1,4 +1,4 @@
-//! AT-SPI accessibles to the core's normalized nodes, and the walk over one
+﻿//! AT-SPI accessibles to the core's normalized nodes, and the walk over one
 //! application's tree.
 //!
 //! The walk is pure over [`Source`]: the real source talks D-Bus
@@ -15,7 +15,7 @@
 
 use std::collections::HashMap;
 
-use freefall_client_core::privacy::{AxNode, ProcessProbe, SECURE_ROLE, TargetBinding};
+use kARA AI_client_core::privacy::{AxNode, ProcessProbe, SECURE_ROLE, TargetBinding};
 
 /// AT-SPI role name (Accessible.GetRoleName) to a normalized role. The second
 /// value is true for protected text, listed by role and frame only.
@@ -397,7 +397,7 @@ pub fn find<'a>(
 #[cfg(test)]
 pub mod tests {
     use super::*;
-    use freefall_client_core::privacy::element_table;
+    use kARA AI_client_core::privacy::element_table;
     use std::collections::HashMap;
 
     #[test]
@@ -418,9 +418,9 @@ pub mod tests {
 
     #[test]
     fn an_unknown_action_is_never_pressed_in_any_language() {
-        // "Löschen" is "delete": no press-like name, so nothing is chosen,
+        // "LÃ¶schen" is "delete": no press-like name, so nothing is chosen,
         // even though it is action 0.
-        let localized = vec!["Löschen".to_string()];
+        let localized = vec!["LÃ¶schen".to_string()];
         let untranslated = |_: i32| Some("delete".to_string());
         assert_eq!(press_action_index(1, &localized, untranslated, &PRESS_ACTIONS), None);
         assert_eq!(press_action_index(0, &[], |_: i32| None, &PRESS_ACTIONS), None);
@@ -607,7 +607,7 @@ pub mod tests {
                 obj(":1.5", "/w"),
                 "frame",
                 23,
-                "Freefall Fixture",
+                "kARA AI Fixture",
                 [100, 100, 400, 300],
                 vec![
                     obj(":1.5", "/name"),
@@ -780,7 +780,7 @@ pub mod tests {
             !bus.info_reads.contains(&obj(":1.5", "/secret")),
             "hidden subtrees are skipped"
         );
-        let (table, _) = freefall_client_core::privacy::element_table(&roots, target, [800, 600]);
+        let (table, _) = kARA AI_client_core::privacy::element_table(&roots, target, [800, 600]);
         let rows: Vec<_> = table
             .iter()
             .map(|e| (e.role.as_str(), e.title.clone(), e.value.clone(), [e.x, e.y, e.w, e.h]))
@@ -808,7 +808,7 @@ pub mod tests {
         let wire = serde_json::to_string(&table).unwrap();
         assert!(!wire.contains("hunter2") && !wire.contains("Password") && !wire.contains("inner"));
         // Not focused yet: typing lands nowhere secure; a click on it does.
-        use freefall_client_core::privacy::types_into_secure;
+        use kARA AI_client_core::privacy::types_into_secure;
         assert!(!types_into_secure(&roots, target, None));
         assert!(types_into_secure(&roots, target, Some((30, 100))));
         assert!(
@@ -903,3 +903,4 @@ pub mod tests {
         assert!(info.secure(), "the numeric role wins over a translated name");
     }
 }
+

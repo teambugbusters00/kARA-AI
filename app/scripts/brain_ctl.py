@@ -1,10 +1,10 @@
-"""Talk to a running brain's owner-only control socket (stdlib only).
+﻿"""Talk to a running brain's owner-only control socket (stdlib only).
 
     python3 app/scripts/brain_ctl.py act 'click 1036 653' 'type "Jev"'
     python3 app/scripts/brain_ctl.py tasks
     python3 app/scripts/brain_ctl.py run_task "type Jev in the search field and press Search"
 
-This is the same channel the MCP server uses (~/.freefall/control-<port>.sock).
+This is the same channel the MCP server uses (~/.kARA AI/control-<port>.sock).
 """
 
 import json
@@ -15,10 +15,10 @@ from pathlib import Path
 
 
 def call(op, **args):
-    port = int(os.getenv("FREEFALL_PORT", "8765"))
-    path = Path.home() / ".freefall" / f"control-{port}.sock"
+    port = int(os.getenv("kARA AI_PORT", "8765"))
+    path = Path.home() / ".kARA AI" / f"control-{port}.sock"
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-        s.settimeout(float(os.getenv("FREEFALL_CTL_TIMEOUT", "120")))
+        s.settimeout(float(os.getenv("kARA AI_CTL_TIMEOUT", "120")))
         s.connect(str(path))
         s.sendall(json.dumps({"op": op, **args}).encode() + b"\n")
         buf = b""
@@ -51,3 +51,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

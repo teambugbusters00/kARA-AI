@@ -1,6 +1,6 @@
-import AVFoundation
+﻿import AVFoundation
 import AppKit
-import FreefallCore
+import kARA AICore
 
 extension AXNode: ContextNode {}
 
@@ -164,7 +164,7 @@ public enum AXSearch {
     }
 
     /// A dialog's title and the text in it (static texts, a bounded walk,
-    /// never under a password field), for the gate: "Delete “Report 12”?
+    /// never under a password field), for the gate: "Delete â€œReport 12â€?
     /// This cannot be undone."
     static func dialogText(_ d: AXNode, title: String, maxNodes: Int = 80) -> String {
         ElementContext.dialogText(of: d, title: title, maxNodes: maxNodes)
@@ -254,3 +254,4 @@ public final class VoicePlayer {
         started = false
     }
 }
+

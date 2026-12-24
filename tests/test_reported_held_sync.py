@@ -1,4 +1,4 @@
-"""The client's held report (client.state `held`) seeds the brain's held state.
+﻿"""The client's held report (client.state `held`) seeds the brain's held state.
 
 Public #2582: a drawing run on 0.3.0 failed with KeyError: 'mouse_left'. The
 Mac client reports a held mouse button as `mouse_<button>`, and the Windows
@@ -11,9 +11,9 @@ import pytest
 
 from brain_host import as_brain_host
 
-from freefall.act.events import HeldState, release_all, sync_held
-from freefall.config import Config
-from freefall.server.session import Session
+from kARA AI.act.events import HeldState, release_all, sync_held
+from kARA AI.config import Config
+from kARA AI.server.session import Session
 
 
 @pytest.fixture(autouse=True)
@@ -56,3 +56,4 @@ def test_a_run_started_while_the_client_holds_the_mouse_lets_go_cleanly():
         assert sink.held.button is None and sink.held.keys == []
     finally:
         s.tasks.close()
+

@@ -1,14 +1,14 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 
-/// `freefall-client update ...`: the app's updater without the UI, for app/scripts/e2e_update.sh.
-/// Same code path as "Check for Updates…" (UpdateCheck + UpdateInstaller);
+/// `kARA AI-client update ...`: the app's updater without the UI, for app/scripts/e2e_update.sh.
+/// Same code path as "Check for Updatesâ€¦" (UpdateCheck + UpdateInstaller);
 /// the two dialogs are stood in for by `--confirm download,restart`.
 ///
-///   freefall-client update check    --app APP [--python PY]
-///   freefall-client update install  --app APP --profile DIR [--python PY] --confirm download,restart
-///   freefall-client update brain    --app APP --profile DIR --result ok|fail
-///   freefall-client update rollback --app APP --profile DIR --confirm yes
+///   kARA AI-client update check    --app APP [--python PY]
+///   kARA AI-client update install  --app APP --profile DIR [--python PY] --confirm download,restart
+///   kARA AI-client update brain    --app APP --profile DIR --result ok|fail
+///   kARA AI-client update rollback --app APP --profile DIR --confirm yes
 ///
 /// Prints one JSON object per step with its time in ms. Exit 0 when the
 /// step did what was asked, 1 when it was refused or failed.
@@ -120,3 +120,4 @@ enum UpdateCommand {
         if case .failed = o { exit(1) }
     }
 }
+

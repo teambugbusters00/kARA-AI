@@ -1,4 +1,4 @@
-"""Pointer lanes: a fast model that does the mouse work for one instruction.
+﻿"""Pointer lanes: a fast model that does the mouse work for one instruction.
 
 The planner (any provider) writes `point "Click the Search button"`. The brain
 hands the instruction to the configured pointer, which watches the target
@@ -6,7 +6,7 @@ app's frames and returns ordinary command lines (move, click, double, drag,
 scroll). Each line goes through the safety gate and the client like any other.
 
     pointer = ""                          off (default)
-    pointer = "dexter"                    dexter-server at FREEFALL_DEXTER_URL
+    pointer = "dexter"                    dexter-server at kARA AI_DEXTER_URL
     pointer = "dexter:ws://host:8765/ws"  dexter-server at that URL
 """
 
@@ -40,12 +40,12 @@ def pointer_url(spec: str, cfg: Config) -> str:
         raise PointerError(f"unknown pointer {spec!r} (use dexter or dexter:ws://host:port/ws)")
     url = rest or cfg.dexter_url
     if not url:
-        raise PointerError("pointer dexter needs FREEFALL_DEXTER_URL (for example ws://127.0.0.1:8770/ws)")
+        raise PointerError("pointer dexter needs kARA AI_DEXTER_URL (for example ws://127.0.0.1:8770/ws)")
     check_url(url)
     if cleartext_remote(url) and not cfg.dexter_allow_cleartext:
         raise PointerError(
             f"{url} would send app frames to another host unencrypted. Use wss:// or an SSH tunnel to a "
-            "127.0.0.1 port, or set FREEFALL_DEXTER_ALLOW_CLEARTEXT=1 on a network you trust"
+            "127.0.0.1 port, or set kARA AI_DEXTER_ALLOW_CLEARTEXT=1 on a network you trust"
         )
     return url
 
@@ -74,5 +74,6 @@ def get_pointer(spec: str, cfg: Config) -> Pointer | None:
         max_seconds=cfg.pointer_max_seconds,
         max_presses=cfg.pointer_max_presses,
         guard=guard_for(cfg),
-        package_version=f"freefall-{__version__}",
+        package_version=f"kARA AI-{__version__}",
     )
+

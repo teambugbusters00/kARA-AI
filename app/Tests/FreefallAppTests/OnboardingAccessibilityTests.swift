@@ -1,9 +1,9 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 // MARK: - Contrast (WCAG 2.1 AA)
 
@@ -38,8 +38,8 @@ import Testing
 
 @MainActor
 func onboardingState() -> AppState {
-    KeychainStore.service = "ai.freefall.onboarding-tests"  // never the real keys
-    let suite = "ai.freefall.app.onboarding-tests"
+    KeychainStore.service = "ai.kARA AI.onboarding-tests"  // never the real keys
+    let suite = "ai.kARA AI.app.onboarding-tests"
     let store = UserDefaults(suiteName: suite)!  // never the real settings
     store.removePersistentDomain(forName: suite)
     let s = AppState(store: store)
@@ -79,16 +79,16 @@ func spoken(_ step: OnboardingStep, _ state: AppState) async -> [OBAccessibility
 let expectedLabels: [OnboardingStep: [String]] = [
     .agent: ["Step 1 of 3: Agent", "Pick your agent", "See it work first: try scroll down", "Signed in on this Mac", "Use ChatGPT", "Check again",
              "Configure manually", "Just looking? Use the Demo model", "Skip", "Continue"],
-    .share: ["Step 1 of 3: Agent, what is sent", "What is sent, and to whom", "Freefall sends your screen",
+    .share: ["Step 1 of 3: Agent, what is sent", "What is sent, and to whom", "kARA AI sends your screen",
              "Share: Whole screen", "Share: Private mode: one app", "Back", "I understand"],
-    .permissions: ["Step 2 of 3: Permissions", "Let Freefall see, hear and act", "Accessibility: ", "Screen Recording: ",
+    .permissions: ["Step 2 of 3: Permissions", "Let kARA AI see, hear and act", "Accessibility: ", "Screen Recording: ",
                    "Microphone: ", "Back", "Continue"],
     .voice: ["Step 3 of 3: Voice", "Talk to it", "to talk, in any app", "Speech to text", "Download Parakeet v3",
              "Cloud speech to text", "Also speak replies", "Reply voice: On this Mac", "Reply voice: OpenAI",
              "Play a test reply", "Skip", "Continue"],
     .practice: ["Practice, optional", "Try it safely", "Show me", "Practice: ", "on your screen", "Mode: Background",
-                "Mode: Guide", "Press Escape twice to stop everything", "asks first", "to open Freefall from any app",
-                "Open Freefall at login", "Remember my recent tasks", "Back", "Done"],
+                "Mode: Guide", "Press Escape twice to stop everything", "asks first", "to open kARA AI from any app",
+                "Open kARA AI at login", "Remember my recent tasks", "Back", "Done"],
 ]
 
 @MainActor
@@ -144,3 +144,4 @@ let expectedLabels: [OnboardingStep: [String]] = [
     #expect(labels.contains("Add Anthropic key"))
     #expect(!labels.contains { $0.hasPrefix("Use Claude") })
 }
+

@@ -1,4 +1,4 @@
-"""Thinking counts against maxOutputTokens on the Gemini API.
+﻿"""Thinking counts against maxOutputTokens on the Gemini API.
 
 Measured 2026-12-16: gemini-4-hydrogen at thinkingLevel low spent 53 to 183
 thinking tokens on one planner turn, and with maxOutputTokens 60 it returned
@@ -8,15 +8,15 @@ of the turn's max_tokens; minimal or a zero budget gets none.
 
 from __future__ import annotations
 
-from freefall.providers.base import Message
-from freefall.providers.gemini import (
+from kARA AI.providers.base import Message
+from kARA AI.providers.gemini import (
     MAX_OUTPUT_CAP,
     THINKING_HEADROOM,
     build_payload,
     default_thinking,
     output_budget,
 )
-from freefall.providers.gemini_computer_use import build_payload as cu_payload
+from kARA AI.providers.gemini_computer_use import build_payload as cu_payload
 
 
 def budget(model: str, max_tokens: int = 600) -> int:
@@ -49,3 +49,4 @@ def test_computer_use_gets_the_same_room():
     msgs = [Message("user", "go")]
     assert cu_payload(msgs, [], max_tokens=800, thinking_level="low")["generationConfig"]["maxOutputTokens"] == 2848
     assert cu_payload(msgs, [], max_tokens=800, thinking_level="minimal")["generationConfig"]["maxOutputTokens"] == 800
+

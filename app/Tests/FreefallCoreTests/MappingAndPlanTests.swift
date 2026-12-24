@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 @Suite struct MappingAndPlanTests {
     let main = DisplayGeometry(id: 1, x: 0, y: 0, widthPt: 1512, heightPt: 982, scale: 2)
@@ -102,3 +102,4 @@ import Testing
         #expect(small[1].dy == 1)
     }
 }
+

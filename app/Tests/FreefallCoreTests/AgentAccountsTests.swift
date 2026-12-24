@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// "Signed in on this Mac" with fake CLIs in a throwaway home folder. No real
 /// codex, claude or agy is ever run: only executables under that folder are trusted.
@@ -159,3 +159,4 @@ import Testing
         }
     }
 }
+

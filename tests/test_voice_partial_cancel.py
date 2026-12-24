@@ -1,12 +1,12 @@
-"""A recognizer or decider can return a result even after being cancelled."""
+﻿"""A recognizer or decider can return a result even after being cancelled."""
 
 import asyncio
 from types import SimpleNamespace
 
 import pytest
 
-from freefall.audio import FakeSTT, VoicePipeline
-from freefall.decide.base import Answer
+from kARA AI.audio import FakeSTT, VoicePipeline
+from kARA AI.decide.base import Answer
 
 RATE = 16_000
 SPEECH = b"\x40\x1f" * 1440
@@ -96,3 +96,4 @@ def test_each_new_utterance_can_still_start_early():
         assert [e.kind for e in events if e.kind != "partial"] == ["intent", "final"] * 2
 
     asyncio.run(asyncio.wait_for(run(), 2))
+

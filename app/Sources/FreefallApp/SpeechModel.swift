@@ -1,11 +1,11 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 /// The on-device speech models: asks the brain's `speech-model` command to
 /// check, download or remove them, one at a time, and follows its output.
-/// The states live in `SpeechInstall` (FreefallCore), which is tested.
+/// The states live in `SpeechInstall` (kARA AICore), which is tested.
 /// Used by Settings > Voice and by the Voice step of onboarding.
 final class SpeechModels: ObservableObject {
     @Published private(set) var flow = SpeechInstall()
@@ -132,12 +132,12 @@ struct SpeechRecognitionSection: View {
         Section(header: FormHeader("Models on this Mac")) {
             if models.available {
                 if models.needsRuntime {
-                    Text("On-device speech is not part of this brain. Freefall.dmg includes it; for a source install with Python 3.12 or 3.13, run in the Freefall folder: make app")
+                    Text("On-device speech is not part of this brain. kARA AI.dmg includes it; for a source install with Python 3.12 or 3.13, run in the kARA AI folder: make app")
                         .font(T.callout).foregroundStyle(P.ink2)
                 }
                 ForEach(LocalSpeechModel.all) { row($0) }
             } else {
-                Text("On-device speech needs Python 3.12 or 3.13. Install Python 3.13, delete the .venv folder in the Freefall folder, then run: make app")
+                Text("On-device speech needs Python 3.12 or 3.13. Install Python 3.13, delete the .venv folder in the kARA AI folder, then run: make app")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
         }
@@ -179,3 +179,4 @@ struct SpeechRecognitionSection: View {
             : "Used for the talk keys. Your voice stays on this Mac; the text of what you say still goes to your model. Live mode stays off while a model here is in use, because it streams your voice to its model."
     }
 }
+

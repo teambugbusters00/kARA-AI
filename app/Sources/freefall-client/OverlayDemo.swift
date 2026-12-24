@@ -1,13 +1,13 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
-/// `freefall-client overlay-demo [--state listening|thinking|working|waiting|paused|error|done|all] [--seconds N] [--sheet]
+/// `kARA AI-client overlay-demo [--state listening|thinking|working|waiting|paused|error|done|all] [--seconds N] [--sheet]
 ///                   [--theme light|dark] [--frame-file PATH]`
 ///
 /// Shows the real overlay over its own stage window (so screenshots contain
-/// only Freefall). Writes the stage frame (Quartz x,y,w,h) to --frame-file so
+/// only kARA AI). Writes the stage frame (Quartz x,y,w,h) to --frame-file so
 /// a script can crop `screencapture -R` to it. Injects no input.
 enum OverlayDemo {
     static var keep: [AnyObject] = []
@@ -128,3 +128,4 @@ enum OverlayDemo {
         DispatchQueue.main.asyncAfter(deadline: .now() + s) { exit(0) }
     }
 }
+

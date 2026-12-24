@@ -1,4 +1,4 @@
-from freefall.audio.vad import EnergyVAD
+﻿from kARA AI.audio.vad import EnergyVAD
 
 
 def test_empty_frame_does_not_reset_speech_onset_or_repeat_partial():
@@ -12,3 +12,4 @@ def test_empty_frame_does_not_reset_speech_onset_or_repeat_partial():
     assert vad.feed(b"") == []
     (end,) = vad.flush()
     assert end.pcm == pcm * 2
+

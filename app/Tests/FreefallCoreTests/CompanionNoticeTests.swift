@@ -1,17 +1,17 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 @Suite struct CompanionNoticeTests {
     @Test func shortLinesFitTheOverlayAndNeverCutAWord() {
         let long = "Task failed: ProviderError: HTTP 429 from generativelanguage.googleapis.com: RESOURCE_EXHAUSTED"
         let fit = CompanionNotice.fit(long)
         #expect(fit.count <= 40)
-        #expect(fit == "Task failed: ProviderError: HTTP 429…")
+        #expect(fit == "Task failed: ProviderError: HTTP 429â€¦")
         #expect(CompanionNotice.fit("Blocked for safety") == "Blocked for safety")  // short text is kept
         #expect(CompanionNotice.fit("two\nlines   and  spaces") == "two lines and spaces")
         #expect(CompanionNotice.fit(String(repeating: "x", count: 60)).count == 40)  // one long word
-        #expect(CompanionNotice.fit("Stopped because the window closed, and then something else") == "Stopped because the window closed, and…")
-        #expect(CompanionNotice.fit("Stopped because the window had closed, then more") == "Stopped because the window had closed…")  // no dangling comma
+        #expect(CompanionNotice.fit("Stopped because the window closed, and then something else") == "Stopped because the window closed, andâ€¦")
+        #expect(CompanionNotice.fit("Stopped because the window had closed, then more") == "Stopped because the window had closedâ€¦")  // no dangling comma
     }
 
     @Test func everyErrorSaysWhatHappenedInFortyCharacters() {
@@ -30,7 +30,7 @@ import Testing
         let key = "Task failed: ProviderError: HTTP 401 from api.example.com: invalid api key provided [redacted]"
         let n = CompanionNotice.error(code: "task", message: key)
         #expect(n.short == "The model refused the key" && n.full == key + ". Re-enter the key in Settings > Models.")
-        let slow = "Task failed: ProviderError: the Codex turn took longer than 120 s, so it was stopped by Freefall"
+        let slow = "Task failed: ProviderError: the Codex turn took longer than 120 s, so it was stopped by kARA AI"
         #expect(CompanionNotice.error(code: "task", message: slow).short == "The model took too long")
     }
 
@@ -94,3 +94,4 @@ import Testing
         #expect(p.delay(before: 6) == nil && p.delay(before: 0) == nil && p.tries == 5)
     }
 }
+

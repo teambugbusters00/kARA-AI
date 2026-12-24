@@ -1,4 +1,4 @@
-"""Cross-platform WebSocket test transport.
+﻿"""Cross-platform WebSocket test transport.
 
 POSIX tests use real unix sockets under /tmp (short paths, as before).
 Windows has no asyncio unix-server support, so there the tests bind an
@@ -60,7 +60,8 @@ def owner_fields(token=APP_OWNER_TOKEN, nonce=None):
     the token itself): a fresh nonce and its HMAC."""
     import secrets
 
-    from freefall.server import OWNER_APP_ROLE, owner_proof
+    from kARA AI.server import OWNER_APP_ROLE, owner_proof
 
     nonce = nonce or secrets.token_hex(32)
     return {"owner_nonce": nonce, "owner_proof": owner_proof(token, OWNER_APP_ROLE, nonce)}
+

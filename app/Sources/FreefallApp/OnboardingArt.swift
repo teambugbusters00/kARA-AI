@@ -1,6 +1,6 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 // Decorative art for the onboarding sky band.
@@ -228,3 +228,4 @@ struct PracticeStage: View {
         .environment(\.colorScheme, .light)
     }
 }
+

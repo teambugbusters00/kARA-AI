@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 /// Regression: an install left on the Demo model planned and never acted, with
 /// one small line to say so, while a Codex CLI signed in with ChatGPT sat unused.
@@ -69,3 +69,4 @@ import Testing
         #expect(ModelChoice.providerAfterChatGPTOff(previous: "gone") == ModelChoice.defaultProvider)
     }
 }
+

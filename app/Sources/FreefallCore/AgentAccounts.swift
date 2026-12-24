@@ -1,10 +1,10 @@
-import Foundation
+﻿import Foundation
 
 /// "Signed in on this Mac": which agent CLIs are installed and signed in,
 /// found by running each CLI's own status command. Onboarding shows these
 /// first, so a user with a plan already set up does not paste a key.
 ///
-/// Same boundary as `ChatGPTPlan`: Freefall finds the CLI in the usual
+/// Same boundary as `ChatGPTPlan`: kARA AI finds the CLI in the usual
 /// install folders and absolute PATH folders, runs it only if `trustedExecutable`
 /// passes, with a trimmed environment (no keys) and the home folder as working
 /// folder. It never reads, copies or opens another tool's credential files or
@@ -42,7 +42,7 @@ public enum AgentCLI: String, CaseIterable, Sendable {
     }
 
     /// An explicit path for this CLI (absolute; nothing else is tried).
-    public var explicitVariable: String? { self == .codex ? "FREEFALL_CODEX_BIN" : nil }
+    public var explicitVariable: String? { self == .codex ? "kARA AI_CODEX_BIN" : nil }
 
     /// What the card's button does.
     public var route: AgentRoute {
@@ -62,7 +62,7 @@ public enum AgentCLI: String, CaseIterable, Sendable {
         switch self {
         case .codex: return "Your ChatGPT plan through the Codex CLI. No API key."
         case .claude: return "Anthropic lets only its own apps use a Claude plan. Add an Anthropic API key instead."
-        case .antigravity: return "Freefall cannot use Antigravity yet. A Gemini API key works today."
+        case .antigravity: return "kARA AI cannot use Antigravity yet. A Gemini API key works today."
         }
     }
 
@@ -119,7 +119,7 @@ public enum AgentAccount: Equatable, Sendable {
 ///
 /// The CLI starts in a process group of its own (posix_spawn with
 /// POSIX_SPAWN_SETPGROUP), so a timeout stops the whole group: a child it
-/// left behind is stopped too, as `run_status` does in src/freefall/accounts.py.
+/// left behind is stopped too, as `run_status` does in src/kARA AI/accounts.py.
 /// No other descriptor of this app reaches it (POSIX_SPAWN_CLOEXEC_DEFAULT).
 public enum CLIProbe {
     public struct Result: Equatable, Sendable {
@@ -294,3 +294,4 @@ public enum AgentAccounts {
         AgentCLI.allCases.filter { found[$0]?.signedIn == true }
     }
 }
+

@@ -1,8 +1,8 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 private final class CapturePasteboard: PasteboardWriting {
     var text: String?
@@ -14,8 +14,8 @@ private final class CapturePasteboard: PasteboardWriting {
 
 @MainActor
 private func reportState(logDir: URL) -> (AppState, CapturePasteboard) {
-    KeychainStore.service = "ai.freefall.report-tests"
-    let suite = "ai.freefall.app.report-tests"
+    KeychainStore.service = "ai.kARA AI.report-tests"
+    let suite = "ai.kARA AI.app.report-tests"
     let store = UserDefaults(suiteName: suite)!
     store.removePersistentDomain(forName: suite)
     let s = AppState(store: store)
@@ -59,3 +59,4 @@ private func reportState(logDir: URL) -> (AppState, CapturePasteboard) {
     #expect(!text.contains("sk-proj-reportsecret"))
     #expect(!text.contains("Dana"), "neither the request nor the model's summary")
 }
+

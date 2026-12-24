@@ -1,7 +1,7 @@
-import AudioToolbox
+﻿import AudioToolbox
 import AVFoundation
 import Testing
-@testable import FreefallClient
+@testable import kARA AIClient
 
 /// Synthetic microphone data. No audio device, tap or permission prompt.
 @Suite struct DiscreteMicrophoneTests {
@@ -31,3 +31,4 @@ import Testing
         #expect(!silent.isEmpty && AudioLevel.rms(silent) < 0.001)
     }
 }
+

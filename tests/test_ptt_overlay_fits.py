@@ -1,4 +1,4 @@
-"""#544: every push-to-talk error fits the app's 40-character overlay, whole.
+﻿"""#544: every push-to-talk error fits the app's 40-character overlay, whole.
 
 The Mac overlay shows an `audio` error's message only when it fits
 (CompanionNotice.limit); a longer one is replaced by "I could not hear that",
@@ -14,18 +14,18 @@ import pytest
 from test_server import HEADER, client, send, until
 from test_voice_local import CONNECT_FAILS, FakeWhisper, offline  # noqa: F401  (fixture)
 
-from freefall.audio import stt as stt_mod
-from freefall.audio.local_speech import NO_RUNTIME, LocalSpeechError
-from freefall.config import Config
-from freefall.server import session as session_mod
-from freefall.server.session import OVERLAY_CHARS, Session
+from kARA AI.audio import stt as stt_mod
+from kARA AI.audio.local_speech import NO_RUNTIME, LocalSpeechError
+from kARA AI.config import Config
+from kARA AI.server import session as session_mod
+from kARA AI.server.session import OVERLAY_CHARS, Session
 
 VOICED = b"\x00\x10\x00\xf0" * 8000  # speech-like PCM16, not silence
-LIMIT = 40  # app/Sources/FreefallCore/CompanionNotice.swift: limit
+LIMIT = 40  # app/Sources/kARA AICore/CompanionNotice.swift: limit
 
 
 def test_overlay_limit_matches_the_app():
-    swift = open("app/Sources/FreefallCore/CompanionNotice.swift").read()
+    swift = open("app/Sources/kARA AICore/CompanionNotice.swift").read()
     assert f"public static let limit = {LIMIT}" in swift
     assert OVERLAY_CHARS == LIMIT
 
@@ -78,7 +78,7 @@ def _closed_port():
 
 def test_no_local_whisper_server_fits_and_logs_the_detail(offline, monkeypatch, capsys):  # noqa: F811
     port = _closed_port()
-    monkeypatch.setenv("FREEFALL_WHISPER_LOCAL_BASE_URL", f"http://127.0.0.1:{port}/v1")
+    monkeypatch.setenv("kARA AI_WHISPER_LOCAL_BASE_URL", f"http://127.0.0.1:{port}/v1")
     err, last_error = _listen(Config(stt="whisper-local", provider="fake:scripted", decider="local"), monkeypatch)
     assert err == {"code": "audio", "message": "No local Whisper server. See Settings.", "speech_fallback": True}
     assert len(err["message"]) <= LIMIT
@@ -99,7 +99,7 @@ def test_no_local_whisper_server_fits_and_logs_the_detail(offline, monkeypatch, 
 )
 def test_local_whisper_failures_fit(offline, monkeypatch, fake, message):  # noqa: F811
     server = FakeWhisper(**fake)
-    monkeypatch.setenv("FREEFALL_WHISPER_LOCAL_BASE_URL", server.url)
+    monkeypatch.setenv("kARA AI_WHISPER_LOCAL_BASE_URL", server.url)
     try:
         err, _ = _listen(Config(stt="whisper-local", provider="fake:scripted", decider="local"), monkeypatch)
     finally:
@@ -205,3 +205,4 @@ def test_no_speech_empty_busy_and_too_long_fit(monkeypatch):
     assert messages[2] == "Over 120 s. Say it in parts."
     assert all(0 < len(m) <= LIMIT for m in messages), messages
     assert len("Still transcribing, try again") <= LIMIT  # audio_busy (test_issue264_ptt)
+

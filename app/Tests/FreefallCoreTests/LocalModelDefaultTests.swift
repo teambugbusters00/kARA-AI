@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// X, 16 Dec: "overhyped, lots of options but not working very well". Picking
 /// Local gave a 7B Qwen2.5-VL that clicks in pixels, while the README already
@@ -16,10 +16,11 @@ import Testing
     @Test func onboardingNamesTheExactPullCommand() {
         let empty = BrainLaunch.localPullHint(model: "")
         #expect(empty.contains("ollama pull qwen3-vl:4b-instruct once in Terminal (a 3.3 GB download)"))
-        #expect(empty.contains("Freefall never downloads it for you."))
+        #expect(empty.contains("kARA AI never downloads it for you."))
         #expect(BrainLaunch.localPullHint(model: "qwen3-vl:4b-instruct") == empty)
         let other = BrainLaunch.localPullHint(model: " llava:13b ")
         #expect(other.contains("ollama pull llava:13b once in Terminal."))
         #expect(!other.contains("GB"), "the size is known only for the default")
     }
 }
+

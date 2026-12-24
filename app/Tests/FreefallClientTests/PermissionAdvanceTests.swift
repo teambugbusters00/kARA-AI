@@ -1,4 +1,4 @@
-import FreefallClient
+﻿import kARA AIClient
 import Testing
 
 @Test func pendingPermissionAdvanceDoesNotSkipAnotherPage() async {
@@ -21,3 +21,4 @@ import Testing
         throw CancellationError()
     }, current: { 0 })))
 }
+

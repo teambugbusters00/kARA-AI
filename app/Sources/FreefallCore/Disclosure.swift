@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 
-/// What Freefall tells people about the data it sends, and to whom. Pure, so
+/// What kARA AI tells people about the data it sends, and to whom. Pure, so
 /// the wording is tested and the same in onboarding, the popover and the
 /// menu bar.
 public enum Disclosure {
@@ -89,7 +89,7 @@ public enum Disclosure {
         return company
     }
 
-    /// Who receives data while Freefall runs: the planner's company (with the
+    /// Who receives data while kARA AI runs: the planner's company (with the
     /// model's company when a router forwards it), the Live model's (pass it
     /// only while Live is on), and OpenAI when its key is saved
     /// (push-to-talk speech-to-text and the safety check).
@@ -150,11 +150,11 @@ public enum Disclosure {
         }
     }
 
-    /// The decider the brain the app starts will use: FREEFALL_DECIDER,
+    /// The decider the brain the app starts will use: kARA AI_DECIDER,
     /// else the top-level `decider` in the brain's config file. nil when
     /// neither is set (the brain's default, OpenAI Decisions).
     public static func deciderSpec(env: [String: String], configText: String?) -> String? {
-        if let v = env["FREEFALL_DECIDER"], !v.isEmpty { return v }
+        if let v = env["kARA AI_DECIDER"], !v.isEmpty { return v }
         return configValue(section: "", key: "decider", configText: configText)
     }
 
@@ -195,18 +195,18 @@ public enum Disclosure {
     }
 
     /// The Ollama base URL the brain the app starts will use: the
-    /// FREEFALL_OLLAMA_BASE_URL variable, else `ollama` under
+    /// kARA AI_OLLAMA_BASE_URL variable, else `ollama` under
     /// `[base_urls]` (or `base_urls.ollama`) in the brain's config file.
     public static func ollamaBaseURL(env: [String: String], configText: String?) -> String? {
         baseURL(vendor: "ollama", env: env, configText: configText)
     }
 
     /// A vendor's base URL as the brain the app starts will read it
-    /// (`Config.base_url_unchecked`): FREEFALL_<VENDOR>_BASE_URL, else
+    /// (`Config.base_url_unchecked`): kARA AI_<VENDOR>_BASE_URL, else
     /// `<vendor>` under `[base_urls]` (or `base_urls.<vendor>`) in the config
     /// file. nil when neither is set (the brain's default).
     public static func baseURL(vendor: String, env: [String: String], configText: String?) -> String? {
-        let name = "FREEFALL_\(vendor.uppercased().replacingOccurrences(of: "-", with: "_"))_BASE_URL"
+        let name = "kARA AI_\(vendor.uppercased().replacingOccurrences(of: "-", with: "_"))_BASE_URL"
         if let v = env[name], !v.isEmpty { return v }
         return configValue(section: "base_urls", key: vendor, configText: configText)
     }
@@ -225,18 +225,18 @@ public enum Disclosure {
     /// With memory on (the default) it also says what memory sends.
     public static func firstRun(recipients: [String], voiceLocal: Bool = false, memoryOn: Bool = false) -> String {
         guard !recipients.isEmpty else {
-            let base = "Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
+            let base = "kARA AI reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
             return memoryOn ? base + " " + memoryLocal : base
         }
         let base = voiceLocal
-            ? "Freefall sends your screen and the text of the app you are using to \(list(recipients)), while it is running. Your voice stays on this Mac."
-            : "Freefall sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
+            ? "kARA AI sends your screen and the text of the app you are using to \(list(recipients)), while it is running. Your voice stays on this Mac."
+            : "kARA AI sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
         return memoryOn ? base + " " + memorySent : base
     }
 
     static let voiceStays = "; your voice stays on this Mac"
 
-    /// Push to talk's last speech path (FreefallClient/OnDeviceSpeech.swift),
+    /// Push to talk's last speech path (kARA AIClient/OnDeviceSpeech.swift),
     /// shown under the first-run text: it sends nothing, so it adds no company.
     public static let onDeviceSpeech =
         "If your speech setting cannot turn a push to talk into text, Apple's speech recognition does it on this Mac. Nothing is sent for that."
@@ -254,13 +254,13 @@ public enum Disclosure {
         guard let recipient else {
             return "Notes for one app stay on this Mac: the model you picked runs here."
         }
-        return "Notes for one app go to \(recipient) with requests while that app is the one Freefall works in or the one in front."
+        return "Notes for one app go to \(recipient) with requests while that app is the one kARA AI works in or the one in front."
     }
 
     /// Memory (Settings > Privacy), when the model is remote.
-    public static let memorySent = "Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac in ~/.freefall."
+    public static let memorySent = "Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac in ~/.kARA AI."
     /// Memory with a model on this Mac: nothing leaves it.
-    public static let memoryLocal = "Memory is on: your recent tasks and stated preferences stay on this Mac in ~/.freefall."
+    public static let memoryLocal = "Memory is on: your recent tasks and stated preferences stay on this Mac in ~/.kARA AI."
 
     /// The first-run screen for the current setup. The Live model's company
     /// is named only while Live is on: with Live off nothing goes to it, so
@@ -322,8 +322,8 @@ public enum Disclosure {
     /// The line under it, next to the Private mode link.
     public static let privateModeHint = "Private mode sends only the windows of one app you pick."
 
-    /// The menu-bar line. While Freefall works on something (a task, push to
-    /// talk, Live): "Screen → OpenAI", "Safari → OpenAI, Google". While idle
+    /// The menu-bar line. While kARA AI works on something (a task, push to
+    /// talk, Live): "Screen â†’ OpenAI", "Safari â†’ OpenAI, Google". While idle
     /// frames stay with the brain on this Mac until you ask: "Shared with
     /// OpenAI when you ask".
     public static func menuBarTitle(capture: CaptureMode, targetApp: String?, recipients: [String], active: Bool = true) -> String {
@@ -331,7 +331,7 @@ public enum Disclosure {
         if capture == .app && app == nil { return "Private: no app picked" }
         if recipients.isEmpty { return "Stays on this Mac" }
         guard active else { return "Shared with \(list(recipients)) when you ask" }
-        return "\(capture == .screen ? "Screen" : app ?? "") → \(recipients.joined(separator: ", "))"
+        return "\(capture == .screen ? "Screen" : app ?? "") â†’ \(recipients.joined(separator: ", "))"
     }
 
     /// The indicator sentence (tooltip, popover, Settings): what is sent, and
@@ -356,3 +356,4 @@ public enum Disclosure {
         }
     }
 }
+

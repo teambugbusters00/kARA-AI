@@ -1,4 +1,4 @@
-"""Everyday lines that must not ask, and the replay set for the always-ask
+﻿"""Everyday lines that must not ask, and the replay set for the always-ask
 rule.
 
 `REVIEW_EVERYDAY` is a review's probe of the rule: 83 everyday lines,
@@ -190,7 +190,7 @@ OURS_EVERYDAY = [
     ("row", "Purchased", "press #1", {}),
     ("row", "Payment methods", "press #1", {}),
     ("row", "Subscriptions", "press #1", {}),
-    ("menuitem", "Passwords…", "press #1", {}),
+    ("menuitem", "Passwordsâ€¦", "press #1", {}),
     ("cell", "Payment due 5 May", "press #1", {}),
     ("cell", "Buy milk", "press #1", {}),
     ("cell", "Sign lease", "press #1", {}),
@@ -222,8 +222,8 @@ def element(platform: str, n: int, kind: str, name: str, **kw) -> dict:
 
 def everyday_line(platform: str, case: tuple):
     """(command, assess keywords) for one everyday line on `platform`."""
-    from freefall.commands import parse_line
-    from freefall.elements import parse_table
+    from kARA AI.commands import parse_line
+    from kARA AI.elements import parse_table
 
     kind, name, text, extra = case
     extra = dict(extra)
@@ -238,7 +238,7 @@ def everyday_line(platform: str, case: tuple):
         row = {k: v for k, v in e.items() if k != "n"}
         kw["targets"] = [row]
         if under:
-            from freefall.commands import element_describe
+            from kARA AI.commands import element_describe
 
             kw["under"] = element_describe(row)
     return cmd, kw
@@ -254,9 +254,9 @@ def _must_ask_words() -> list[tuple[str, str]]:
     out += [(w, "field") for w in t.MORE_PURCHASES[-7:] + t.MORE_CREDENTIALS + t.MORE_SIGNATURES]
     out += [(w, "button") for w, _ in t.SPLIT_NAMES]
     out += [(w, "field") for w in ("Password", "Username", "Card number", "CVV", "Verification code")]
-    out += [(w, "field") for w in ("Contraseña", "Type your signature", "Signature pad")]
+    out += [(w, "field") for w in ("ContraseÃ±a", "Type your signature", "Signature pad")]
     out += [(w, "button") for w in ("Sign in", "Log in", "Anmelden", "Sign", "Adopt and sign", "Unterschreiben")]
-    out += [(w, "button") for w in ("Pay now", "立即购买", "Jetzt kaufen", "Login Items", "Touch ID & Password")]
+    out += [(w, "button") for w in ("Pay now", "ç«‹å³è´­ä¹°", "Jetzt kaufen", "Login Items", "Touch ID & Password")]
     out += [(w, "button") for w in ("Wallet & Apple Pay", "Payment methods")]
     return list(dict.fromkeys(out))
 
@@ -324,10 +324,10 @@ def run_replay(as_host) -> dict[str, str]:
     """{f"{id}|{platform}|{confirmations}|{score}": action} for the gate on
     the import path. `as_host(platform)`: a context manager that reads key
     names as on that OS (tests/brain_host.py)."""
-    from freefall.commands import parse_line
-    from freefall.decide.fake import FakeDecider
-    from freefall.elements import parse_table
-    from freefall.safety.gate import SafetyGate
+    from kARA AI.commands import parse_line
+    from kARA AI.decide.fake import FakeDecider
+    from kARA AI.elements import parse_table
+    from kARA AI.safety.gate import SafetyGate
 
     cases = replay_cases()
     out: dict[str, str] = {}
@@ -355,3 +355,4 @@ def run_replay(as_host) -> dict[str, str]:
             for confirmations, score in SETTINGS:
                 asyncio.run(go(confirmations, score))
     return out
+

@@ -1,4 +1,4 @@
-"""A delete shortcut split across hold and press lines must still ask.
+﻿"""A delete shortcut split across hold and press lines must still ask.
 
 Ports public #332 (chenyangsu) as dev's gate takes it. The probes follow
 the categories of Adel Dahani's (Platform) review of #332: reverse order,
@@ -15,12 +15,12 @@ import pytest
 
 from brain_host import as_brain_host
 
-from freefall.commands import parse_line
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.safety.gate import SafetyGate
-from freefall.server.dispatch import WireGate
-from freefall.server.session import Session
+from kARA AI.commands import parse_line
+from kARA AI.config import Config
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.server.dispatch import WireGate
+from kARA AI.server.session import Session
 
 MAC_SPLITS = [
     # public #332's own cases
@@ -213,3 +213,4 @@ def test_confirmations_off_allows_and_names_the_shortcut(monkeypatch, platform, 
 @pytest.mark.parametrize("lines", [["hold cmd", "press t"], ["hold shift", "press delete"], ["hold cmd", "hold up"]])
 def test_held_keys_that_make_no_delete_shortcut_do_not_ask(lines):
     assert [v.action for v in asyncio.run(in_order(gate(), lines))] == ["allow"] * len(lines)
+

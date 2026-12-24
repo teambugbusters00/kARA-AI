@@ -1,11 +1,11 @@
-//! Top-level windows as X11 lists them, and which of them a Private-mode
+﻿//! Top-level windows as X11 lists them, and which of them a Private-mode
 //! frame may be built from. Pure: the X11 backend fills `X11Window` from
 //! `_NET_CLIENT_LIST_STACKING` (or the root's children without a window
 //! manager), `_NET_WM_PID`, the geometry and the map state.
 
 use std::collections::HashMap;
 
-use freefall_client_core::privacy::{ProcessProbe, TargetBinding, WindowInfo, is_password_manager, visible_vaults};
+use kARA AI_client_core::privacy::{ProcessProbe, TargetBinding, WindowInfo, is_password_manager, visible_vaults};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct X11Window {
@@ -390,10 +390,10 @@ mod tests {
 
     #[test]
     fn no_frame_is_sent_after_a_resize_right_after_tracking() {
-        use freefall_client_core::fakes::{self, FakeCapture};
-        use freefall_client_core::privacy::CaptureScope;
-        use freefall_client_core::transport::{Transport, mem_pair};
-        use freefall_client_core::{Client, ClientConfig};
+        use kARA AI_client_core::fakes::{self, FakeCapture};
+        use kARA AI_client_core::privacy::CaptureScope;
+        use kARA AI_client_core::transport::{Transport, mem_pair};
+        use kARA AI_client_core::{Client, ClientConfig};
         use std::time::Duration;
 
         let target = TargetBinding {
@@ -415,9 +415,9 @@ mod tests {
         let grabs = capture.grabs.clone();
         backends.capture = Box::new(capture);
         let (client_end, mut brain) = mem_pair();
-        let created = r#"{"type":"session.created","id":"e","session":"s_1","ts":1.0,"data":{"session":"s_1","brain":"freefall/0.2"}}"#;
+        let created = r#"{"type":"session.created","id":"e","session":"s_1","ts":1.0,"data":{"session":"s_1","brain":"kARA AI/0.2"}}"#;
         brain.send_text(created.into()).unwrap();
-        let mut cfg = ClientConfig::new("freefall-linux");
+        let mut cfg = ClientConfig::new("kARA AI-linux");
         cfg.scope = CaptureScope::Private {
             display: 1,
             binding: target,
@@ -491,3 +491,4 @@ mod tests {
         assert!(private_sources(&owned, target, &[], display).is_err());
     }
 }
+

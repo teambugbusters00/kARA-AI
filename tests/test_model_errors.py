@@ -1,4 +1,4 @@
-"""A failed model call reaches the user with its real cause (#96): the
+﻿"""A failed model call reaches the user with its real cause (#96): the
 brain names the model, the adapter keeps the server's reason, and nothing
 on the way shows a key or a full URL. Every key here is synthetic."""
 
@@ -8,13 +8,13 @@ import json
 import httpx
 import pytest
 
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.providers import _http, get_provider
-from freefall.providers.base import Message, ProviderError
-from freefall.redact import error_text
-from freefall.server.session import failure_message
-from freefall.types import Frame
+from kARA AI.brain import RunResult
+from kARA AI.config import Config
+from kARA AI.providers import _http, get_provider
+from kARA AI.providers.base import Message, ProviderError
+from kARA AI.redact import error_text
+from kARA AI.server.session import failure_message
+from kARA AI.types import Frame
 
 import test_brain
 
@@ -128,7 +128,7 @@ def test_error_text_names_the_host_and_hides_urls():
     )
     assert error_text(httpx.ReadTimeout("", request=request)) == "ReadTimeout (api.example.com)"
     text = error_text(RuntimeError("failed for url 'https://user:pw" + AT + "api.example.com/v1/x?key=abc'\nmore"))
-    assert text == "RuntimeError: failed for url 'https://api.example.com/…' more"
+    assert text == "RuntimeError: failed for url 'https://api.example.com/â€¦' more"
     assert error_text(ProviderError("HTTP 500 from api.example.com")) == "HTTP 500 from api.example.com"
 
 
@@ -195,3 +195,4 @@ def test_without_verification_only_for_a_done_claim():
     assert (
         failure_message(claim) == "Task ended without verification: model said done but step_done returned no verdict"
     )
+

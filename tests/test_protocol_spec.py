@@ -1,4 +1,4 @@
-"""The machine-readable protocol (protocol/freefall-protocol.v1.json) against
+﻿"""The machine-readable protocol (protocol/kARA AI-protocol.v1.json) against
 the Python brain and the Swift client. No sockets, no models, no OS input.
 
 - the schema is valid and every example validates;
@@ -20,12 +20,12 @@ import pytest
 from jsonschema import Draft202012Validator
 from PIL import Image
 
-import freefall
-from freefall.config import Config
-from freefall.server import session as session_mod
-from freefall.server.session import HEADER, MODES, Session
+import kARA AI
+from kARA AI.config import Config
+from kARA AI.server import session as session_mod
+from kARA AI.server.session import HEADER, MODES, Session
 
-SPEC_NAME = "protocol/freefall-protocol.v1.json"
+SPEC_NAME = "protocol/kARA AI-protocol.v1.json"
 C2B, B2C = "client-to-brain", "brain-to-client"
 
 
@@ -40,7 +40,7 @@ ROOT = repo_root()
 SPEC = json.loads((ROOT / SPEC_NAME).read_text(encoding="utf-8"))
 DEFS = SPEC["$defs"]
 VALIDATOR = Draft202012Validator(SPEC)
-PKG = Path(freefall.__file__).resolve().parent
+PKG = Path(kARA AI.__file__).resolve().parent
 
 
 def events(direction: str) -> dict[str, str]:
@@ -235,8 +235,8 @@ DELETING_COMBOS = ("press cmd+delete", "press shift+del")
 
 
 def confirmed_combo(session) -> str:
-    from freefall.commands import parse_line
-    from freefall.server.dispatch import WireGate
+    from kARA AI.commands import parse_line
+    from kARA AI.server.dispatch import WireGate
 
     gate = WireGate(session, None)
     for line in DELETING_COMBOS:
@@ -253,8 +253,8 @@ def test_every_frame_of_a_fake_dry_run_session_validates(brain_os, monkeypatch):
     # client names no platform).
     from types import SimpleNamespace
 
-    from freefall import platforms
-    from freefall.act import keys
+    from kARA AI import platforms
+    from kARA AI.act import keys
 
     for module in (keys, platforms):
         monkeypatch.setattr(module, "sys", SimpleNamespace(platform=brain_os))
@@ -314,7 +314,7 @@ def test_every_frame_of_a_fake_dry_run_session_validates(brain_os, monkeypatch):
 
 # ------------------------------------------------------------------ Swift client (static)
 def swift_source() -> str:
-    for rel in ("app/Sources/FreefallCore/Protocol.swift", "clients/macos/Sources/FreefallCore/Protocol.swift"):
+    for rel in ("app/Sources/kARA AICore/Protocol.swift", "clients/macos/Sources/kARA AICore/Protocol.swift"):
         if (ROOT / rel).is_file():
             return (ROOT / rel).read_text(encoding="utf-8")
     pytest.skip("Swift client not in this checkout")
@@ -430,3 +430,4 @@ def test_swift_codable_fields_agree_with_the_spec():
         if schema["x-direction"] == C2B:
             always = {f for f, (_, opt) in fields.items() if not opt}
             assert required <= always, f"{swift_name} may omit required {sorted(required - always)}"
+

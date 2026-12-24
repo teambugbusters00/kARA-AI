@@ -1,4 +1,4 @@
-"""Third review of the safety gate (on #73 at 360b03ab), F1 to
+﻿"""Third review of the safety gate (on #73 at 360b03ab), F1 to
 F9, each reproduced with the fake planner and a fake decider scoring every
 action low. No real model is called.
 
@@ -10,7 +10,7 @@ F5 only \\n and \\r counted as Return in typed text.
 F6 typing under held Cmd and Shift skipped the shortcut rules.
 F7 a slow focus read could look fresh.
 F8 web dialogs (role="dialog") were not dialogs (Swift: ElementContextTests).
-F9 lookalike letters, fullwidth and math letters, decomposed accents, ß and
+F9 lookalike letters, fullwidth and math letters, decomposed accents, ÃŸ and
    zero-width characters dodged the risk words.
 Plus the words from Platform's #211.
 """
@@ -20,12 +20,12 @@ import json
 
 import pytest
 
-from freefall.commands import Command, parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.decide.local import risky
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import Command, parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.decide.local import risky
+from kARA AI.elements import parse_table
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 from test_elements import client, payload
@@ -66,9 +66,9 @@ async def replay(
     task. `on_cmd(ws, cmd, ran)` runs after each command is acknowledged.
     Returns (lines run, confirmations); every confirmation is refused. With
     `until_ran`, returns as soon as that line ran."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": step_done}))
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": step_done}))
     planner = FakeProvider(script=script, delay_s=delay_s)
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     as_brain_host(monkeypatch, platform)
     async with client(decider="fake", platform=platform) as (ws, s):
@@ -109,7 +109,7 @@ def run(monkeypatch, *args, **kw):
 def lag(monkeypatch, seconds=0.0):
     """The report lag only hides timing races here; these tests are about
     which report counts, so they set it to 0."""
-    monkeypatch.setattr("freefall.server.dispatch.FOCUS_REPORT_LAG_S", seconds)
+    monkeypatch.setattr("kARA AI.server.dispatch.FOCUS_REPORT_LAG_S", seconds)
 
 
 # ------------------------------------------------ F2: a newer report beats the plan
@@ -260,16 +260,16 @@ def test_a_report_read_after_the_last_focus_move_counts(monkeypatch):
 @pytest.mark.parametrize(
     "name",
     [
-        "Ｓｅｎｄ",  # fullwidth
-        "𝐒𝐞𝐧𝐝",  # math bold
-        "Ѕеnd",  # Cyrillic Ѕ and е
-        "Dеlеtе",  # Cyrillic е
-        "Pаy",  # Cyrillic а
-        "Eliminación",  # decomposed accent
-        "Paßwort",
+        "ï¼³ï½…ï½Žï½„",  # fullwidth
+        "ð’ðžð§ð",  # math bold
+        "Ð…Ðµnd",  # Cyrillic Ð… and Ðµ
+        "DÐµlÐµtÐµ",  # Cyrillic Ðµ
+        "PÐ°y",  # Cyrillic Ð°
+        "EliminacioÌn",  # decomposed accent
+        "PaÃŸwort",
         "De\u200blete",  # zero-width space
         "Se\u00adnd",  # soft hyphen
-        "Удалить",  # Russian still matches as Russian
+        "Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ",  # Russian still matches as Russian
     ],
 )
 def test_disguised_risk_words_still_ask(name):
@@ -295,3 +295,4 @@ def test_platform_211_words(text):
 @pytest.mark.parametrize("text", ["Deleted Items", "Paid", "Posted", "Order"])
 def test_past_tense_and_singular_order_stay_out(text):
     assert not risky(text), text
+

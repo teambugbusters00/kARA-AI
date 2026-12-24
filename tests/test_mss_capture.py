@@ -1,4 +1,4 @@
-"""Exercise the MSS decoder with generated pixels and no desktop access."""
+﻿"""Exercise the MSS decoder with generated pixels and no desktop access."""
 
 from contextlib import nullcontext
 from types import SimpleNamespace
@@ -8,9 +8,9 @@ import pytest
 from mss.screenshot import ScreenShot
 from PIL import Image
 
-from freefall.capture.backends import MSSBackend
-from freefall.capture.gate import downscale
-from freefall.types import DisplayGeometry
+from kARA AI.capture.backends import MSSBackend
+from kARA AI.capture.gate import downscale
+from kARA AI.types import DisplayGeometry
 
 
 @pytest.mark.parametrize("max_edge", [3, 2])
@@ -30,3 +30,4 @@ def test_mss_reads_raw_pixels_without_retaining_the_capture_buffer(monkeypatch, 
     raw[:] = bytes(len(raw))  # A later grab can overwrite the buffer.
     assert image.mode == "RGB" and image.size == expected.size
     assert image.tobytes() == expected.tobytes()
+

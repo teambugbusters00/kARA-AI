@@ -1,19 +1,19 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 @Suite struct DisclosureTests {
     @Test func firstRunTextNamesTheProvider() {
         #expect(Disclosure.firstRun(recipients: ["OpenAI"])
-            == "Freefall sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
+            == "kARA AI sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
         #expect(Disclosure.firstRun(recipients: ["OpenRouter", "Google", "OpenAI"])
-            == "Freefall sends your screen, your voice and the text of the app you are using to OpenRouter, Google and OpenAI, while it is running.")
+            == "kARA AI sends your screen, your voice and the text of the app you are using to OpenRouter, Google and OpenAI, while it is running.")
         #expect(Disclosure.firstRun(recipients: []).contains("on this Mac only"))
     }
 
     @Test func voiceThatStaysOnTheMacIsNotListedAsSent() {
         #expect(Disclosure.firstRun(recipients: ["OpenAI"], voiceLocal: true)
-            == "Freefall sends your screen and the text of the app you are using to OpenAI, while it is running. Your voice stays on this Mac.")
+            == "kARA AI sends your screen and the text of the app you are using to OpenAI, while it is running. Your voice stays on this Mac.")
         // Live is refused while voice stays local, so its company is not a recipient.
         #expect(Disclosure.recipients(provider: "Anthropic", liveProvider: "gemini-live:gemini-4-live", openAIKey: true, voiceLocal: true)
             == ["Anthropic", "OpenAI"])
@@ -47,20 +47,20 @@ import Testing
         // The setup-level first run passes it through.
         #expect(Disclosure.firstRun(provider: "Anthropic", model: nil, liveProvider: "gemini-live:x", liveOn: true,
                                     openAIKey: false, voiceLocal: true)
-            == "Freefall sends your screen and the text of the app you are using to Anthropic, while it is running. Your voice stays on this Mac.")
+            == "kARA AI sends your screen and the text of the app you are using to Anthropic, while it is running. Your voice stays on this Mac.")
         #expect(Disclosure.firstRun(provider: "Anthropic", model: nil, liveProvider: "gemini-live:x", liveOn: true, openAIKey: false)
             .contains("to Anthropic and Google"))
     }
 
     @Test func localVoiceAndMemoryBothShow() {
         let both = Disclosure.firstRun(recipients: ["OpenAI"], voiceLocal: true, memoryOn: true)
-        #expect(both == "Freefall sends your screen and the text of the app you are using to OpenAI, while it is running. Your voice stays on this Mac. "
+        #expect(both == "kARA AI sends your screen and the text of the app you are using to OpenAI, while it is running. Your voice stays on this Mac. "
             + Disclosure.memorySent)
         #expect(!both.contains("your voice and"))
         // The setup-level overload passes both through.
         #expect(Disclosure.firstRun(provider: "Anthropic", model: nil, liveProvider: "gemini-live:x", liveOn: true,
                                     openAIKey: false, voiceLocal: true, memoryOn: true)
-            == "Freefall sends your screen and the text of the app you are using to Anthropic, while it is running. Your voice stays on this Mac. "
+            == "kARA AI sends your screen and the text of the app you are using to Anthropic, while it is running. Your voice stays on this Mac. "
             + Disclosure.memorySent)
     }
 
@@ -70,7 +70,7 @@ import Testing
         #expect(off == Disclosure.firstRun(recipients: ["OpenAI"]))  // unchanged when off
         #expect(!off.contains("Memory"))
         #expect(on == off + " " + Disclosure.memorySent)
-        #expect(on.contains("recent tasks and stated preferences") && on.contains("~/.freefall"))
+        #expect(on.contains("recent tasks and stated preferences") && on.contains("~/.kARA AI"))
         // A model on this Mac: memory stays there too.
         let local = Disclosure.firstRun(recipients: [], memoryOn: true)
         #expect(local.hasSuffix(Disclosure.memoryLocal))
@@ -100,7 +100,7 @@ import Testing
                                     liveOn: true, openAIKey: false).contains("to Google,"))
         #expect(Disclosure.firstRun(provider: "OpenAI", model: "gpt-6-luna", liveProvider: "gemini-live:gemini-4-live",
                                     liveOn: false, openAIKey: true)
-            == "Freefall sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
+            == "kARA AI sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
         #expect(Disclosure.firstRun(provider: "Anthropic", model: nil, liveProvider: "gemini-live:gemini-4-live",
                                     liveOn: true, openAIKey: false).contains("to Anthropic and Google,"))
     }
@@ -112,10 +112,10 @@ import Testing
         #expect(Disclosure.recipients(provider: ChatGPTPlan.providerName, liveProvider: nil, openAIKey: false) == ["OpenAI"])
         let text = Disclosure.firstRun(provider: ChatGPTPlan.providerName, model: nil, liveProvider: "gemini-live:gemini-4-live",
                                        liveOn: false, openAIKey: false)
-        #expect(text == "Freefall sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
+        #expect(text == "kARA AI sends your screen, your voice and the text of the app you are using to OpenAI, while it is running.")
         #expect(Disclosure.menuBarTitle(capture: .screen, targetApp: nil,
                                         recipients: Disclosure.recipients(provider: ChatGPTPlan.providerName, liveProvider: nil,
-                                                                          openAIKey: false)) == "Screen → OpenAI")
+                                                                          openAIKey: false)) == "Screen â†’ OpenAI")
     }
 
     /// Picking DeepSeek (planner, and push to talk when no OpenAI key is
@@ -205,7 +205,7 @@ import Testing
         // Where the brain reads it: the variable first, then the config file.
         let toml = "provider = \"ollama:x\"\n[base_urls]\nollama = \"http://gpu-box.example.net:11434/v1\" # remote\n"
         #expect(Disclosure.ollamaBaseURL(env: [:], configText: toml) == "http://gpu-box.example.net:11434/v1")
-        #expect(Disclosure.ollamaBaseURL(env: ["FREEFALL_OLLAMA_BASE_URL": "http://10.0.0.5/v1"], configText: toml)
+        #expect(Disclosure.ollamaBaseURL(env: ["kARA AI_OLLAMA_BASE_URL": "http://10.0.0.5/v1"], configText: toml)
             == "http://10.0.0.5/v1")
         #expect(Disclosure.ollamaBaseURL(env: [:], configText: "base_urls.ollama = 'http://h/v1'\n") == "http://h/v1")
         #expect(Disclosure.ollamaBaseURL(env: [:], configText: "[base_urls]\nopenai = \"x\"\n") == nil)
@@ -234,7 +234,7 @@ import Testing
         #expect(Disclosure.plannerName(provider: "OpenAI", model: "gpt-6-luna") == "OpenAI")
         #expect(Disclosure.plannerName(provider: "Local", model: "qwen/qwen2.5vl") == nil)  // stays on the Mac
         #expect(Disclosure.firstRun(recipients: ["OpenRouter (Google model)", "OpenAI"])
-            == "Freefall sends your screen, your voice and the text of the app you are using to OpenRouter (Google model) and OpenAI, while it is running.")
+            == "kARA AI sends your screen, your voice and the text of the app you are using to OpenRouter (Google model) and OpenAI, while it is running.")
     }
 
     /// Idle: frames stay with the brain on this Mac until you ask.
@@ -257,8 +257,8 @@ import Testing
             == "Private: sending only Safari to OpenAI and Google")
         #expect(Disclosure.indicator(capture: .app, targetApp: nil, recipients: ["OpenAI"]).contains("pick an app"))
         #expect(Disclosure.indicator(capture: .screen, targetApp: nil, recipients: []) == "Your screen, voice and app text stay on this Mac")
-        #expect(Disclosure.menuBarTitle(capture: .screen, targetApp: nil, recipients: ["OpenAI", "Google"]) == "Screen → OpenAI, Google")
-        #expect(Disclosure.menuBarTitle(capture: .app, targetApp: "Safari", recipients: ["OpenAI"]) == "Safari → OpenAI")
+        #expect(Disclosure.menuBarTitle(capture: .screen, targetApp: nil, recipients: ["OpenAI", "Google"]) == "Screen â†’ OpenAI, Google")
+        #expect(Disclosure.menuBarTitle(capture: .app, targetApp: "Safari", recipients: ["OpenAI"]) == "Safari â†’ OpenAI")
     }
 
     @Test func sessionCreateCarriesCaptureAndConfirmations() throws {
@@ -338,7 +338,7 @@ import Testing
             decider = "x"
             """
         #expect(Disclosure.deciderSpec(env: [:], configText: toml) == "gemini-decision:gemini-decision-2")
-        #expect(Disclosure.deciderSpec(env: ["FREEFALL_DECIDER": "local"], configText: toml) == "local")
+        #expect(Disclosure.deciderSpec(env: ["kARA AI_DECIDER": "local"], configText: toml) == "local")
         #expect(Disclosure.deciderSpec(env: [:], configText: "[base_urls]\ndecider = \"x\"\n") == nil)
         #expect(Disclosure.deciderSpec(env: [:], configText: nil) == nil)
         // Base URLs read the same way as before.
@@ -348,3 +348,4 @@ import Testing
             == "http://a/v1")
     }
 }
+

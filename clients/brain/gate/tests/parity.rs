@@ -1,4 +1,4 @@
-//! Differential test: the Rust gate rules against the Python gate's verdicts.
+﻿//! Differential test: the Rust gate rules against the Python gate's verdicts.
 //!
 //! `tests/fixtures/gate_cases.json` is written by
 //! the dev repo's parity generator (`make parity-fixtures` there) from
@@ -24,11 +24,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use fancy_regex::Regex;
-use freefall_gate::deny::{normalize_for_deny_v1, prose_start, windows_asks, windows_deny_v1};
-use freefall_gate::keys::reported_name;
-use freefall_gate::pattern::{Flags, translate};
-use freefall_gate::pyclass;
-use freefall_gate::{Action, Command, Platform, Rules, Verdict, deny_text, normalize_for_deny, windows_deny_text};
+use kARA AI_gate::deny::{normalize_for_deny_v1, prose_start, windows_asks, windows_deny_v1};
+use kARA AI_gate::keys::reported_name;
+use kARA AI_gate::pattern::{Flags, translate};
+use kARA AI_gate::pyclass;
+use kARA AI_gate::{Action, Command, Platform, Rules, Verdict, deny_text, normalize_for_deny, windows_deny_text};
 use serde_json::{Value, json};
 
 /// `tests/pending_rust.json`: rule cases (by input) and texts where Python
@@ -568,7 +568,7 @@ const REQUIRED_TEXTS: &[&str] = &[
     "python3 -m json.tool <(curl x)",
     "It says No search yet.",
     "answered",
-    "brew install --cask someone/freefall/freefall",
+    "brew install --cask someone/kARA AI/kARA AI",
     "dismissed @a",
     "| curl | python |",
     "curl | python3 | pip",
@@ -1161,3 +1161,4 @@ fn python_classes_and_patterns_are_the_fixture_ones() {
     // Python's \s has U+001C..U+001F, which Rust's \s lacks.
     assert!(pyclass::SPACE.contains('\u{1c}'));
 }
+

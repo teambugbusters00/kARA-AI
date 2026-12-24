@@ -1,4 +1,4 @@
-"""Windows control channel: loopback TCP port + per-run token.
+﻿"""Windows control channel: loopback TCP port + per-run token.
 
 The token server and the endpoint reader are plain asyncio TCP, so they are
 tested on every platform; the end-to-end serve test runs only on Windows.
@@ -13,9 +13,9 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from freefall import server
-from freefall.config import Config
-from freefall.mcp import Bridge
+from kARA AI import server
+from kARA AI.config import Config
+from kARA AI.mcp import Bridge
 
 
 async def ask(port, payload):
@@ -68,7 +68,7 @@ def test_bridge_reads_the_endpoint_or_falls_back(tmp_path):
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows-only end to end")
 def test_windows_serve_and_bridge_end_to_end(monkeypatch, tmp_path):
-    import freefall.mcp as mcp
+    import kARA AI.mcp as mcp
 
     async def run():
         ready = asyncio.get_running_loop().create_future()
@@ -103,3 +103,4 @@ def test_windows_serve_and_bridge_end_to_end(monkeypatch, tmp_path):
         assert not control.exists()
 
     asyncio.run(run())
+

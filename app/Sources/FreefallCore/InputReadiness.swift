@@ -1,12 +1,12 @@
-import Foundation
+﻿import Foundation
 
-/// What stops a typed or spoken request before Freefall can act on it,
+/// What stops a typed or spoken request before kARA AI can act on it,
 /// checked when the request is made, so a missing permission is named in the
 /// answer card instead of the request going nowhere.
 ///
 /// The usual case is an install done by someone else (or by an AI agent in a
-/// terminal): the permissions end up on the terminal, not on Freefall.app,
-/// and Freefall "does not take input". Each problem says it is Freefall that
+/// terminal): the permissions end up on the terminal, not on kARA AI.app,
+/// and kARA AI "does not take input". Each problem says it is kARA AI that
 /// needs the switch, where the switch is, and what to do after.
 public enum InputReadiness {
     public enum Input: Sendable { case typed, spoken }
@@ -54,7 +54,7 @@ public enum InputReadiness {
     }
 
     public struct Problem: Equatable, Sendable {
-        /// Stable name, also written to the status file `freefall-client doctor` reads.
+        /// Stable name, also written to the status file `kARA AI-client doctor` reads.
         public let id: String
         /// Short, for the companion (40 characters at most).
         public let short: String
@@ -65,31 +65,31 @@ public enum InputReadiness {
     static let settings = "System Settings > Privacy & Security"
 
     public static func screenRecording() -> Problem {
-        Problem(id: "screen-recording", short: "Allow Screen Recording for Freefall",
-                full: "Freefall cannot see the screen: Screen Recording is off for Freefall. Open \(settings) > "
-                    + "Screen & System Audio Recording, turn on Freefall (not your terminal), then quit and reopen Freefall. "
-                    + "If it is already on, remove Freefall with - and add this copy with +.")
+        Problem(id: "screen-recording", short: "Allow Screen Recording for kARA AI",
+                full: "kARA AI cannot see the screen: Screen Recording is off for kARA AI. Open \(settings) > "
+                    + "Screen & System Audio Recording, turn on kARA AI (not your terminal), then quit and reopen kARA AI. "
+                    + "If it is already on, remove kARA AI with - and add this copy with +.")
     }
 
     /// Settings note for a switch that is on in System Settings but does not
-    /// hold for this copy of Freefall: macOS keeps the grant of an older build
+    /// hold for this copy of kARA AI: macOS keeps the grant of an older build
     /// (an update or a rebuild changes the signature). Nil when nothing is off.
     public static func staleGrantNote(_ p: Permissions, controlName: String = ControlPermission.name()) -> String? {
         var off: [String] = []
         if !p.screenRecordingWorks { off.append("Screen Recording") }
         if !p.accessibility { off.append(controlName) }
         guard !off.isEmpty else { return nil }
-        return "Already on for Freefall in System Settings? macOS can keep the entry of an older copy after an "
-            + "update or a rebuild. In \(off.joined(separator: " and ")), select Freefall, remove it with -, "
-            + "add this copy with +, then quit and reopen Freefall."
+        return "Already on for kARA AI in System Settings? macOS can keep the entry of an older copy after an "
+            + "update or a rebuild. In \(off.joined(separator: " and ")), select kARA AI, remove it with -, "
+            + "add this copy with +, then quit and reopen kARA AI."
     }
 
     public static func accessibility(controlName: String = ControlPermission.name()) -> Problem {
         Problem(id: "accessibility",
-                short: controlName == "Accessibility" ? "Allow Accessibility for Freefall" : "Allow Freefall in Protection Override",
-                full: "Freefall cannot read or use other apps: \(controlName) is off for Freefall, so no screen is sent "
-                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on Freefall "
-                    + "(not your terminal). If it is already on, turn it off and on again, or remove Freefall with - "
+                short: controlName == "Accessibility" ? "Allow Accessibility for kARA AI" : "Allow kARA AI in Protection Override",
+                full: "kARA AI cannot read or use other apps: \(controlName) is off for kARA AI, so no screen is sent "
+                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on kARA AI "
+                    + "(not your terminal). If it is already on, turn it off and on again, or remove kARA AI with - "
                     + "and add this copy with +.")
     }
 
@@ -98,12 +98,12 @@ public enum InputReadiness {
         case .allowed, .notAsked:
             return nil  // not asked yet: starting the mic asks macOS
         case .denied:
-            return Problem(id: "microphone", short: "Allow the microphone for Freefall",
-                           full: "Freefall cannot hear you: the microphone is off for Freefall. Open \(settings) > "
-                               + "Microphone and turn on Freefall, or type your request instead.")
+            return Problem(id: "microphone", short: "Allow the microphone for kARA AI",
+                           full: "kARA AI cannot hear you: the microphone is off for kARA AI. Open \(settings) > "
+                               + "Microphone and turn on kARA AI, or type your request instead.")
         case .restricted:
             return Problem(id: "microphone", short: "The microphone is blocked here",
-                           full: "Freefall cannot hear you: the microphone is restricted on this Mac (by a profile "
+                           full: "kARA AI cannot hear you: the microphone is restricted on this Mac (by a profile "
                                + "or Screen Time). Type your request instead.")
         }
     }
@@ -126,11 +126,11 @@ public enum InputReadiness {
         problems(p, for: input, controlName: controlName).first
     }
 
-    // MARK: - Status file for `freefall-client doctor`
+    // MARK: - Status file for `kARA AI-client doctor`
 
-    /// What the app found, written to Application Support so `freefall-client doctor`
+    /// What the app found, written to Application Support so `kARA AI-client doctor`
     /// (run in a terminal, whose own permissions are a different app's) can
-    /// say what Freefall.app itself is missing. No keys, no text, no paths
+    /// say what kARA AI.app itself is missing. No keys, no text, no paths
     /// other than the app's own.
     public struct Status: Codable, Equatable, Sendable {
         public var version = 1
@@ -175,7 +175,7 @@ public enum InputReadiness {
     }
 
     public static func statusURL(home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL {
-        home.appendingPathComponent("Library/Application Support/Freefall/readiness.json")
+        home.appendingPathComponent("Library/Application Support/kARA AI/readiness.json")
     }
 
     /// Writes the status, readable by this user only. Never throws: a status
@@ -191,3 +191,4 @@ public enum InputReadiness {
         try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
     }
 }
+

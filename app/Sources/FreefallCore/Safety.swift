@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// Monotonic session clock in seconds; starts at 0 on `session.create`.
 public final class SessionClock: @unchecked Sendable {
@@ -53,7 +53,7 @@ public struct ObservedInput: Equatable, Sendable {
     public enum Kind: String, Sendable { case keyDown, keyUp, flagsChanged, mouseDown, mouseUp, mouseMove, mouseDrag, scroll }
     public var kind: Kind
     public var keyCode: UInt16?
-    /// kCGEventSourceUserData of the event; Freefall tags its own events.
+    /// kCGEventSourceUserData of the event; kARA AI tags its own events.
     public var userData: Int64
     public var time: Double
     /// Pointer location (Quartz global points) for mouse events, when known.
@@ -74,7 +74,7 @@ public struct ObservedInput: Equatable, Sendable {
         self.flags = flags
     }
 
-    public var isOurs: Bool { userData == Freefall.eventTag }
+    public var isOurs: Bool { userData == kARA AI.eventTag }
 }
 
 /// Decides what user input means for a running agent (user priority rules).
@@ -244,3 +244,4 @@ public struct FrameHistory: Sendable {
         return false
     }
 }
+

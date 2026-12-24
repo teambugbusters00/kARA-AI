@@ -1,12 +1,12 @@
-//! Key names as the gate reads a client's report of held keys: port of
-//! `_reported_name` in `freefall/server/dispatch.py`. The key tables and
-//! `normalize_key` are the line parser's (`freefall_lines::keys`), and
+﻿//! Key names as the gate reads a client's report of held keys: port of
+//! `_reported_name` in `kARA AI/server/dispatch.py`. The key tables and
+//! `normalize_key` are the line parser's (`kARA AI_lines::keys`), and
 //! `strip` and `lower` read characters as Python does
-//! (`freefall_pycompat::text`). `tests/parity.rs` checks every name, alias
+//! (`kARA AI_pycompat::text`). `tests/parity.rs` checks every name, alias
 //! and swept code point against Python.
 
-use freefall_lines::keys::normalize_key;
-use freefall_pycompat::text::{lower, strip};
+use kARA AI_lines::keys::normalize_key;
+use kARA AI_pycompat::text::{lower, strip};
 
 /// `_reported_name`: a client's held-key name as the gate names it.
 /// mouse_left is the mouse; the Windows and Linux clients send ctrl, alt
@@ -48,3 +48,4 @@ mod tests {
         assert_eq!(reported_name("delete", false), "delete");
     }
 }
+

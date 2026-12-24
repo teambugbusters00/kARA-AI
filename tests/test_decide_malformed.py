@@ -1,4 +1,4 @@
-"""A malformed decision answer must be a ValueError, not KeyError/TypeError.
+﻿"""A malformed decision answer must be a ValueError, not KeyError/TypeError.
 
 The deciders treat model output as untrusted input: every other bad value
 (wrong type, out-of-range number, unknown choice) is already reported as
@@ -11,8 +11,8 @@ import asyncio
 
 import pytest
 
-from freefall.decide.base import Question
-from freefall.decide.structured import StructuredDecider, answers
+from kARA AI.decide.base import Question
+from kARA AI.decide.structured import StructuredDecider, answers
 
 Q = Question("done", "predicate", "Is it done?")
 
@@ -67,3 +67,4 @@ def test_answers_rejects_malformed_rows_with_value_error(rows):
 def test_answers_keeps_a_valid_answer():
     (answer,) = answers([Q], [{"name": "done", "type": "predicate", "probability": 0.25}], "fixture", 0.0)
     assert answer.probability == 0.25
+

@@ -1,8 +1,8 @@
-import asyncio
+﻿import asyncio
 from types import SimpleNamespace
 
-from freefall.capture import ring as ring_module
-from freefall.types import Frame
+from kARA AI.capture import ring as ring_module
+from kARA AI.types import Frame
 
 
 def test_frame_wait_uses_the_remaining_deadline_instead_of_a_full_poll(monkeypatch):
@@ -22,3 +22,4 @@ def test_frame_wait_uses_the_remaining_deadline_instead_of_a_full_poll(monkeypat
 
     assert asyncio.run(ring.wait_for(lambda frame: True, timeout=0.25, poll=1.0)) is None
     assert calls == [0.25]
+

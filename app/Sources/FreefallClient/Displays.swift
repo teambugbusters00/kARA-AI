@@ -1,6 +1,6 @@
-import AppKit
+﻿import AppKit
 import CoreGraphics
-import FreefallCore
+import kARA AICore
 
 public enum Displays {
     /// Active displays in Quartz global points, main display first.
@@ -51,3 +51,4 @@ public enum Displays {
 
     public static var pointer: CGPoint { CGEvent(source: nil)?.location ?? .zero }
 }
+

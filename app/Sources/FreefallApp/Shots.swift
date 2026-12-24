@@ -1,13 +1,13 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
-/// `FreefallApp --shot NAME`: render one window with sample data so the
+/// `kARA AIApp --shot NAME`: render one window with sample data so the
 /// design can be checked against the mock. No brain, no microphone, no prompts.
 enum Shots {
     static var keep: [AnyObject] = []
-    static let suite = "ai.freefall.app.shots"
+    static let suite = "ai.kARA AI.app.shots"
 
     /// Sample settings go to a throwaway suite. They used to go to the user's
     /// own settings: a shot of the dry-run page left the real install on the
@@ -126,3 +126,4 @@ struct VisualEffect: NSViewRepresentable {
     }
     func updateNSView(_ v: NSVisualEffectView, context: Context) {}
 }
+

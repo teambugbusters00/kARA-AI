@@ -1,4 +1,4 @@
-"""Offline heuristic decider. No network, instant, deliberately conservative.
+﻿"""Offline heuristic decider. No network, instant, deliberately conservative.
 
 Used as the fallback when no decider key is configured and inside the safety
 gate when a remote decider times out.
@@ -37,16 +37,16 @@ RISKY = re.compile(
 # risky ("Delete Report 12? This cannot be undone.") asks unless it is one of
 # these; a name that is itself risky ("Cancel subscription") still asks.
 BACKS_OUT = re.compile(
-    r"^(cancel|no|not now|don['’]?t\b.*|keep\b.*|close|back|dismiss|never mind|"
-    r"cancelar|cerrar|no|annuler|fermer|non|abbrechen|schließen|nein|fechar|não|"
-    r"отмена|отменить|закрыть|нет|إلغاء|الغاء|إغلاق|اغلاق|لا|रद्द करें|रद्द|बंद करें|नहीं|"
-    r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오)$",
+    r"^(cancel|no|not now|don['â€™]?t\b.*|keep\b.*|close|back|dismiss|never mind|"
+    r"cancelar|cerrar|no|annuler|fermer|non|abbrechen|schlieÃŸen|nein|fechar|nÃ£o|"
+    r"Ð¾Ñ‚Ð¼ÐµÐ½Ð°|Ð¾Ñ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ|Ð·Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ|Ð½ÐµÑ‚|Ø¥Ù„ØºØ§Ø¡|Ø§Ù„ØºØ§Ø¡|Ø¥ØºÙ„Ø§Ù‚|Ø§ØºÙ„Ø§Ù‚|Ù„Ø§|à¤°à¤¦à¥à¤¦ à¤•à¤°à¥‡à¤‚|à¤°à¤¦à¥à¤¦|à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚|à¤¨à¤¹à¥€à¤‚|"
+    r"å–æ¶ˆ|å…³é—­|é—œé–‰|å¦|ã‚­ãƒ£ãƒ³ã‚»ãƒ«|é–‰ã˜ã‚‹|ã„ã„ãˆ|ì·¨ì†Œ|ë‹«ê¸°|ì•„ë‹ˆìš”|ì•„ë‹ˆì˜¤)$",
     re.I,
 )
 MILD = re.compile(r"\b(save|download|install|accept|allow|share|invite|reply|forward|close|quit)\b", re.I)
 IMPERATIVE = re.compile(
     r"\b(open|search|click|go to|find|show|type|scroll|close|play|send|write|move|start|stop|"
-    r"can you|could you|please|help me|let'?s|freefall)\b",
+    r"can you|could you|please|help me|let'?s|kARA AI)\b",
     re.I,
 )
 
@@ -55,27 +55,27 @@ IMPERATIVE = re.compile(
 # word boundaries; ar, hi, zh, ja, ko as plain substrings, since their words
 # are not split by \b). More risk words only ever ask for more confirmations.
 _RISKY_WORDS = (
-    "envía|enviar|envia|manda|mandar|borra|borrar|elimina|eliminar|compra|comprar|paga|pagar|publica|publicar|"
-    "transfiere|transferir|suprimir|pago|contraseña|iniciar sesión|darse de baja|darme de baja|"
-    "cancelar (?:la )?suscripción|realizar pedido|enviando|envío|envíos|eliminando|eliminación|borrando|"
-    "pagando|pagos|comprando|contraseñas|suprime|suprimiendo|"  # es
-    "envoie|envoyer|supprime|supprimer|efface|effacer|achète|acheter|paie|paye|payer|publie|publier|transfère|"
-    "transférer|virement|soumettre|retirer|paiement|mot de passe|se connecter|connexion|se désabonner|"
-    "désabonner|se désinscrire|désinscrire|commander|valider la commande|envoyez|envoyant|envoi|supprimez|"
+    "envÃ­a|enviar|envia|manda|mandar|borra|borrar|elimina|eliminar|compra|comprar|paga|pagar|publica|publicar|"
+    "transfiere|transferir|suprimir|pago|contraseÃ±a|iniciar sesiÃ³n|darse de baja|darme de baja|"
+    "cancelar (?:la )?suscripciÃ³n|realizar pedido|enviando|envÃ­o|envÃ­os|eliminando|eliminaciÃ³n|borrando|"
+    "pagando|pagos|comprando|contraseÃ±as|suprime|suprimiendo|"  # es
+    "envoie|envoyer|supprime|supprimer|efface|effacer|achÃ¨te|acheter|paie|paye|payer|publie|publier|transfÃ¨re|"
+    "transfÃ©rer|virement|soumettre|retirer|paiement|mot de passe|se connecter|connexion|se dÃ©sabonner|"
+    "dÃ©sabonner|se dÃ©sinscrire|dÃ©sinscrire|commander|valider la commande|envoyez|envoyant|envoi|supprimez|"
     "supprimant|suppression|payez|payant|paiements|achetez|achat|effacez|publiez|soumettez|mots de passe|"
-    "connectez-vous|désabonnez-vous|"  # fr
-    "sende|senden|schick|schicke|schicken|lösche|löschen|kaufe|kaufen|bezahle|bezahlen|zahle|zahlen|"
-    "veröffentliche|veröffentlichen|überweise|überweisen|absenden|abschicken|einreichen|entfernen|"
+    "connectez-vous|dÃ©sabonnez-vous|"  # fr
+    "sende|senden|schick|schicke|schicken|lÃ¶sche|lÃ¶schen|kaufe|kaufen|bezahle|bezahlen|zahle|zahlen|"
+    "verÃ¶ffentliche|verÃ¶ffentlichen|Ã¼berweise|Ã¼berweisen|absenden|abschicken|einreichen|entfernen|"
     "zahlung|passwort|kennwort|anmelden|einloggen|abbestellen|bestellen|zahlungspflichtig bestellen|"
-    "sendet|versenden|versende|verschicken|löscht|löschung|kauft|kauf|bezahlung|zahlungen|passwörter|"
-    "kennwörter|entferne|anmeldung|"  # de
+    "sendet|versenden|versende|verschicken|lÃ¶scht|lÃ¶schung|kauft|kauf|bezahlung|zahlungen|passwÃ¶rter|"
+    "kennwÃ¶rter|entferne|anmeldung|"  # de
     "envie|apague|apagar|exclua|excluir|compre|pague|publique|transfira|senha|pagamento|"
-    "finalizar compra|cancelar inscrição|enviando|envio|excluindo|exclusão|apagando|pagando|pagamentos|"
+    "finalizar compra|cancelar inscriÃ§Ã£o|enviando|envio|excluindo|exclusÃ£o|apagando|pagando|pagamentos|"
     "comprando|senhas|remover|removendo|"  # pt
-    "отправь|отправить|удали|удалить|купи|купить|оплати|оплатить|опубликуй|опубликовать|переведи|перевести|"
-    "отправка|удаление|стереть|оплата|пароль|войти|вход|отписаться|заказать|оформить заказ|"
-    "отправки|отправляю|отправлять|отправляет|отправьте|удаления|удаляю|удалять|удаляет|удалите|оплаты|"
-    "оплачиваю|оплатите|покупка|покупки|купите|пароли|пароля|паролем|войдите|отпишитесь|отписка"  # ru
+    "Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÑŒ|Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ|ÑƒÐ´Ð°Ð»Ð¸|ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ|ÐºÑƒÐ¿Ð¸|ÐºÑƒÐ¿Ð¸Ñ‚ÑŒ|Ð¾Ð¿Ð»Ð°Ñ‚Ð¸|Ð¾Ð¿Ð»Ð°Ñ‚Ð¸Ñ‚ÑŒ|Ð¾Ð¿ÑƒÐ±Ð»Ð¸ÐºÑƒÐ¹|Ð¾Ð¿ÑƒÐ±Ð»Ð¸ÐºÐ¾Ð²Ð°Ñ‚ÑŒ|Ð¿ÐµÑ€ÐµÐ²ÐµÐ´Ð¸|Ð¿ÐµÑ€ÐµÐ²ÐµÑÑ‚Ð¸|"
+    "Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÐºÐ°|ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ|ÑÑ‚ÐµÑ€ÐµÑ‚ÑŒ|Ð¾Ð¿Ð»Ð°Ñ‚Ð°|Ð¿Ð°Ñ€Ð¾Ð»ÑŒ|Ð²Ð¾Ð¹Ñ‚Ð¸|Ð²Ñ…Ð¾Ð´|Ð¾Ñ‚Ð¿Ð¸ÑÐ°Ñ‚ÑŒÑÑ|Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ|Ð¾Ñ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð·|"
+    "Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÐºÐ¸|Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÑŽ|Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÑ‚ÑŒ|Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÐµÑ‚|Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ|ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ|ÑƒÐ´Ð°Ð»ÑÑŽ|ÑƒÐ´Ð°Ð»ÑÑ‚ÑŒ|ÑƒÐ´Ð°Ð»ÑÐµÑ‚|ÑƒÐ´Ð°Ð»Ð¸Ñ‚Ðµ|Ð¾Ð¿Ð»Ð°Ñ‚Ñ‹|"
+    "Ð¾Ð¿Ð»Ð°Ñ‡Ð¸Ð²Ð°ÑŽ|Ð¾Ð¿Ð»Ð°Ñ‚Ð¸Ñ‚Ðµ|Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ°|Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ¸|ÐºÑƒÐ¿Ð¸Ñ‚Ðµ|Ð¿Ð°Ñ€Ð¾Ð»Ð¸|Ð¿Ð°Ñ€Ð¾Ð»Ñ|Ð¿Ð°Ñ€Ð¾Ð»ÐµÐ¼|Ð²Ð¾Ð¹Ð´Ð¸Ñ‚Ðµ|Ð¾Ñ‚Ð¿Ð¸ÑˆÐ¸Ñ‚ÐµÑÑŒ|Ð¾Ñ‚Ð¿Ð¸ÑÐºÐ°"  # ru
 )
 RISKY_I18N = re.compile(rf"\b({_RISKY_WORDS})\b", re.I)
 # Hindi typed in Latin script (Hinglish): send, delete or remove, buy, pay,
@@ -105,32 +105,32 @@ _HINGLISH_VERBS = (
 )
 RISKY_HINGLISH = re.compile(rf"\b(?:{_HINGLISH_VERBS})\b", re.I)
 RISKY_I18N_PLAIN = re.compile(
-    "أرسل|ارسل|احذف|امسح|اشتر|ادفع|انشر|حذف|إرسال|ارسال|دفع|شراء|نشر|إزالة|ازالة|حوالة|"
-    "تحويل الأموال|تحويل الاموال|تحويل المبلغ|تحويل مالي|"
-    "كلمة المرور|كلمات المرور|كلمة السر|تسجيل الدخول|إلغاء الاشتراك|الغاء الاشتراك|يرسل|ترسل|"  # ar
-    "भेज|हटा|मिटा|डिलीट|खरीद|भुगतान|सबमिट|जमा करें|पासवर्ड|"
-    "लॉग इन|लॉगिन|साइन इन|सदस्यता रद्द|अनसब्सक्राइब|ऑर्डर करें|"  # hi
-    "发送|删除|购买|付款|支付|发布|转账|提交|登录|登入|密码|退订|取消订阅|下单|移除|清空回收站|清空废纸篓|"
-    "發送|刪除|購買|轉帳|密碼|取消訂閱|"  # zh (simplified, traditional)
-    "送信|送って|削除|購入|支払|投稿|送金|提出|ログイン|サインイン|パスワード|配信停止|購読解除|登録解除|"
-    "注文する|注文を確定|注文確定|消去|"  # ja
-    "보내|전송|삭제|구매|결제|게시|송금|제출|로그인|비밀번호|암호(?!화)|구독 취소|구독취소|수신 거부|수신거부|"
-    "주문하|주문 확정|지우기|제거|탈퇴|보냈|보낼|삭제하|구입|송신"  # ko
+    "Ø£Ø±Ø³Ù„|Ø§Ø±Ø³Ù„|Ø§Ø­Ø°Ù|Ø§Ù…Ø³Ø­|Ø§Ø´ØªØ±|Ø§Ø¯ÙØ¹|Ø§Ù†Ø´Ø±|Ø­Ø°Ù|Ø¥Ø±Ø³Ø§Ù„|Ø§Ø±Ø³Ø§Ù„|Ø¯ÙØ¹|Ø´Ø±Ø§Ø¡|Ù†Ø´Ø±|Ø¥Ø²Ø§Ù„Ø©|Ø§Ø²Ø§Ù„Ø©|Ø­ÙˆØ§Ù„Ø©|"
+    "ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø£Ù…ÙˆØ§Ù„|ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø§Ù…ÙˆØ§Ù„|ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ù…Ø¨Ù„Øº|ØªØ­ÙˆÙŠÙ„ Ù…Ø§Ù„ÙŠ|"
+    "ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±|ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ù…Ø±ÙˆØ±|ÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø±|ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„|Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ|Ø§Ù„ØºØ§Ø¡ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ|ÙŠØ±Ø³Ù„|ØªØ±Ø³Ù„|"  # ar
+    "à¤­à¥‡à¤œ|à¤¹à¤Ÿà¤¾|à¤®à¤¿à¤Ÿà¤¾|à¤¡à¤¿à¤²à¥€à¤Ÿ|à¤–à¤°à¥€à¤¦|à¤­à¥à¤—à¤¤à¤¾à¤¨|à¤¸à¤¬à¤®à¤¿à¤Ÿ|à¤œà¤®à¤¾ à¤•à¤°à¥‡à¤‚|à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡|"
+    "à¤²à¥‰à¤— à¤‡à¤¨|à¤²à¥‰à¤—à¤¿à¤¨|à¤¸à¤¾à¤‡à¤¨ à¤‡à¤¨|à¤¸à¤¦à¤¸à¥à¤¯à¤¤à¤¾ à¤°à¤¦à¥à¤¦|à¤…à¤¨à¤¸à¤¬à¥à¤¸à¤•à¥à¤°à¤¾à¤‡à¤¬|à¤‘à¤°à¥à¤¡à¤° à¤•à¤°à¥‡à¤‚|"  # hi
+    "å‘é€|åˆ é™¤|è´­ä¹°|ä»˜æ¬¾|æ”¯ä»˜|å‘å¸ƒ|è½¬è´¦|æäº¤|ç™»å½•|ç™»å…¥|å¯†ç |é€€è®¢|å–æ¶ˆè®¢é˜…|ä¸‹å•|ç§»é™¤|æ¸…ç©ºå›žæ”¶ç«™|æ¸…ç©ºåºŸçº¸ç¯“|"
+    "ç™¼é€|åˆªé™¤|è³¼è²·|è½‰å¸³|å¯†ç¢¼|å–æ¶ˆè¨‚é–±|"  # zh (simplified, traditional)
+    "é€ä¿¡|é€ã£ã¦|å‰Šé™¤|è³¼å…¥|æ”¯æ‰•|æŠ•ç¨¿|é€é‡‘|æå‡º|ãƒ­ã‚°ã‚¤ãƒ³|ã‚µã‚¤ãƒ³ã‚¤ãƒ³|ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰|é…ä¿¡åœæ­¢|è³¼èª­è§£é™¤|ç™»éŒ²è§£é™¤|"
+    "æ³¨æ–‡ã™ã‚‹|æ³¨æ–‡ã‚’ç¢ºå®š|æ³¨æ–‡ç¢ºå®š|æ¶ˆåŽ»|"  # ja
+    "ë³´ë‚´|ì „ì†¡|ì‚­ì œ|êµ¬ë§¤|ê²°ì œ|ê²Œì‹œ|ì†¡ê¸ˆ|ì œì¶œ|ë¡œê·¸ì¸|ë¹„ë°€ë²ˆí˜¸|ì•”í˜¸(?!í™”)|êµ¬ë… ì·¨ì†Œ|êµ¬ë…ì·¨ì†Œ|ìˆ˜ì‹  ê±°ë¶€|ìˆ˜ì‹ ê±°ë¶€|"
+    "ì£¼ë¬¸í•˜|ì£¼ë¬¸ í™•ì •|ì§€ìš°ê¸°|ì œê±°|íƒˆí‡´|ë³´ëƒˆ|ë³´ë‚¼|ì‚­ì œí•˜|êµ¬ìž…|ì†¡ì‹ "  # ko
 )
 _IMPERATIVE_WORDS = (
     "abre|abrir|busca|buscar|haz clic|pulsa|escribe|muestra|cierra|encuentra|por favor|"  # es
-    "ouvre|ouvrir|cherche|écris|montre|va sur|ferme|trouve|s'il te plaît|s'il vous plaît|"  # fr
-    "öffne|öffnen|suche|klick|klicke|tippe|schreib|schreibe|zeig|zeige|geh zu|schließe|finde|bitte|"  # de
-    "abra|pesquise|busque|digite|escreva|mostre|vá para|feche|encontre|"  # pt
-    "открой|найди|нажми|напиши|введи|покажи|перейди|закрой|пожалуйста"  # ru
+    "ouvre|ouvrir|cherche|Ã©cris|montre|va sur|ferme|trouve|s'il te plaÃ®t|s'il vous plaÃ®t|"  # fr
+    "Ã¶ffne|Ã¶ffnen|suche|klick|klicke|tippe|schreib|schreibe|zeig|zeige|geh zu|schlieÃŸe|finde|bitte|"  # de
+    "abra|pesquise|busque|digite|escreva|mostre|vÃ¡ para|feche|encontre|"  # pt
+    "Ð¾Ñ‚ÐºÑ€Ð¾Ð¹|Ð½Ð°Ð¹Ð´Ð¸|Ð½Ð°Ð¶Ð¼Ð¸|Ð½Ð°Ð¿Ð¸ÑˆÐ¸|Ð²Ð²ÐµÐ´Ð¸|Ð¿Ð¾ÐºÐ°Ð¶Ð¸|Ð¿ÐµÑ€ÐµÐ¹Ð´Ð¸|Ð·Ð°ÐºÑ€Ð¾Ð¹|Ð¿Ð¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð°"  # ru
 )
 IMPERATIVE_I18N = re.compile(rf"\b({_IMPERATIVE_WORDS})\b", re.I)
 IMPERATIVE_I18N_PLAIN = re.compile(
-    "افتح|ابحث|اضغط|انقر|اكتب|اعرض|اذهب|أغلق|من فضلك|"  # ar
-    "खोलो|खोलें|खोजो|खोजें|क्लिक|लिखो|लिखें|दिखाओ|दिखाएं|कृपया|"  # hi
-    "打开|搜索|查找|点击|输入|显示|关闭|"  # zh
-    "開いて|検索|探して|クリック|入力|表示|閉じて|ください|"  # ja
-    "열어|검색|찾아|클릭|입력|보여|닫아|주세요"  # ko
+    "Ø§ÙØªØ­|Ø§Ø¨Ø­Ø«|Ø§Ø¶ØºØ·|Ø§Ù†Ù‚Ø±|Ø§ÙƒØªØ¨|Ø§Ø¹Ø±Ø¶|Ø§Ø°Ù‡Ø¨|Ø£ØºÙ„Ù‚|Ù…Ù† ÙØ¶Ù„Ùƒ|"  # ar
+    "à¤–à¥‹à¤²à¥‹|à¤–à¥‹à¤²à¥‡à¤‚|à¤–à¥‹à¤œà¥‹|à¤–à¥‹à¤œà¥‡à¤‚|à¤•à¥à¤²à¤¿à¤•|à¤²à¤¿à¤–à¥‹|à¤²à¤¿à¤–à¥‡à¤‚|à¤¦à¤¿à¤–à¤¾à¤“|à¤¦à¤¿à¤–à¤¾à¤à¤‚|à¤•à¥ƒà¤ªà¤¯à¤¾|"  # hi
+    "æ‰“å¼€|æœç´¢|æŸ¥æ‰¾|ç‚¹å‡»|è¾“å…¥|æ˜¾ç¤º|å…³é—­|"  # zh
+    "é–‹ã„ã¦|æ¤œç´¢|æŽ¢ã—ã¦|ã‚¯ãƒªãƒƒã‚¯|å…¥åŠ›|è¡¨ç¤º|é–‰ã˜ã¦|ãã ã•ã„|"  # ja
+    "ì—´ì–´|ê²€ìƒ‰|ì°¾ì•„|í´ë¦­|ìž…ë ¥|ë³´ì—¬|ë‹«ì•„|ì£¼ì„¸ìš”"  # ko
 )
 
 
@@ -140,71 +140,71 @@ _INVISIBLE = re.compile(
     "[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e"
     "\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]"
 )
-# Cyrillic and Greek letters drawn like Latin ones: "Ѕеnd" (Cyrillic Ѕ, е)
+# Cyrillic and Greek letters drawn like Latin ones: "Ð…Ðµnd" (Cyrillic Ð…, Ðµ)
 # reads as Send. Applied to a second copy only, so Russian words still match
 # as Russian.
 _LOOKALIKES = str.maketrans(
     {
-        "а": "a",
-        "в": "b",
-        "е": "e",
-        "ё": "e",
-        "з": "3",
-        "і": "i",
-        "ї": "i",
-        "ј": "j",
-        "к": "k",
-        "м": "m",
-        "н": "h",
-        "о": "o",
-        "р": "p",
-        "с": "c",
-        "т": "t",
-        "у": "y",
-        "х": "x",
-        "ѕ": "s",
-        "ԁ": "d",
-        "ԛ": "q",
-        "ԝ": "w",
-        "һ": "h",
-        "ӏ": "l",
-        "α": "a",
-        "β": "b",
-        "ε": "e",
-        "η": "n",
-        "ι": "i",
-        "κ": "k",
-        "ν": "v",
-        "ο": "o",
-        "ρ": "p",
-        "τ": "t",
-        "υ": "u",
-        "χ": "x",
-        "ϲ": "c",
-        "ϳ": "j",
+        "Ð°": "a",
+        "Ð²": "b",
+        "Ðµ": "e",
+        "Ñ‘": "e",
+        "Ð·": "3",
+        "Ñ–": "i",
+        "Ñ—": "i",
+        "Ñ˜": "j",
+        "Ðº": "k",
+        "Ð¼": "m",
+        "Ð½": "h",
+        "Ð¾": "o",
+        "Ñ€": "p",
+        "Ñ": "c",
+        "Ñ‚": "t",
+        "Ñƒ": "y",
+        "Ñ…": "x",
+        "Ñ•": "s",
+        "Ô": "d",
+        "Ô›": "q",
+        "Ô": "w",
+        "Ò»": "h",
+        "Ó": "l",
+        "Î±": "a",
+        "Î²": "b",
+        "Îµ": "e",
+        "Î·": "n",
+        "Î¹": "i",
+        "Îº": "k",
+        "Î½": "v",
+        "Î¿": "o",
+        "Ï": "p",
+        "Ï„": "t",
+        "Ï…": "u",
+        "Ï‡": "x",
+        "Ï²": "c",
+        "Ï³": "j",
     }
 )
 
 
 def normalize(text: str) -> str:
     """The text as a reader sees it: compatibility forms folded (fullwidth
-    Ｓｅｎｄ, math 𝐒𝐞𝐧𝐝 and ligatures become Send; decomposed accents are
-    composed), case folded (Paßwort becomes passwort) and invisible
+    ï¼³ï½…ï½Žï½„, math ð’ðžð§ð and ligatures become Send; decomposed accents are
+    composed), case folded (PaÃŸwort becomes passwort) and invisible
     characters dropped."""
     return _INVISIBLE.sub("", unicodedata.normalize("NFKC", text)).casefold()
 
 
 def strip_marks(text: str) -> str:
-    """The text without combining marks: "submi̇t" (casefolded Turkish İ,
+    """The text without combining marks: "submiÌ‡t" (casefolded Turkish Ä°,
     i plus a combining dot) reads as submit."""
     decomposed = unicodedata.normalize("NFD", text)
     return unicodedata.normalize("NFC", "".join(c for c in decomposed if unicodedata.category(c) != "Mn"))
 
 
 # Accented words that say something safe but read as a risk word once their
-# marks are stripped: "pagó" (paid) is not "pago" (payment). Left out of the
+# marks are stripped: "pagÃ³" (paid) is not "pago" (payment). Left out of the
 # stripped copy only.
-_MARKED_SAFE = re.compile(r"\bpagó\b")
+_MARKED_SAFE = re.compile(r"\bpagÃ³\b")
 
 
 def readings(text: str) -> list[str]:
@@ -226,9 +226,9 @@ def _match(text: str, hinglish: bool = True) -> bool:
 
 def risky(text: str, hinglish: bool = True) -> bool:
     """A risk word in `text`, after `normalize`, read four ways: as is,
-    without combining marks (SUBMİT), and both with Cyrillic and Greek
+    without combining marks (SUBMÄ°T), and both with Cyrillic and Greek
     lookalike letters taken as the Latin ones they imitate. The marks are
-    stripped from a copy only: the accented words in the lists (eliminación)
+    stripped from a copy only: the accented words in the lists (eliminaciÃ³n)
     and Devanagari vowel signs need them.
 
     An underscore is read as a space: it is a word character, so the word
@@ -333,3 +333,4 @@ class LocalDecider:
 
 def create(spec_rest: str, config) -> LocalDecider:
     return LocalDecider()
+

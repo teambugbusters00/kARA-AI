@@ -1,10 +1,10 @@
-import json
+﻿import json
 
 import pytest
 
-from freefall.cli import main
-from freefall.clock import ActionTiming
-from freefall.telemetry import read_run
+from kARA AI.cli import main
+from kARA AI.clock import ActionTiming
+from kARA AI.telemetry import read_run
 
 
 def log_lines(*events: dict) -> str:
@@ -71,3 +71,4 @@ def test_read_run_remains_strict_for_benchmark_callers(tmp_path):
 
     with pytest.raises(ValueError, match="line 2"):
         read_run(path)
+

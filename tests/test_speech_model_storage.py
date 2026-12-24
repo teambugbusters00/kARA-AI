@@ -1,19 +1,19 @@
-"""Speech model commands report storage failures over the app's line protocol."""
+﻿"""Speech model commands report storage failures over the app's line protocol."""
 
 import signal
 import sys
 
 import pytest
 
-from freefall.audio import local_speech
-from freefall.cli import main
+from kARA AI.audio import local_speech
+from kARA AI.cli import main
 
 SPEC = "whisper:small"
 
 
 @pytest.fixture
 def folder(monkeypatch, tmp_path):
-    monkeypatch.setenv("FREEFALL_MODELS_DIR", str(tmp_path / "models"))
+    monkeypatch.setenv("kARA AI_MODELS_DIR", str(tmp_path / "models"))
     monkeypatch.setattr(local_speech, "python_supported", lambda: True)
     monkeypatch.setattr(local_speech, "runtime_available", lambda: True)
     monkeypatch.setattr(signal, "signal", lambda *_: None)
@@ -69,3 +69,4 @@ def test_locked_file_can_be_removed_after_the_reader_closes(folder, capsys):
 def test_already_absent_model_is_a_success(folder, capsys):
     assert main(["speech-model", "remove", SPEC]) == 0
     assert capsys.readouterr().out == "missing\n"
+

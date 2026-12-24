@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Push to talk always has a path that works: when the brain's speech paths
 /// fail, Apple's on-device speech transcribes the app's own copy. A fake
@@ -157,3 +157,4 @@ final class FakeRecognizer: OnDeviceRecognizer {
         #expect(s.talkPCM == PCMChunker.littleEndian([7]))
     }
 }
+

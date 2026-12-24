@@ -1,4 +1,4 @@
-"""Nothing in the brain calls asyncio.wait_for. On Python 3.11 (supported,
+﻿"""Nothing in the brain calls asyncio.wait_for. On Python 3.11 (supported,
 see requires-python) wait_for drops a cancel that lands in the same loop step
 as the awaited result. A planner turn the brain cancelled (an early done) then
 carries on, and the brain waits forever for it. Code uses asyncio.timeout
@@ -10,9 +10,9 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-import freefall
+import kARA AI
 
-SRC = Path(freefall.__file__).resolve().parent
+SRC = Path(kARA AI.__file__).resolve().parent
 # Files (relative to the package) allowed to keep a wait_for on purpose, with
 # why. Keep it empty: a new entry needs a reason it can never be cancelled.
 ALLOWED: dict[str, str] = {}
@@ -82,3 +82,4 @@ def test_the_check_sees_every_spelling(tmp_path):
         p = tmp_path / f"c{i}.py"
         p.write_text(code)
         assert wait_for_calls(p) == want, code
+

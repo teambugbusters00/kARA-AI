@@ -1,5 +1,5 @@
-//! The line grammar: one command per line, parsed as soon as its newline
-//! arrives. Port of `freefall/commands.py` (parse_line, LineParser, the
+﻿//! The line grammar: one command per line, parsed as soon as its newline
+//! arrives. Port of `kARA AI/commands.py` (parse_line, LineParser, the
 //! 0-1000 grid), output for output: the same Command or Rejected, the same
 //! canonical line, the same reason text (`tests/parity.rs`).
 //!
@@ -9,9 +9,9 @@
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
-use freefall_pycompat::pattern::Flags;
-use freefall_pycompat::re::{PyRe, group};
-use freefall_pycompat::text::{self, is_printable, len, lower, prefix, repr, round, strip, suffix};
+use kARA AI_pycompat::pattern::Flags;
+use kARA AI_pycompat::re::{PyRe, group};
+use kARA AI_pycompat::text::{self, is_printable, len, lower, prefix, repr, round, strip, suffix};
 use serde_json::{Map, Value, json};
 
 use crate::draw;
@@ -179,7 +179,7 @@ pub(crate) fn res() -> &'static Res {
             ..Flags::default()
         };
         Res {
-            prefix: PyRe::plain(r"^\s*(?:[-*•>]+\s*|\d+[.)]\s+|`+)?"),
+            prefix: PyRe::plain(r"^\s*(?:[-*â€¢>]+\s*|\d+[.)]\s+|`+)?"),
             call: PyRe::plain(r"^([A-Za-z_]+)\((.*)\)\s*;?$"),
             verb: PyRe::plain(r"([A-Za-z_]+)\b(.*)$"),
             num: PyRe::plain(NUM),
@@ -265,8 +265,8 @@ fn clean(line: &str) -> String {
     let s: String = line
         .chars()
         .map(|c| match c {
-            '“' | '”' | '„' => '"',
-            '‘' | '’' => '\'',
+            'â€œ' | 'â€' | 'â€ž' => '"',
+            'â€˜' | 'â€™' => '\'',
             c => c,
         })
         .collect();
@@ -915,3 +915,4 @@ impl LineParser {
         }
     }
 }
+

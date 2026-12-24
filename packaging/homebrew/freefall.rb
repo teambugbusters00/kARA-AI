@@ -1,16 +1,16 @@
-# Homebrew cask template, filled at release: the Release workflow sets `version`
-# and `sha256` (the SHA-256 of Freefall-macOS.dmg as listed in SHA256SUMS) and
-# attaches the filled freefall.rb to the release. The zero placeholder below
+﻿# Homebrew cask template, filled at release: the Release workflow sets `version`
+# and `sha256` (the SHA-256 of kARA AI-macOS.dmg as listed in SHA256SUMS) and
+# attaches the filled kARA AI.rb to the release. The zero placeholder below
 # never matches a real download, so an unfilled cask fails closed.
-cask "freefall" do
+cask "kARA AI" do
   version "0.0.0"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://github.com/walidboulanouar/freefall/releases/download/v#{version}/Freefall-macOS.dmg",
-      verified: "github.com/walidboulanouar/freefall/"
-  name "Freefall"
+  url "https://github.com/walidboulanouar/kARA AI/releases/download/v#{version}/kARA AI-macOS.dmg",
+      verified: "github.com/walidboulanouar/kARA AI/"
+  name "kARA AI"
   desc "Open-source voice and screen agent that clicks and types in your apps"
-  homepage "https://freefall.run/"
+  homepage "https://kARA AI.run/"
 
   livecheck do
     url :url
@@ -20,18 +20,19 @@ cask "freefall" do
   depends_on arch: :arm64
   depends_on macos: ">= :sonoma"
 
-  app "Freefall.app"
+  app "kARA AI.app"
 
   zap trash: [
-    "~/.config/freefall",
-    "~/.freefall",
-    "~/Library/Application Support/Freefall",
-    "~/Library/Logs/Freefall",
-    "~/Library/Preferences/ai.freefall.app.plist",
+    "~/.config/kARA AI",
+    "~/.kARA AI",
+    "~/Library/Application Support/kARA AI",
+    "~/Library/Logs/kARA AI",
+    "~/Library/Preferences/ai.kARA AI.app.plist",
   ]
 
   caveats <<~EOS
-    Freefall is not notarized yet. The first time you open it, macOS blocks it:
+    kARA AI is not notarized yet. The first time you open it, macOS blocks it:
     open System Settings > Privacy & Security and click Open Anyway.
   EOS
 end
+

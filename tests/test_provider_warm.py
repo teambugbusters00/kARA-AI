@@ -1,4 +1,4 @@
-"""Warm only the selected path: a session with the Codex planner starts its
+﻿"""Warm only the selected path: a session with the Codex planner starts its
 app-server when it opens, so the first request does not wait for it. One
 app-server, never two; nothing about the screen is sent; closing the session
 mid-start leaves no process; other planners start nothing. Stub Codex only."""
@@ -17,10 +17,10 @@ from websockets.asyncio.server import unix_serve
 import pytest
 from test_chatgpt_provider import STUB, _ignore_real_codex_install, jpeg_frame, send  # noqa: F401  (autouse fixture)
 
-from freefall.config import Config
-from freefall.providers import chatgpt
-from freefall.server import Hub
-from freefall.server import session as session_mod
+from kARA AI.config import Config
+from kARA AI.providers import chatgpt
+from kARA AI.server import Hub
+from kARA AI.server import session as session_mod
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="no Codex is trusted on Windows yet")
 
@@ -171,3 +171,4 @@ def test_other_planners_start_nothing(monkeypatch):
     for provider in ("fake:demo", "openai:gpt-6-luna", "openrouter:google/gemini-3.1-flash-lite"):
         assert asyncio.run(session(Hub(Config(provider=provider, decider="fake")), work)) is None
     assert built == []
+

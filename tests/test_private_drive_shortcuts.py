@@ -1,4 +1,4 @@
-"""Drive in Private mode (one shared app): system shortcuts and screenshot
+﻿"""Drive in Private mode (one shared app): system shortcuts and screenshot
 chords are refused before they reach the client, with the rest of that turn.
 Posted to the system they would type into Spotlight or the app switcher, or
 copy the whole screen for a later paste into the shared app."""
@@ -10,8 +10,8 @@ from brain_host import as_brain_host
 from test_brain import make
 from test_server import client
 
-from freefall.brain.loop import private_drive_shortcut
-from freefall.commands import parse_line
+from kARA AI.brain.loop import private_drive_shortcut
+from kARA AI.commands import parse_line
 
 
 def press(keys):
@@ -94,3 +94,4 @@ def test_the_session_sets_private_drive_only_for_drive_with_a_shared_app():
             assert not s.brain().cfg.private_drive
 
     asyncio.run(run())
+

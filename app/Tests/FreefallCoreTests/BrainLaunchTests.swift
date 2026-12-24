@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 @Suite struct BrainLaunchTests {
     static let fake = "sk-or-v1-" + String(repeating: "x", count: 16)  // synthetic, built at runtime
@@ -29,17 +29,17 @@ import Testing
         // public #1220 (with #1250): only keys saved in the app reach its brain.
         let base = ["PATH": "/usr/bin", "OPENAI_API_KEY": "inherited", "openai_api_key": "lower",
                     "ANTHROPIC_API_KEY": "inherited-a", "TYPESAFE_API_KEY": "inherited-t",
-                    "FREEFALL_DEXTER_KEY": "own-server", "FREEFALL_PROVIDER": "ollama:m"]
+                    "kARA AI_DEXTER_KEY": "own-server", "kARA AI_PROVIDER": "ollama:m"]
         let env = BrainLaunch.childEnvironment(base: base,
                                                keys: ["OPENROUTER_API_KEY": Self.fake, "OPENAI_API_KEY": ""])
         #expect(env["OPENROUTER_API_KEY"] == Self.fake)  // saved in the Keychain: still reaches the brain
         #expect(env["OPENAI_API_KEY"] == nil)  // inherited, and an empty Keychain value adds nothing
         #expect(env["openai_api_key"] == nil && env["ANTHROPIC_API_KEY"] == nil && env["TYPESAFE_API_KEY"] == nil)
         // Not a model key: the user's own pointer server and other settings stay.
-        #expect(env["FREEFALL_DEXTER_KEY"] == "own-server" && env["FREEFALL_PROVIDER"] == "ollama:m")
-        #expect(env["FREEFALL_APP_KEYS"] == "OPENROUTER_API_KEY")
-        #expect(env["FREEFALL_EXIT_WITH_APP"] == "1" && env["PYTHONUNBUFFERED"] == "1" && env["PATH"] == "/usr/bin")
-        #expect(BrainLaunch.childEnvironment(base: [:], keys: [:])["FREEFALL_APP_KEYS"] == "")
+        #expect(env["kARA AI_DEXTER_KEY"] == "own-server" && env["kARA AI_PROVIDER"] == "ollama:m")
+        #expect(env["kARA AI_APP_KEYS"] == "OPENROUTER_API_KEY")
+        #expect(env["kARA AI_EXIT_WITH_APP"] == "1" && env["PYTHONUNBUFFERED"] == "1" && env["PATH"] == "/usr/bin")
+        #expect(BrainLaunch.childEnvironment(base: [:], keys: [:])["kARA AI_APP_KEYS"] == "")
         // Every Keychain account is a key name that is stripped when inherited.
         #expect(BrainLaunch.keyAccounts.allSatisfy { BrainLaunch.isInheritedAPIKeyEnv($0) })
     }
@@ -119,7 +119,7 @@ import Testing
         #expect(BrainLaunch.localEndpoint("not a url") == nil)
     }
 
-    let app = "/src/freefall/app/build/Freefall.app"
+    let app = "/src/kARA AI/app/build/kARA AI.app"
 
     func command(_ install: BrainLaunch.Install?, files: Set<String>) throws -> BrainLaunch.Command {
         try BrainLaunch.command(install: install, bundlePath: app, uvCandidates: ["/u/.local/bin/uv", "/opt/homebrew/bin/uv"],
@@ -127,22 +127,22 @@ import Testing
     }
 
     @Test func prefersRecordedVenvThenVenvNextToTheApp() throws {
-        #expect(BrainLaunch.rootNextTo(bundlePath: app) == "/src/freefall")
+        #expect(BrainLaunch.rootNextTo(bundlePath: app) == "/src/kARA AI")
         let recorded = try command(.init(python: "/x/.venv/bin/python", root: "/x"), files: ["/x/.venv/bin/python", "/x/pyproject.toml"])
         #expect(recorded.executable == "/x/.venv/bin/python")
-        #expect(recorded.arguments == ["-m", "freefall.cli", "serve", "--host", "127.0.0.1", "--port", "8765", "--app-provider", "fake:demo"])
-        let near = try command(nil, files: ["/src/freefall/pyproject.toml", "/src/freefall/.venv/bin/python"])
-        #expect(near.executable == "/src/freefall/.venv/bin/python")
+        #expect(recorded.arguments == ["-m", "kARA AI.cli", "serve", "--host", "127.0.0.1", "--port", "8765", "--app-provider", "fake:demo"])
+        let near = try command(nil, files: ["/src/kARA AI/pyproject.toml", "/src/kARA AI/.venv/bin/python"])
+        #expect(near.executable == "/src/kARA AI/.venv/bin/python")
     }
 
     @Test func prefersTheBrainBundledInTheApp() throws {
         let bundled = BrainLaunch.bundledPython(bundlePath: app)
-        #expect(bundled == "/src/freefall/app/build/Freefall.app/Contents/Resources/brain/python/bin/python3")
+        #expect(bundled == "/src/kARA AI/app/build/kARA AI.app/Contents/Resources/brain/python/bin/python3")
         // Even with a recorded venv and a repo next to the app, the DMG build uses its own brain.
         let cmd = try command(.init(python: "/x/.venv/bin/python", root: "/x"),
-                              files: [bundled, "/x/.venv/bin/python", "/x/pyproject.toml", "/src/freefall/pyproject.toml"])
+                              files: [bundled, "/x/.venv/bin/python", "/x/pyproject.toml", "/src/kARA AI/pyproject.toml"])
         #expect(cmd.executable == bundled && cmd.bundled)
-        #expect(cmd.arguments == ["-I", "-B", "-u", "-m", "freefall.cli", "serve", "--host", "127.0.0.1",
+        #expect(cmd.arguments == ["-I", "-B", "-u", "-m", "kARA AI.cli", "serve", "--host", "127.0.0.1",
                                   "--port", "8765", "--app-provider", "fake:demo"])
         // Without it, the source-build order is unchanged and not marked bundled.
         let venv = try command(.init(python: "/x/.venv/bin/python", root: "/x"), files: ["/x/.venv/bin/python", "/x/pyproject.toml"])
@@ -151,9 +151,9 @@ import Testing
 
     @Test func aDamagedBundledBrainAsksForAFreshDownload() {
         let tail = "ModuleNotFoundError: No module named 'websockets'"
-        #expect(BrainLaunch.explain(logTail: tail, port: 8765, bundled: true).contains("Download Freefall again"))
+        #expect(BrainLaunch.explain(logTail: tail, port: 8765, bundled: true).contains("Download kARA AI again"))
         #expect(BrainLaunch.explain(logTail: "dyld: Library not loaded: @executable_path/../lib/libpython3.13.dylib",
-                                    port: 8765, bundled: true).contains("Download Freefall again"))
+                                    port: 8765, bundled: true).contains("Download kARA AI again"))
         #expect(BrainLaunch.explain(logTail: tail, port: 8765).contains("make app"))  // source builds keep their fix
         #expect(BrainLaunch.explain(logTail: "error: port 8765 is already in use.", port: 8765, bundled: true).hasPrefix("Port 8765"))
     }
@@ -209,9 +209,9 @@ import Testing
     }
 
     @Test func fallsBackToUvThenExplains() throws {
-        let uv = try command(nil, files: ["/src/freefall/pyproject.toml", "/opt/homebrew/bin/uv"])
+        let uv = try command(nil, files: ["/src/kARA AI/pyproject.toml", "/opt/homebrew/bin/uv"])
         #expect(uv.executable == "/opt/homebrew/bin/uv")
-        #expect(Array(uv.arguments.prefix(5)) == ["run", "--quiet", "--project", "/src/freefall", "python"])
+        #expect(Array(uv.arguments.prefix(5)) == ["run", "--quiet", "--project", "/src/kARA AI", "python"])
         #expect(throws: BrainLaunch.LaunchError.notInstalled) { try command(nil, files: ["/opt/homebrew/bin/uv"]) }
         #expect(throws: BrainLaunch.LaunchError.notInstalled) { try command(.init(python: "/gone/python"), files: []) }
     }
@@ -219,8 +219,9 @@ import Testing
     @Test func explainsCommonFailuresInPlainWords() {
         #expect(BrainLaunch.explain(logTail: "ModuleNotFoundError: No module named 'websockets'", port: 8765).contains("make app"))
         #expect(BrainLaunch.explain(logTail: "error: port 8765 is already in use.", port: 8765).hasPrefix("Port 8765 is taken"))
-        #expect(BrainLaunch.explain(logTail: "PermissionError: ~/.freefall must be private (0700)", port: 1).contains("chmod 700"))
+        #expect(BrainLaunch.explain(logTail: "PermissionError: ~/.kARA AI must be private (0700)", port: 1).contains("chmod 700"))
         #expect(BrainLaunch.explain(logTail: "boom\nValueError: bad provider\n\n", port: 1) == "The brain stopped: ValueError: bad provider")
         #expect(BrainLaunch.explain(logTail: "", port: 1).contains("brain.log"))
     }
 }
+

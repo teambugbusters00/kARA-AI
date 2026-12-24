@@ -1,10 +1,10 @@
-//! A command as the OS input events live mode would post. Port of
-//! `freefall/act/events.py` (pure: dry runs and tests see exactly what
+﻿//! A command as the OS input events live mode would post. Port of
+//! `kARA AI/act/events.py` (pure: dry runs and tests see exactly what
 //! live mode posts); `tests/parity.rs` checks every plan the suite made.
 
 use serde_json::{Map, Value};
 
-use freefall_pycompat::text::{len, round};
+use kARA AI_pycompat::text::{len, round};
 
 use crate::keys::{MODIFIERS, flags_for, key_code};
 use crate::mapping::Mapping;
@@ -193,7 +193,7 @@ fn button(a: &Map<String, Value>) -> Result<String, PlanError> {
     }
 }
 
-/// Python's `-round(d / 40)` with the step to ±1 for a small non-zero
+/// Python's `-round(d / 40)` with the step to Â±1 for a small non-zero
 /// delta: CGEvent line units, negative is down.
 fn scroll_lines(d: f64) -> i64 {
     if d == 0.0 {
@@ -386,3 +386,4 @@ pub fn release_all(held: &mut HeldState) -> Result<Vec<OsEvent>, PlanError> {
     }
     Ok(evs)
 }
+

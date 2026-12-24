@@ -1,8 +1,8 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 private struct MicFailure: Error {}
 
@@ -26,8 +26,8 @@ private final class FakeMic: MicrophoneStreaming {
 
 @MainActor
 private func watchState(_ mic: FakeMic) -> AppState {
-    KeychainStore.service = "ai.freefall.listening-watch-tests"
-    let suite = "ai.freefall.app.listening-watch-tests"
+    KeychainStore.service = "ai.kARA AI.listening-watch-tests"
+    let suite = "ai.kARA AI.app.listening-watch-tests"
     let store = UserDefaults(suiteName: suite)!
     store.removePersistentDomain(forName: suite)
     let s = AppState(store: store, mic: mic)
@@ -347,3 +347,4 @@ private func runOverlayErrorReset(_ state: AppState) {
     #expect(state.overlay.model.state == .waiting && state.overlay.model.confirm != nil)
     state.endLive(notify: false)
 }
+

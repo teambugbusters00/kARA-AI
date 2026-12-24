@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 @Test func historyDetailIgnoresASelectionHiddenBySearch() {
     let date = Date(timeIntervalSince1970: 0)
@@ -22,3 +22,4 @@ import Testing
     #expect(HistoryView.detailTask(from: tasks, matching: "\t \n", selection: unrelated.id)?.id == unrelated.id)
     #expect(HistoryView.filter(tasks, matching: "draft  notes").isEmpty)
 }
+

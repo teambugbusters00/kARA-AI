@@ -1,16 +1,16 @@
-import AppKit
+﻿import AppKit
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
-/// Opt-in (FREEFALL_LIVE_AX=1, Accessibility allowed): the real AX path
+/// Opt-in (kARA AI_LIVE_AX=1, Accessibility allowed): the real AX path
 /// against FixtureApp, which never activates itself. It finds the fixture's
 /// password field, then stops the app (SIGSTOP, as a hung app) and checks
 /// that neither the focused-element probe nor the scan stalls capture.
 /// Captures nothing and sends nothing anywhere.
 @Suite struct SecureFieldMaskLiveTests {
-    static let enabled = ProcessInfo.processInfo.environment["FREEFALL_LIVE_AX"] == "1" && AXIsProcessTrusted()
+    static let enabled = ProcessInfo.processInfo.environment["kARA AI_LIVE_AX"] == "1" && AXIsProcessTrusted()
 
     static var fixture: URL {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -62,3 +62,4 @@ import Testing
         print("live AX: found \(found.count) field(s); focused while running: \(running); stopped app: probe \(probeTime) s, 10 frames \(tenFrames) s, scan \(scanTime) s")
     }
 }
+

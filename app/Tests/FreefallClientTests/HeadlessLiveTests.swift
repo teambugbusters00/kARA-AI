@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Public #1182: the command-line client starts Live but never opens the
 /// microphone, yet its overlay showed Listening. Offline: brain events are
@@ -61,3 +61,4 @@ import Testing
         #expect(s.overlay?.model.state == .idle)
     }
 }
+

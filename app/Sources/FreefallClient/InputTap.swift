@@ -1,11 +1,11 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
-import FreefallCore
+import kARA AICore
 
 /// Listen-only CGEventTap: tells the session when the user touches the mouse
 /// or keyboard (stop, NACK) and when Esc is pressed twice (stop everything).
-/// It never modifies or blocks events. Events Freefall posts carry
-/// `Freefall.eventTag` and are ignored.
+/// It never modifies or blocks events. Events kARA AI posts carry
+/// `kARA AI.eventTag` and are ignored.
 public final class UserInputTap {
     public var onDecision: ((InputArbiter.Decision, ObservedInput) -> Void)?
     /// Every Esc the user presses (not ours): stops speech and clears ink.
@@ -107,3 +107,4 @@ public final class UserInputTap {
         source = nil
     }
 }
+

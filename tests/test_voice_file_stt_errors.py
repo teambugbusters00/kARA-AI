@@ -1,4 +1,4 @@
-"""Public issue #166: `run --voice-file` told a transcription outage apart from
+﻿"""Public issue #166: `run --voice-file` told a transcription outage apart from
 silence. A failed final transcription (503, no server) used to print "no
 utterance addressed to the agent", the same as a silent WAV. Now it says
 speech-to-text failed, with the status or the kind of failure (never the
@@ -16,10 +16,10 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.audio import stt as stt_mod
-from freefall.audio import write_wav
-from freefall.audio.voice import TranscriptionFailed, stt_failure_reason
-from freefall.cli import main
+from kARA AI.audio import stt as stt_mod
+from kARA AI.audio import write_wav
+from kARA AI.audio.voice import TranscriptionFailed, stt_failure_reason
+from kARA AI.cli import main
 
 from test_voice_local import _fake_capture
 
@@ -41,8 +41,8 @@ def run(tmp_path, monkeypatch, pcm, base_url="http://127.0.0.1:8000/v1"):
     write_wav(wav, pcm, RATE)
     script = tmp_path / "script.txt"
     script.write_text('press cmd+t\ndone "opened a new tab"\n')
-    monkeypatch.setenv("FREEFALL_FAKE_SCRIPT_FILE", str(script))
-    monkeypatch.setenv("FREEFALL_OPENAI_COMPATIBLE_BASE_URL", base_url)
+    monkeypatch.setenv("kARA AI_FAKE_SCRIPT_FILE", str(script))
+    monkeypatch.setenv("kARA AI_OPENAI_COMPATIBLE_BASE_URL", base_url)
     monkeypatch.setenv("OPENAI_COMPATIBLE_API_KEY", "test-key")  # keyless works too once #101 lands
     conf = tmp_path / "c.toml"
     conf.write_text(f'data_dir = "{tmp_path.as_posix()}"\nruns_dir = "{(tmp_path / "runs").as_posix()}"\n')
@@ -188,3 +188,4 @@ def test_a_later_utterance_that_works_still_runs_the_task(tmp_path, monkeypatch,
     out = capsys.readouterr().out
     assert code == 0, out
     assert "task: Open a new tab." in out and "speech-to-text failed" not in out
+

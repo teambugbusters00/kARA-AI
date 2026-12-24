@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Small checks of the CI gate (make ci) that no off-the-shelf tool does. Stdlib only.
 
     python3 scripts/ci/gate.py pins [--out FILE]   every Python dependency is pinned exactly;
@@ -71,7 +71,7 @@ def pins(out: Path | None) -> list[str]:
 AUDIT_IGNORES: dict[str, tuple[str, str]] = {
     # GHSA-rr9w-vmjp-9cg9: ImageMath integer division crash on INT32_MIN / -1
     # (a crafted mode I TIFF). Fixed upstream in python-pillow/Pillow#10641,
-    # in no release yet; Freefall never uses ImageMath (public #2860).
+    # in no release yet; kARA AI never uses ImageMath (public #2860).
     # Remove together with the Pillow bump once a release with the fix ships.
     "CVE-2026-137940": ("pillow", "13.0.0"),
 }
@@ -342,3 +342,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -1,4 +1,4 @@
-"""Per-task updates on one connection, using the real in-memory task store."""
+﻿"""Per-task updates on one connection, using the real in-memory task store."""
 
 import asyncio
 import json
@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from freefall.config import Config
-from freefall.live.agent import LiveAgent
-from freefall.server.session import Session
+from kARA AI.config import Config
+from kARA AI.live.agent import LiveAgent
+from kARA AI.server.session import Session
 
 
 def app_fields(mcp):
@@ -166,3 +166,4 @@ def test_routine_payload_goes_out_even_after_done_was_sent():
             assert take_updates(s) == []
 
     asyncio.run(run())
+

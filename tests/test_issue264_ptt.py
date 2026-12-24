@@ -1,4 +1,4 @@
-"""Issue #264: push to talk must never answer with the generic bad_event."""
+﻿"""Issue #264: push to talk must never answer with the generic bad_event."""
 
 import asyncio
 
@@ -38,7 +38,7 @@ def test_talk_while_transcribing_is_reported_and_does_not_leak_audio(monkeypatch
                 await gate.wait()
             return ""
 
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: SlowSTT())
+    monkeypatch.setattr("kARA AI.server.session.make_stt", lambda *a, **kw: SlowSTT())
 
     async def run():
         async with client() as (ws, s):
@@ -58,3 +58,4 @@ def test_talk_while_transcribing_is_reported_and_does_not_leak_audio(monkeypatch
 
     asyncio.run(run())
     assert calls == [160, 480], calls
+

@@ -1,12 +1,12 @@
-"""Only well-formed saved model lists can answer a request or provide an offline fallback."""
+﻿"""Only well-formed saved model lists can answer a request or provide an offline fallback."""
 
 import json
 
 import httpx
 import pytest
 
-from freefall import catalog
-from freefall.config import Config
+from kARA AI import catalog
+from kARA AI.config import Config
 
 MODEL = {"id": "saved", "name": "Saved", "vision": True, "tools": True, "context": 4096}
 
@@ -61,3 +61,4 @@ def test_valid_empty_catalog_is_still_a_cache_hit(tmp_path):
     offline = httpx.MockTransport(lambda _: pytest.fail("unexpected refresh"))
     hit = catalog.load("openrouter", cfg, now=lambda: 101, transport=offline)
     assert hit.source == "cache" and hit.models == []
+

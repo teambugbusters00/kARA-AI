@@ -1,12 +1,12 @@
-"""Issue #86: Background mode never plans global shortcuts, and in Drive mode
+﻿"""Issue #86: Background mode never plans global shortcuts, and in Drive mode
 `done` after `open "App"` is checked against the frontmost app. (The prompt
 side, open "Name" for the macOS app client, is in test_background_recovery.)"""
 
 import asyncio
 
-from freefall.brain.loop import global_shortcut, same_app
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
+from kARA AI.brain.loop import global_shortcut, same_app
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
 
 from brain_host import as_brain_host
 from test_brain import make
@@ -149,8 +149,8 @@ def test_done_check_is_skipped_when_the_front_app_is_unknown_or_dry_run():
 
 
 def test_session_brain_knows_background_mode_and_the_reported_front_app():
-    from freefall.config import Config
-    from freefall.server.session import Session
+    from kARA AI.config import Config
+    from kARA AI.server.session import Session
 
     s = Session(Config(provider="fake:demo", decider="fake"))
     try:
@@ -163,3 +163,4 @@ def test_session_brain_knows_background_mode_and_the_reported_front_app():
         assert not s.brain().cfg.background
     finally:
         s.tasks.close()
+

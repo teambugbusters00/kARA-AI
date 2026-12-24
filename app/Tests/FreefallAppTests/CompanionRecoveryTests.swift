@@ -1,8 +1,8 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
-@testable import FreefallApp
+@testable import kARA AIClient
+@testable import kARA AICore
+@testable import kARA AIApp
 
 /// After a lost connection the companion recovers by itself: it says so in a
 /// few words (40 characters at most), the card has the whole reason, it
@@ -106,3 +106,4 @@ struct CompanionRecoveryTests {
         #expect(state.answer == "The invoice total is 120 EUR." && !state.answerIsProblem)
     }
 }
+

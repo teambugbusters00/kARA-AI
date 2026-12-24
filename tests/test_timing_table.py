@@ -1,7 +1,7 @@
-"""The timing table has to line up whatever the command contains.
+﻿"""The timing table has to line up whatever the command contains.
 
 Every column is padded to a fixed width, and that width was counted in
-characters. A CJK command (`点击 发送`) is twice as wide as it is long, so its
+characters. A CJK command (`ç‚¹å‡» å‘é€`) is twice as wide as it is long, so its
 row pushed the numbers to the right and they sat under the wrong heading: the
 reader takes the dispatch time for the inference time. Wide characters are
 counted in columns now, and a long command is cut by columns, not characters.
@@ -9,9 +9,9 @@ counted in columns now, and a long command is cut by columns, not characters.
 
 from __future__ import annotations
 
-from freefall.brain import timing_table
-from freefall.clock import ActionTiming
-from freefall.console import display_width, pad, truncate
+from kARA AI.brain import timing_table
+from kARA AI.clock import ActionTiming
+from kARA AI.console import display_width, pad, truncate
 
 COMMAND_COLUMN = 34
 CELLS = 8 * 7  # eight timing columns, seven wide each
@@ -50,20 +50,20 @@ def split_at(line: str, columns: int) -> tuple[str, str]:
 
 def test_display_width_counts_columns_not_characters():
     assert display_width("click 10 10") == 11
-    assert display_width("点击") == 4
+    assert display_width("ç‚¹å‡»") == 4
     assert display_width("e\u0301") == 1  # a combining accent takes no column
     assert display_width("\U0001fae5") == 2  # an emoji takes two
 
 
 def test_every_row_is_the_same_width():
-    table = timing_table([timing("click 10 10"), timing("点击 发送 按钮"), timing("\U0001fae5 press return")])
+    table = timing_table([timing("click 10 10"), timing("ç‚¹å‡» å‘é€ æŒ‰é’®"), timing("\U0001fae5 press return")])
     widths = {display_width(line) for line in table.splitlines()}
     assert len(widths) == 1, table
 
 
 def test_a_wide_command_keeps_the_numbers_where_they_belong():
     plain = row("click 10 10")
-    wide = row("点击 发送")
+    wide = row("ç‚¹å‡» å‘é€")
     assert display_width(plain) == display_width(wide)
     # same timings, so the numeric cells are identical and start at the same column
     _, plain_cells = split_at(plain, 5 + 2 + COMMAND_COLUMN)
@@ -72,7 +72,7 @@ def test_a_wide_command_keeps_the_numbers_where_they_belong():
 
 
 def test_a_long_wide_command_is_cut_to_the_column_not_the_character_count():
-    prefix, _ = split_at(row("点击发送按钮" * 4), 5 + 2 + COMMAND_COLUMN)
+    prefix, _ = split_at(row("ç‚¹å‡»å‘é€æŒ‰é’®" * 4), 5 + 2 + COMMAND_COLUMN)
     command = prefix[7:]
     assert command.rstrip().endswith("...")
     assert display_width(command) == COMMAND_COLUMN
@@ -85,12 +85,13 @@ def test_an_ascii_command_that_fills_the_column_is_left_alone():
 
 
 def test_the_bench_progress_line_lines_up_with_a_wide_name():
-    from freefall.bench_live import RunResult, _progress
+    from kARA AI.bench_live import RunResult, _progress
 
     plain = _progress(RunResult("live", 1, "headless"), 1)
-    wide = _progress(RunResult("live", 1, "无头"), 1)
+    wide = _progress(RunResult("live", 1, "æ— å¤´"), 1)
     assert display_width(plain) == display_width(wide)
     # the run number and everything after it start in the same column
     _, plain_rest = split_at(plain, 18)
     _, wide_rest = split_at(wide, 18)
     assert plain_rest == wide_rest
+

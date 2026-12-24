@@ -1,13 +1,13 @@
-import ApplicationServices
+﻿import ApplicationServices
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Only fake AX attributes and a recording poster. No app is opened.
 @Suite struct BackgroundSelectAllTests {
     final class Field {
-        var value = "海棠"
+        var value = "æµ·æ£ "
         var range = NSRange(location: 2, length: 0)
         var focused = true
         var writes: [String] = []
@@ -52,8 +52,8 @@ import Testing
 
     @Test func replacingIdenticalTextNeverAppends() {
         let ex = executor(), input = Field()
-        input.value = "松竹🍎"
-        for text in ["海棠", "海棠"] {
+        input.value = "æ¾ç«¹ðŸŽ"
+        for text in ["æµ·æ£ ", "æµ·æ£ "] {
             let out = ex.selectAll(field: input.field(), pid: 42, planned: []) { _ in input.focused }
             #expect(out.ok && out.via == "ax-select-all")
             #expect(input.range == NSRange(location: 0, length: input.value.utf16.count))
@@ -74,9 +74,9 @@ import Testing
         for same in [false, true] {
             _ = ex.selectAll(field: field, pid: 42, planned: []) { $0 == nil || same }
             let selection = try #require(ex.selectedAll)
-            let out = ex.replaceSelection(selection, text: "新月", pid: 42, requested: node, planned: [])
+            let out = ex.replaceSelection(selection, text: "æ–°æœˆ", pid: 42, requested: node, planned: [])
             #expect(out.ok == same)
-            #expect(input.value == (same ? "新月" : "海棠"))
+            #expect(input.value == (same ? "æ–°æœˆ" : "æµ·æ£ "))
         }
         #expect(input.writes == [kAXValueAttribute])
     }
@@ -86,9 +86,9 @@ import Testing
             let ex = executor(), input = Field()
             _ = ex.selectAll(field: input.field(), pid: change == "pid" ? 41 : 42, planned: []) { _ in input.focused }
             if change == "focus" { input.focused = false }
-            if change == "value" { input.value = "海风" }  // same length
+            if change == "value" { input.value = "æµ·é£Ž" }  // same length
             if change == "range" { input.range = NSRange(location: 2, length: 0) }
-            #expect(ex.execute(.type(text: "新月"), mapping: nil).error == "stale_target")
+            #expect(ex.execute(.type(text: "æ–°æœˆ"), mapping: nil).error == "stale_target")
             #expect(ex.selectedAll == nil && input.writes.isEmpty && ex.postedCount == 0)
         }
     }
@@ -102,7 +102,7 @@ import Testing
         field = input.field()
         field.set = { attr, _ in input.writes.append(attr); return true }
         _ = ex.selectAll(field: field, pid: 42, planned: []) { _ in true }
-        #expect(ex.execute(.type(text: "新月"), mapping: nil).error == "replacement_unverified")
+        #expect(ex.execute(.type(text: "æ–°æœˆ"), mapping: nil).error == "replacement_unverified")
         #expect(input.writes.count == 1 && ex.postedCount == 0)
     }
 
@@ -125,3 +125,4 @@ import Testing
         #expect(input.reads == 0)
     }
 }
+

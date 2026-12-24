@@ -1,4 +1,4 @@
-"""public #1226: "Task failed: KeyError: 'cmd_id'" on Windows with Gemini.
+﻿"""public #1226: "Task failed: KeyError: 'cmd_id'" on Windows with Gemini.
 
 A line the brain refuses before it gets a command id (in Background mode a
 system shortcut such as `press win+r`, which a planner may write for "open
@@ -18,8 +18,8 @@ from brain_host import as_brain_host
 from test_background_recovery import planner
 from test_server import ack, client, frame, send, until
 
-from freefall.clock import ActionTiming
-from freefall.server.dispatch import SessionBrain
+from kARA AI.clock import ActionTiming
+from kARA AI.server.dispatch import SessionBrain
 
 
 def test_a_refused_shortcut_with_a_changed_screen_does_not_crash_the_task(monkeypatch):
@@ -82,3 +82,4 @@ def test_a_result_without_a_command_id_is_skipped_not_the_batch(monkeypatch):
             assert not s.stopped
 
     asyncio.run(run())
+

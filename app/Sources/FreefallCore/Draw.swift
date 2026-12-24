@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 
-/// Draw lines (docs/draw.md), mirror of `freefall/draw.py`: shapes, ink
+/// Draw lines (docs/draw.md), mirror of `kARA AI/draw.py`: shapes, ink
 /// and the answer card on the overlay. They never act.
 ///
 ///     box X Y W H ["label"] | box #N          circle X Y R | circle #N
@@ -164,7 +164,7 @@ public enum DrawParser {
     }
 
     static func secretRefusal(_ shape: DrawShape) -> String {
-        "\(shape.rawValue) text asks for a password or code: Freefall never asks for one on screen"
+        "\(shape.rawValue) text asks for a password or code: kARA AI never asks for one on screen"
     }
 
     /// Icons a drawing may not wear (they would pass a mark off as the system's).
@@ -370,3 +370,4 @@ public enum DrawParser {
         spec.nums = nums
     }
 }
+

@@ -1,9 +1,9 @@
-import struct
+﻿import struct
 import wave
 
 import pytest
 
-from freefall.audio.sources import read_wav
+from kARA AI.audio.sources import read_wav
 
 
 def write_pcm(path, channels, pcm):
@@ -38,3 +38,4 @@ def test_read_wav_ignores_a_chunk_after_complete_audio(tmp_path):
     struct.pack_into("<I", wav, 4, len(wav) - 8)  # RIFF size includes the extra chunk.
     path.write_bytes(wav)
     assert read_wav(path) == (struct.pack("<hh", 200, 300), 16_000)
+

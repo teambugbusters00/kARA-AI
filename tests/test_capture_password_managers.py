@@ -1,4 +1,4 @@
-"""freefall run on macOS leaves password managers out of its ScreenCaptureKit frames.
+﻿"""kARA AI run on macOS leaves password managers out of its ScreenCaptureKit frames.
 
 No screen is captured here: a stand-in module takes ScreenCaptureKit's place,
 and the test checks which apps the backend's filter excludes.
@@ -9,9 +9,9 @@ import sys
 import types
 from pathlib import Path
 
-from freefall.capture import backends
+from kARA AI.capture import backends
 
-SWIFT_LIST = Path(__file__).resolve().parents[1] / "app/Sources/FreefallCore/PasswordManagers.swift"
+SWIFT_LIST = Path(__file__).resolve().parents[1] / "app/Sources/kARA AICore/PasswordManagers.swift"
 
 
 def test_password_managers_are_always_excluded(monkeypatch):
@@ -27,3 +27,4 @@ def test_the_list_is_the_mac_apps_list():
     text = SWIFT_LIST.read_text(encoding="utf-8")
     block = text[text.index("bundleIDs: Set<String> = [") : text.index("]", text.index("bundleIDs: Set<String> = ["))]
     assert set(re.findall(r'"([^"]+)"', block)) == set(backends.PASSWORD_MANAGER_BUNDLE_IDS)
+

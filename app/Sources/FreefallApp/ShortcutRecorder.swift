@@ -1,5 +1,5 @@
-import AppKit
-import FreefallCore
+﻿import AppKit
+import kARA AICore
 import SwiftUI
 
 /// Shows a shortcut and records a new one: press Change, then the keys.
@@ -7,7 +7,7 @@ import SwiftUI
 /// a soft conflict (input source switching) is kept with a warning.
 struct ShortcutRecorder: View {
     var current: Shortcut?
-    /// The other Freefall shortcuts: a new one must differ from each.
+    /// The other kARA AI shortcuts: a new one must differ from each.
     var others: [Shortcut?]
     var clearable: Bool
     var onSet: (Shortcut?) -> Void
@@ -59,3 +59,4 @@ struct ShortcutRecorder: View {
         monitor = nil
     }
 }
+

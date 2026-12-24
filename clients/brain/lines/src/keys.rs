@@ -1,8 +1,8 @@
-//! Key names: the canonical names the brain plans with, their aliases, and
+﻿//! Key names: the canonical names the brain plans with, their aliases, and
 //! `cmd+shift+t` combos, and the macOS key codes and modifier flags
-//! `act.events` plans with. Port of `freefall/act/keys.py`.
+//! `act.events` plans with. Port of `kARA AI/act/keys.py`.
 
-use freefall_pycompat::text::{len, lower, strip};
+use kARA AI_pycompat::text::{len, lower, strip};
 
 /// Every canonical key name (the keys of `KEY_CODES` in keys.py).
 pub const KEY_NAMES: &[&str] = &[
@@ -101,20 +101,20 @@ pub const ALIASES: &[(&str, &str)] = &[
     ("meta", "cmd"),
     ("super", "cmd"),
     ("win", "cmd"),
-    ("⌘", "cmd"),
+    ("âŒ˜", "cmd"),
     ("rightwin", "rightcmd"),
     ("rightalt", "rightoption"),
     ("rightctrl", "rightcontrol"),
     ("alt", "option"),
     ("opt", "option"),
-    ("⌥", "option"),
+    ("âŒ¥", "option"),
     ("ctrl", "control"),
     ("ctl", "control"),
-    ("⌃", "control"),
-    ("⇧", "shift"),
+    ("âŒƒ", "control"),
+    ("â‡§", "shift"),
     ("enter", "return"),
     ("ret", "return"),
-    ("↩", "return"),
+    ("â†©", "return"),
     ("esc", "escape"),
     ("backspace", "delete"),
     ("bksp", "delete"),
@@ -256,3 +256,4 @@ mod tests {
         assert!(parse_combo("cmd+nope", false).is_none());
     }
 }
+

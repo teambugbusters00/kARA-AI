@@ -1,4 +1,4 @@
-"""Listen-only OS input monitor: real user input interrupts the agent, Esc x2 kills.
+﻿"""Listen-only OS input monitor: real user input interrupts the agent, Esc x2 kills.
 
 macOS uses a CGEvent tap (kCGEventTapOptionListenOnly); Windows uses
 WH_KEYBOARD_LL / WH_MOUSE_LL hooks. Neither modifies or blocks events. Our own
@@ -126,7 +126,7 @@ class UserInputMonitor:
         Q.CFRunLoopRun()
 
     def start(self) -> "UserInputMonitor":
-        self._thread = threading.Thread(target=self._run, name="freefall-input-tap", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="kARA AI-input-tap", daemon=True)
         self._thread.start()
         if not self._ready.wait(2.0):
             self.error = "input monitor startup timed out"
@@ -143,3 +143,4 @@ class UserInputMonitor:
 
             Q.CFRunLoopStop(self._loop)
             self._loop = None
+

@@ -1,8 +1,8 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Password manager windows are black in every frame, unless Settings turns
 /// it off. The window is a FixtureApp-sized rect named like 1Password.
@@ -46,3 +46,4 @@ import Testing
         #expect(MaskTests.luma(try #require(frames.first).jpeg).px[20 * 160 + 60] < 10)
     }
 }
+

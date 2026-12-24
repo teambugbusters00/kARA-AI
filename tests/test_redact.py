@@ -1,4 +1,4 @@
-"""Provider failures that echo a credential never show it.
+﻿"""Provider failures that echo a credential never show it.
 
 Every key here is synthetic. Bodies mimic gateways that echo the request back:
 JSON messages, plain-text bodies, query strings and auth headers.
@@ -10,11 +10,11 @@ import json
 import httpx
 import pytest
 
-from freefall.config import Config
-from freefall.providers import _http, get_provider
-from freefall.providers.base import Message, ProviderError
-from freefall.redact import MARK, redact
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.providers import _http, get_provider
+from kARA AI.providers.base import Message, ProviderError
+from kARA AI.redact import MARK, redact
+from kARA AI.types import Frame
 
 OR_KEY = "sk-or-v1-" + "0a" * 16  # synthetic keys, built at runtime
 ODD_KEY = "zz9plural-z-alpha-synthetic-777"  # no known shape: only caught as a configured value
@@ -202,7 +202,7 @@ def test_redact_stays_fast_on_long_text_without_spaces(unit):
 
 
 def test_redact_scans_only_the_first_64_kb():
-    from freefall.redact import MAX_SCAN
+    from kARA AI.redact import MAX_SCAN
 
     out = redact("x" * MAX_SCAN + "tail")
     assert len(out) == MAX_SCAN and "tail" not in out
@@ -215,3 +215,4 @@ def test_ollama_api_key_is_scrubbed_from_provider_errors(mock, monkeypatch):
     mock(lambda r: httpx.Response(401, json={"error": {"message": f"bad key {odd_ollama}"}}))
     err = fail_with(get_provider("ollama:llava", Config()))
     assert odd_ollama not in err and MARK in err
+

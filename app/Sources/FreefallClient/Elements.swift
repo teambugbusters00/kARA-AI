@@ -1,5 +1,5 @@
-import AppKit
-import FreefallCore
+﻿import AppKit
+import kARA AICore
 
 /// Reads the target app's element table (`ax.elements`) with the same walk
 /// `ax.query` uses (`AXSearch`), and re-reads one element before acting.
@@ -32,3 +32,4 @@ public enum ElementReader {
         return (numbered, cut || found.count >= limit * 3)
     }
 }
+

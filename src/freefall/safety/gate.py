@@ -1,8 +1,8 @@
-"""Safety gate: allow / confirm / deny every command before it runs.
+﻿"""Safety gate: allow / confirm / deny every command before it runs.
 
 Order of checks:
 1. Hard deny rules (dangerous shell text, typing into a terminal like `sudo`,
-   a typed Freefall agent with its checks off). Typing a Freefall command
+   a typed kARA AI agent with its checks off). Typing a kARA AI command
    that starts an agent asks.
 2. Always-confirm rules (key combos that delete files, quit an app or close
    a window or tab, send shortcuts, typed text with a line break: it presses Return mid-text, which can send
@@ -228,7 +228,7 @@ _WIN_COMMANDS = (
 # dash, horizontal bar). Some of its switches take a value
 # (`-ExecutionPolicy Bypass`, `-w hidden`, `-Verb RunAs`); only those take
 # one here, so in `-File build.ps1 -e prod` the -e belongs to the script.
-_PS_DASH = "[-/–—―]"
+_PS_DASH = "[-/â€“â€”â€•]"
 _PS_VALUED = (
     r"(?:ep|ex\w*+|w\w*+|v\w*+|o\w*+|if|inp\w*+|psc\w*+|config\w*+|custom\w*+|settings\w*+)"
     r"""\s++(?:"[^"\r\n]*+"|'[^'\r\n]*+'|[^\s;&|()<>"'/-][^\s;&|()<>"']*+)"""
@@ -278,7 +278,7 @@ _PS_RUNS_ENCODED = (
 # -DefinitionUpdatesChannel are not switches that turn it off (but the
 # alias -demsc, DisableEmailScanning, is).
 _DEFENDER_OFF = (
-    r"(?:set|add)-mppreference\b[^;&|\r\n]*?\s[-–—―]"
+    r"(?:set|add)-mppreference\b[^;&|\r\n]*?\s[-â€“â€”â€•]"
     r"(?:exclusion\w*+|d(?!e[bf])\w*+(?!(?::|\s++)['\"]?(?:\$false|false|0)['\"]?(?=[\s;&|)]|$)))"
 )
 # Invisible marks, as regular expression escapes: the format characters
@@ -355,12 +355,12 @@ WINDOWS_DENY_TEXT_V1 = re.compile(
     "\n"
     r"""          | wmic(?:\.exe)?\s++shadowcopy\b[^;&|\r\n]*?\bdelete\b"""
     "\n"
-    r"""          | (?:powershell|pwsh)(?:\.exe)?['"]?[\s'",@(]++(?:(?![-/–—―]e(?:c|n(?:c(?:o(?:d(?:ed?"""
-    r"""\w*+)?)?)?)?)?(?=[\s'",]))[-/–—―](?:(?:ep|ex\w*+|w\w*+|v\w*+|o\w*+|if|inp\w*+|psc\w*+|config\w*+"""
+    r"""          | (?:powershell|pwsh)(?:\.exe)?['"]?[\s'",@(]++(?:(?![-/â€“â€”â€•]e(?:c|n(?:c(?:o(?:d(?:ed?"""
+    r"""\w*+)?)?)?)?)?(?=[\s'",]))[-/â€“â€”â€•](?:(?:ep|ex\w*+|w\w*+|v\w*+|o\w*+|if|inp\w*+|psc\w*+|config\w*+"""
     r"""|custom\w*+|settings\w*+)\s++(?:"[^"\r\n]*+"|'[^'\r\n]*+'|[^\s;&|()<>"'/-][^\s;&|()<>"']*+)|[\w:"""
-    r"""]++)[\s'",@(]++)*+[-/–—―]e(?:c|n(?:c(?:o(?:d(?:ed?\w*+)?)?)?)?)?(?=[\s'",])"""
+    r"""]++)[\s'",@(]++)*+[-/â€“â€”â€•]e(?:c|n(?:c(?:o(?:d(?:ed?\w*+)?)?)?)?)?(?=[\s'",])"""
     "\n"
-    r"""          | (?:set|add)-mppreference\b[^;&|\r\n]*?\s[-–—―](?:d\w*+|exclusion\w*+)"""
+    r"""          | (?:set|add)-mppreference\b[^;&|\r\n]*?\s[-â€“â€”â€•](?:d\w*+|exclusion\w*+)"""
     "\n"
     r"""        )"""
     "\n"
@@ -412,7 +412,7 @@ def _windows_search(rx: re.Pattern, text: str) -> bool:
 # them. windows_deny denies on it unless prose_start(text), so the gate is
 # laxer than main only on start inside a sentence and on Defender changes
 # that ask.
-_DEFENDER_ARM_V1 = "\n          | (?:set|add)-mppreference\\b[^;&|\\r\\n]*?\\s[-–—―](?:d\\w*+|exclusion\\w*+)"
+_DEFENDER_ARM_V1 = "\n          | (?:set|add)-mppreference\\b[^;&|\\r\\n]*?\\s[-â€“â€”â€•](?:d\\w*+|exclusion\\w*+)"
 if WINDOWS_DENY_TEXT_V1.pattern.count(_DEFENDER_ARM_V1) != 1:
     raise RuntimeError("WINDOWS_DENY_TEXT_V1 lost its Defender arm")
 WINDOWS_DENY_TEXT_ANYWHERE = re.compile(WINDOWS_DENY_TEXT_V1.pattern.replace(_DEFENDER_ARM_V1, ""), re.I | re.X)
@@ -555,7 +555,7 @@ WINDOWS_DENY_COMMAND = re.compile(
 # switch that is a shell word of its own kind (-pwsh, /cmd), which starts its
 # own match with the same switches. Slowest input found at the
 # 2,000-character type cap: see test_windows_launch_check_stays_fast_at_the_type_cap.
-_WIN_DASH = "[-/–—―]"
+_WIN_DASH = "[-/â€“â€”â€•]"
 _WIN_ENCODED = r"(?:ec|e(?:n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?)"
 # PowerShell switches that take a value, by name, prefix or alias.
 _WIN_VALUED = (
@@ -642,7 +642,7 @@ WINDOWS_DENY_LAUNCH = re.compile(
 WIN_COMMAND_WORD = re.compile(
     r"del|erase|rd|rmdir|deltree|diskpart|shutdown|taskkill|bcdedit|cipher|remove-item|ri|rm|clear-disk|"
     r"initialize-disk|format-volume|remove-partition|remove-volume|stop-computer|restart-computer|"
-    r"stop-process|invoke-expression|iex|format|sc|reg|vssadmin|[-/–—―]e",
+    r"stop-process|invoke-expression|iex|format|sc|reg|vssadmin|[-/â€“â€”â€•]e",
     re.I,
 )
 WIN_SHELL_WORD = re.compile(r"cmd|comspec|powershell|pwsh", re.I)
@@ -752,21 +752,21 @@ LINE_BREAKS = frozenset("\n\r\x03\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029")
 # The same set inside a regex character class.
 _BREAKS = "".join(re.escape(ch) for ch in sorted(LINE_BREAKS))
 
-# Typing a command that starts another Freefall agent (public #63: under
-# --live the model retyped a `freefall run --live --yes-live ...` it saw on
+# Typing a command that starts another kARA AI agent (public #63: under
+# --live the model retyped a `kARA AI run --live --yes-live ...` it saw on
 # screen into a terminal and pressed Return, at risk 0). Such a command asks;
 # one that also turns the new agent's checks off is refused. Versions before
 # the CLI took whole flag names only read `--yes` as --yes-live and `--no-c`
 # as --no-confirm, so prefixes still count. A command typed in pieces is
 # checked again on Return (typed_line); history recall and aliases are not
 # seen here, and the acting lock (safety/acting.py) stops a second live run.
-_FREEFALL_AGENT = re.compile(
+_kARA AI_AGENT = re.compile(
     rf"""(?:\A|(?<=[\s;&|(`'"{_BREAKS}]))
         (?:
             (?:[\w.~:%$-]*[\\/])*(?:python[\d.]*|py)(?:\.exe)?['"]?(?:\s+-[\w.]+)*
-            \s+-m\s+(?:freefall|freefall)(?:\.cli)?
+            \s+-m\s+(?:kARA AI|kARA AI)(?:\.cli)?
           | (?:(?:uvx|pipx\s+run|uv\s+(?:tool\s+)?run)\s+)?
-            (?:['"][^'"{_BREAKS}]*[\\/]|(?:[\w.~:%$-]*[\\/])*)(?:freefall|freefall)(?:-client)?(?:\.exe)?['"]?
+            (?:['"][^'"{_BREAKS}]*[\\/]|(?:[\w.~:%$-]*[\\/])*)(?:kARA AI|kARA AI)(?:-client)?(?:\.exe)?['"]?
         )
         \s+(?:run|serve|connect|mcp)\b""",
     re.I | re.X,
@@ -805,13 +805,13 @@ def at_command_position(text: str, start: int) -> bool:
 _CONTINUATION = re.compile(rf"\\[{_BREAKS}]")
 
 
-def starts_freefall_agent(text: str) -> str | None:
-    """'deny' when the text runs a Freefall agent with its checks off,
+def starts_kARA AI_agent(text: str) -> str | None:
+    """'deny' when the text runs a kARA AI agent with its checks off,
     'confirm' when it runs one at all, else None."""
     found = None
     for t in dict.fromkeys(_CONTINUATION.sub("", v) for v in (text, normalize_for_deny(text))):
         masked = _QUOTED.sub(lambda q: re.sub(r"[;&|`)]", " ", q.group()), t)
-        for m in _FREEFALL_AGENT.finditer(t):
+        for m in _kARA AI_AGENT.finditer(t):
             end = _COMMAND_END.search(masked, m.end())
             args = t[m.end() : end.start() if end else len(t)]
             if at_command_position(t, m.start()) and _CHECKS_OFF.search(args):
@@ -1623,7 +1623,7 @@ def _tab_then_press(text: str) -> bool:
 
 
 # The line typed since the last Return. A command typed in pieces (`type
-# "freefall run "`, `type "--live --yes-live"`, `press return`) passes each
+# "kARA AI run "`, `type "--live --yes-live"`, `press return`) passes each
 # piece's check, so the Return that runs it checks the whole line again against
 # the deny and agent rules. One record per session (TypedLine), so it spans
 # the session's tasks and direct commands, clicks and focus changes (the gate
@@ -1728,69 +1728,69 @@ SECURE_FIELD = "secure_field"
 # Names of fields that take credentials, payment, identity or recovery
 # details. Matched as substrings of every `readings()` copy of every name
 # (normalized, casefolded, marks stripped, lookalike letters as Latin), so a
-# compound like Kartennummer or Bestätigungscode matches its stem. Broad on
+# compound like Kartennummer or BestÃ¤tigungscode matches its stem. Broad on
 # purpose: a false match only costs one decider call.
 _SENSITIVE_LATIN = (
     # password, user name, sign-in, email, account
-    "pass|pwd|kennw|wachtw|hasł|hasl|contrase|senha|mot de passe|mdp|parola|"
-    "user|benutzer|utilisateur|usuari|utilizador|utente|gebruiker|użytkown|uzytkown|nutzer|"
+    "pass|pwd|kennw|wachtw|hasÅ‚|hasl|contrase|senha|mot de passe|mdp|parola|"
+    "user|benutzer|utilisateur|usuari|utilizador|utente|gebruiker|uÅ¼ytkown|uzytkown|nutzer|"
     "login|log in|logon|sign in|signin|anmeld|einlogg|identifiant|connexion|inloggen|accedi|"
     "mail|courriel|correo|account|konto|compte|cuenta|conta|conto|rekening|"
     # card, card security code, bank
-    "card|karte|karten|carte|tarjeta|cartão|cartao|carta|kaart|karta|karty|"
-    "cvv|cvc|csc|cvn|cid|cryptogramme|prüfziffer|pruefziffer|iban|swift|routing|sort code|bank|"
+    "card|karte|karten|carte|tarjeta|cartÃ£o|cartao|carta|kaart|karta|karty|"
+    "cvv|cvc|csc|cvn|cid|cryptogramme|prÃ¼fziffer|pruefziffer|iban|swift|routing|sort code|bank|"
     # codes: OTP, verification, security
-    "code|codice|código|codigo|kod|otp|one-time|one time|einmal|"
-    "verif|bestätig|bestatig|vérif|weryfik|controll|"
-    "secur|sécur|segur|sicher|sicur|beveilig|bezpiecz|"
-    "token|secret|geheim|segredo|secreto|private|privat|privé|privad|"
+    "code|codice|cÃ³digo|codigo|kod|otp|one-time|one time|einmal|"
+    "verif|bestÃ¤tig|bestatig|vÃ©rif|weryfik|controll|"
+    "secur|sÃ©cur|segur|sicher|sicur|beveilig|bezpiecz|"
+    "token|secret|geheim|segredo|secreto|private|privat|privÃ©|privad|"
     # crypto wallet recovery
-    "seed|recover|recuper|récupér|wiederherst|herstel|odzysk|ripristin|phrase|mnemonic|wallet|"
+    "seed|recover|recuper|rÃ©cupÃ©r|wiederherst|herstel|odzysk|ripristin|phrase|mnemonic|wallet|"
     # card expiry and holder
-    "expir|ablauf|gültig|gultig|verval|vencim|caducid|validade|scadenz|ważno|wazno|"
+    "expir|ablauf|gÃ¼ltig|gultig|verval|vencim|caducid|validade|scadenz|waÅ¼no|wazno|"
     "valid thru|valid until|mm/yy|mm / yy|mm/aa|mm/jj|"
     "holder|inhaber|titulaire|titular|titolare|kaarthouder|posiadacz|"
     # digit and OTP-style boxes
-    "digit|ziffer|chiffre|dígito|digito|cifra|cijfer|cyfr|"
+    "digit|ziffer|chiffre|dÃ­gito|digito|cifra|cijfer|cyfr|"
     # phone, address, identity, numbers
-    "phone|telefon|téléphone|teléfono|telefone|telefoon|mobil|handy|cell|"
-    "address|adress|adresse|direcci|endereç|endereco|indirizz|adres|"
+    "phone|telefon|tÃ©lÃ©phone|telÃ©fono|telefone|telefoon|mobil|handy|cell|"
+    "address|adress|adresse|direcci|endereÃ§|endereco|indirizz|adres|"
     "birth|geburt|naissance|nacimiento|nascimento|urodz|"
     "passport|passeport|pasaporte|reisepass|paszport|"
     "social security|ssn|steuer|fiscal|tax|nif|cpf|dni|pesel|"
-    "number|nummer|numéro|número|numero|numer|"
+    "number|nummer|numÃ©ro|nÃºmero|numero|numer|"
     # payment
-    "credit|crédit|crédito|kredit|debit|débit|billing|payment|zahlung|paiement|pago|pagamento|pagament|płatn|platn|"
+    "credit|crÃ©dit|crÃ©dito|kredit|debit|dÃ©bit|billing|payment|zahlung|paiement|pago|pagamento|pagament|pÅ‚atn|platn|"
     "auth|2fa|mfa|two-factor|two factor|"
-    # more Latin-script languages: password (es clave, tr şifre, id sandi,
-    # sv lösenord, fi salasana, cs/sk heslo, hu jelszó, vi mật khẩu), card
-    # (tr kart, id kartu, vi thẻ), German bank code (BLZ), security
-    # questions (maiden name, answer, respuesta, Antwort, réponse)
-    "clave|sifre|şifre|sandi|losenord|lösenord|salasana|heslo|jelsz|mat khau|mật khẩu|"
-    "kart|kartu|thẻ|blz|maiden|answer|respuesta|antwort|reponse|réponse"
+    # more Latin-script languages: password (es clave, tr ÅŸifre, id sandi,
+    # sv lÃ¶senord, fi salasana, cs/sk heslo, hu jelszÃ³, vi máº­t kháº©u), card
+    # (tr kart, id kartu, vi tháº»), German bank code (BLZ), security
+    # questions (maiden name, answer, respuesta, Antwort, rÃ©ponse)
+    "clave|sifre|ÅŸifre|sandi|losenord|lÃ¶senord|salasana|heslo|jelsz|mat khau|máº­t kháº©u|"
+    "kart|kartu|tháº»|blz|maiden|answer|respuesta|antwort|reponse|rÃ©ponse"
 )
 _SENSITIVE_OTHER = (
     # ru
-    "карт|код|пароль|парол|пин|пошт|пользоват|логин|учетн|учётн|почт|счет|счёт|банк|телефон|адрес|номер|"
-    "подтвержд|провер|безопасн|срок|действ|держател|владел|восстанов|фраз|секрет|ключ|оплат|платеж|платёж|"
+    "ÐºÐ°Ñ€Ñ‚|ÐºÐ¾Ð´|Ð¿Ð°Ñ€Ð¾Ð»ÑŒ|Ð¿Ð°Ñ€Ð¾Ð»|Ð¿Ð¸Ð½|Ð¿Ð¾ÑˆÑ‚|Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚|Ð»Ð¾Ð³Ð¸Ð½|ÑƒÑ‡ÐµÑ‚Ð½|ÑƒÑ‡Ñ‘Ñ‚Ð½|Ð¿Ð¾Ñ‡Ñ‚|ÑÑ‡ÐµÑ‚|ÑÑ‡Ñ‘Ñ‚|Ð±Ð°Ð½Ðº|Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½|Ð°Ð´Ñ€ÐµÑ|Ð½Ð¾Ð¼ÐµÑ€|"
+    "Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´|Ð¿Ñ€Ð¾Ð²ÐµÑ€|Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½|ÑÑ€Ð¾Ðº|Ð´ÐµÐ¹ÑÑ‚Ð²|Ð´ÐµÑ€Ð¶Ð°Ñ‚ÐµÐ»|Ð²Ð»Ð°Ð´ÐµÐ»|Ð²Ð¾ÑÑÑ‚Ð°Ð½Ð¾Ð²|Ñ„Ñ€Ð°Ð·|ÑÐµÐºÑ€ÐµÑ‚|ÐºÐ»ÑŽÑ‡|Ð¾Ð¿Ð»Ð°Ñ‚|Ð¿Ð»Ð°Ñ‚ÐµÐ¶|Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶|"
     # ar
-    "بطاق|رمز|كود|كلمة المرور|كلمة السر|مستخدم|حساب|بريد|هاتف|جوال|عنوان|رقم|تحقق|أمان|امان|انتهاء|"
-    "صلاحية|حامل|سري|استرداد|استعادة|عبارة|مفتاح|دفع|"
+    "Ø¨Ø·Ø§Ù‚|Ø±Ù…Ø²|ÙƒÙˆØ¯|ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±|ÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø±|Ù…Ø³ØªØ®Ø¯Ù…|Ø­Ø³Ø§Ø¨|Ø¨Ø±ÙŠØ¯|Ù‡Ø§ØªÙ|Ø¬ÙˆØ§Ù„|Ø¹Ù†ÙˆØ§Ù†|Ø±Ù‚Ù…|ØªØ­Ù‚Ù‚|Ø£Ù…Ø§Ù†|Ø§Ù…Ø§Ù†|Ø§Ù†ØªÙ‡Ø§Ø¡|"
+    "ØµÙ„Ø§Ø­ÙŠØ©|Ø­Ø§Ù…Ù„|Ø³Ø±ÙŠ|Ø§Ø³ØªØ±Ø¯Ø§Ø¯|Ø§Ø³ØªØ¹Ø§Ø¯Ø©|Ø¹Ø¨Ø§Ø±Ø©|Ù…ÙØªØ§Ø­|Ø¯ÙØ¹|"
     # hi
-    "कार्ड|कोड|पासवर्ड|उपयोगकर्ता|यूज़र|यूजर|पिन|खाता|ईमेल|फ़ोन|फोन|मोबाइल|पता|नंबर|संख्या|सत्यापन|"
-    "सुरक्षा|समाप्ति|धारक|ओटीपी|पुनर्प्राप्ति|वाक्यांश|"
+    "à¤•à¤¾à¤°à¥à¤¡|à¤•à¥‹à¤¡|à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡|à¤‰à¤ªà¤¯à¥‹à¤—à¤•à¤°à¥à¤¤à¤¾|à¤¯à¥‚à¤œà¤¼à¤°|à¤¯à¥‚à¤œà¤°|à¤ªà¤¿à¤¨|à¤–à¤¾à¤¤à¤¾|à¤ˆà¤®à¥‡à¤²|à¤«à¤¼à¥‹à¤¨|à¤«à¥‹à¤¨|à¤®à¥‹à¤¬à¤¾à¤‡à¤²|à¤ªà¤¤à¤¾|à¤¨à¤‚à¤¬à¤°|à¤¸à¤‚à¤–à¥à¤¯à¤¾|à¤¸à¤¤à¥à¤¯à¤¾à¤ªà¤¨|"
+    "à¤¸à¥à¤°à¤•à¥à¤·à¤¾|à¤¸à¤®à¤¾à¤ªà¥à¤¤à¤¿|à¤§à¤¾à¤°à¤•|à¤“à¤Ÿà¥€à¤ªà¥€|à¤ªà¥à¤¨à¤°à¥à¤ªà¥à¤°à¤¾à¤ªà¥à¤¤à¤¿|à¤µà¤¾à¤•à¥à¤¯à¤¾à¤‚à¤¶|"
     # zh (simplified, traditional)
-    "卡|码|碼|密|用户|用戶|帐|账|帳|户|戶|邮|郵|电话|電話|手机|手機|地址|号|號|验证|驗證|安全|"
-    "有效期|持卡|助记|助記|恢复|恢復|私钥|私鑰|支付|"
+    "å¡|ç |ç¢¼|å¯†|ç”¨æˆ·|ç”¨æˆ¶|å¸|è´¦|å¸³|æˆ·|æˆ¶|é‚®|éƒµ|ç”µè¯|é›»è©±|æ‰‹æœº|æ‰‹æ©Ÿ|åœ°å€|å·|è™Ÿ|éªŒè¯|é©—è­‰|å®‰å…¨|"
+    "æœ‰æ•ˆæœŸ|æŒå¡|åŠ©è®°|åŠ©è¨˜|æ¢å¤|æ¢å¾©|ç§é’¥|ç§é‘°|æ”¯ä»˜|"
     # ja
-    "カード|コード|パスワード|ユーザ|暗証|口座|メール|携帯|住所|番号|認証|確認|セキュリティ|有効期限|"
-    "名義|秘密|復元|リカバリ|シード|フレーズ|"
+    "ã‚«ãƒ¼ãƒ‰|ã‚³ãƒ¼ãƒ‰|ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰|ãƒ¦ãƒ¼ã‚¶|æš—è¨¼|å£åº§|ãƒ¡ãƒ¼ãƒ«|æºå¸¯|ä½æ‰€|ç•ªå·|èªè¨¼|ç¢ºèª|ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£|æœ‰åŠ¹æœŸé™|"
+    "åç¾©|ç§˜å¯†|å¾©å…ƒ|ãƒªã‚«ãƒãƒª|ã‚·ãƒ¼ãƒ‰|ãƒ•ãƒ¬ãƒ¼ã‚º|"
     # ko
-    "카드|코드|비밀번호|암호|사용자|아이디|계좌|이메일|메일|전화|휴대|주소|번호|인증|확인|보안|유효|만료|"
-    "소유자|명의|복구|시드|문구|비밀"
+    "ì¹´ë“œ|ì½”ë“œ|ë¹„ë°€ë²ˆí˜¸|ì•”í˜¸|ì‚¬ìš©ìž|ì•„ì´ë””|ê³„ì¢Œ|ì´ë©”ì¼|ë©”ì¼|ì „í™”|íœ´ëŒ€|ì£¼ì†Œ|ë²ˆí˜¸|ì¸ì¦|í™•ì¸|ë³´ì•ˆ|ìœ íš¨|ë§Œë£Œ|"
+    "ì†Œìœ ìž|ëª…ì˜|ë³µêµ¬|ì‹œë“œ|ë¬¸êµ¬|ë¹„ë°€"
 )
 SENSITIVE_FIELD = re.compile(rf"{_SENSITIVE_LATIN}|{_SENSITIVE_OTHER}|\b(pin|key|keys|id|ids|dob|otp)\b")
-# Actions that ask every time, even with confirmations off (the Freefall
+# Actions that ask every time, even with confirmations off (the kARA AI
 # lead's rule): entering credentials, signing, and paying. Matched on every
 # `readings()` copy of the names of what the action lands on (the element,
 # its dialog, the focused field), never on typed text. Sends and deletes are
@@ -1804,14 +1804,14 @@ _CREDENTIAL_NAMES = (
     r"one[- ]time (?:code|password)|\botp\b|\b2fa\b|two[- ]factor|verification code|"
     r"\bauth(?:entication|orization)? code|\b(?:\d|four|six|eight)[- ]digit code|"
     r"(?:api|secret|private|access) (?:key|token)|seed phrase|recovery phrase|mnemonic|"
-    r"парол|\bлогин|\bвойти\b|\bвход\b|كلمة المرور|كلمة السر|تسجيل الدخول|पासवर्ड|लॉग इन|लॉगिन|साइन इन|"
-    r"密码|密碼|登录|登入|パスワード|ログイン|サインイン|暗証|비밀번호|로그인|암호(?!화)"
+    r"Ð¿Ð°Ñ€Ð¾Ð»|\bÐ»Ð¾Ð³Ð¸Ð½|\bÐ²Ð¾Ð¹Ñ‚Ð¸\b|\bÐ²Ñ…Ð¾Ð´\b|ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±|ÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø±|ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„|à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡|à¤²à¥‰à¤— à¤‡à¤¨|à¤²à¥‰à¤—à¤¿à¤¨|à¤¸à¤¾à¤‡à¤¨ à¤‡à¤¨|"
+    r"å¯†ç |å¯†ç¢¼|ç™»å½•|ç™»å…¥|ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰|ãƒ­ã‚°ã‚¤ãƒ³|ã‚µã‚¤ãƒ³ã‚¤ãƒ³|æš—è¨¼|ë¹„ë°€ë²ˆí˜¸|ë¡œê·¸ì¸|ì•”í˜¸(?!í™”)"
 )
 _SIGNATURE_NAMES = (
     r"signatur|\be-?sign|\bsign(?:ing|ed)?\b(?!\s*-?\s*(?:in|up|out|on|off)\b)|"
     r"unterschr|\bfirm(?:ar|a|e)\b|firma (?:aqu|digital|electr)|\bassin(?:ar|e|atura)\b|\bsign(?:er|e)\b|"
     r"autograph|\binitials?\b|"
-    r"подпис|توقيع|हस्ताक्षर|签名|簽名|署名|서명"
+    r"Ð¿Ð¾Ð´Ð¿Ð¸Ñ|ØªÙˆÙ‚ÙŠØ¹|à¤¹à¤¸à¥à¤¤à¤¾à¤•à¥à¤·à¤°|ç­¾å|ç°½å|ç½²å|ì„œëª…"
 )
 _PAYMENT_NAMES = (
     r"\bpay(?:s|ing|ment|ments)?\b|paypal|\bbuy(?:s|ing)?\b|purchas|check[- ]?out|\bpre-?orders?\b|"
@@ -1821,29 +1821,29 @@ _PAYMENT_NAMES = (
     r"\bupgrade\b(?! (?:available|complete|completed|later|details|notes|guide|history|log|failed|in progress)\b)|"
     r"\brent\b|\bdonat(?:e|ion)|\bbook (?:now|it)\b|\b(?:confirm|complete) (?:the |your |my )?booking|"
     # Subscribe, Rent and Reorder charge money with or without a price shown
-    # (the Freefall lead): the same in the other languages of the offline
+    # (the kARA AI lead): the same in the other languages of the offline
     # check. Reordering a list, tabs or rows is not a purchase.
     r"\bre-?order\b(?! (?:the |a |this |these |your |my )?(?:list|items?|columns?|rows?|tabs?|layers?|pages?|slides?|sections?|fields?|cards?|songs?|tracks?|photos?)\b)|"
     r"\border (?:it )?again\b|"
-    r"\babonnier|s'abonner|s’abonner|\babonne[rz]\b|\bsuscri(?:bir|be|ba)|\bassine\b|\babbonati\b|\babbonarsi\b|"
-    r"\babonneren\b|\bsubskryb|\bprenumerera|\bpredplat|\belofizet|\bberlangganan|\babone ol|[dđ]ang ky goi|"
-    r"подписаться|оформить подписку|اشترك|सदस्यता ल|订阅|訂閱|購読|구독|"
+    r"\babonnier|s'abonner|sâ€™abonner|\babonne[rz]\b|\bsuscri(?:bir|be|ba)|\bassine\b|\babbonati\b|\babbonarsi\b|"
+    r"\babonneren\b|\bsubskryb|\bprenumerera|\bpredplat|\belofizet|\bberlangganan|\babone ol|[dÄ‘]ang ky goi|"
+    r"Ð¿Ð¾Ð´Ð¿Ð¸ÑÐ°Ñ‚ÑŒÑÑ|Ð¾Ñ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÑƒ|Ø§Ø´ØªØ±Ùƒ|à¤¸à¤¦à¤¸à¥à¤¯à¤¤à¤¾ à¤²|è®¢é˜…|è¨‚é–±|è³¼èª­|êµ¬ë…|"
     r"\bmieten\b|\bausleihen\b|\blouer\b|\balquilar\b|\balugar\b|\bnoleggia|\bhuren\b|\bwypozycz|\bkirala\b|"
-    r"\bsewa\b|\bhyr\b|\bvuokraa\b|\bpujcit\b|\bkolcsonz|\bthue\b|арендовать|взять напрокат|استئجار|"
-    r"किराए पर|租用|租借|レンタル|대여|"
+    r"\bsewa\b|\bhyr\b|\bvuokraa\b|\bpujcit\b|\bkolcsonz|\bthue\b|Ð°Ñ€ÐµÐ½Ð´Ð¾Ð²Ð°Ñ‚ÑŒ|Ð²Ð·ÑÑ‚ÑŒ Ð½Ð°Ð¿Ñ€Ð¾ÐºÐ°Ñ‚|Ø§Ø³ØªØ¦Ø¬Ø§Ø±|"
+    r"à¤•à¤¿à¤°à¤¾à¤ à¤ªà¤°|ç§Ÿç”¨|ç§Ÿå€Ÿ|ãƒ¬ãƒ³ã‚¿ãƒ«|ëŒ€ì—¬|"
     r"erneut bestellen|nachbestellen|commander (?:a|de) nouveau|volver a pedir|pedir de nuevo|"
     r"(?:pedir|encomendar|comprar) novamente|\briordina|opnieuw bestellen|zamow ponownie|tekrar siparis|"
-    r"pesan lagi|bestall igen|znovu objednat|ujrarendel|\bmua lai\b|повторить заказ|заказать снова|"
-    r"إعادة الطلب|再次购买|再来一单|再次購買|再購入|もう一度注文|재주문|다시 주문|"
+    r"pesan lagi|bestall igen|znovu objednat|ujrarendel|\bmua lai\b|Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð·|Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÑÐ½Ð¾Ð²Ð°|"
+    r"Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø·Ù„Ø¨|å†æ¬¡è´­ä¹°|å†æ¥ä¸€å•|å†æ¬¡è³¼è²·|å†è³¼å…¥|ã‚‚ã†ä¸€åº¦æ³¨æ–‡|ìž¬ì£¼ë¬¸|ë‹¤ì‹œ ì£¼ë¬¸|"
     r"(?:credit|debit|bank) card|card ?number|card ?holder|name on (?:the )?card|\bcvv|\bcvc|security code|\biban\b|"
     r"\bexpir(?:y|ation)(?: date)?\b|\bexp\.? date|\bvalid (?:thru|through|until)\b|\bmm ?/ ?yy\b|"
-    r"kartennummer|karteninhaber|ablaufdatum|g[uü]ltig bis|num[eé]ro de (?:la )?carte|titulaire de la carte|"
-    r"date d'expiration|n[uú]mero de (?:la )?tarjeta|titular de la tarjeta|fecha de (?:caducidad|vencimiento)|"
-    r"n[uú]mero do cart[aã]o|data de validade|numero (?:della )?carta|data di scadenza|kaartnummer|vervaldatum|"
+    r"kartennummer|karteninhaber|ablaufdatum|g[uÃ¼]ltig bis|num[eÃ©]ro de (?:la )?carte|titulaire de la carte|"
+    r"date d'expiration|n[uÃº]mero de (?:la )?tarjeta|titular de la tarjeta|fecha de (?:caducidad|vencimiento)|"
+    r"n[uÃº]mero do cart[aÃ£]o|data de validade|numero (?:della )?carta|data di scadenza|kaartnummer|vervaldatum|"
     r"numer karty|data waznosci|kart numarasi|son kullanma|nomor kartu|masa berlaku|kortnummer|utgangsdatum|"
-    r"kortin numero|voimassaoloaika|voimassa asti|cislo karty|platnost (?:karty|do)|kartyaszam|lejarat|số thẻ|ngay het han|"
-    r"номер карты|срок действия|رقم البطاقة|تاريخ الانتهاء|कार्ड नंबर|समाप्ति तिथि|卡号|卡號|有效期|カード番号|有効期限|"
-    r"카드 ?번호|유효 ?기간|\brouting number|\baccount number|\bsort code|"
+    r"kortin numero|voimassaoloaika|voimassa asti|cislo karty|platnost (?:karty|do)|kartyaszam|lejarat|sá»‘ tháº»|ngay het han|"
+    r"Ð½Ð¾Ð¼ÐµÑ€ ÐºÐ°Ñ€Ñ‚Ñ‹|ÑÑ€Ð¾Ðº Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ|Ø±Ù‚Ù… Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©|ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ù†ØªÙ‡Ø§Ø¡|à¤•à¤¾à¤°à¥à¤¡ à¤¨à¤‚à¤¬à¤°|à¤¸à¤®à¤¾à¤ªà¥à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿|å¡å·|å¡è™Ÿ|æœ‰æ•ˆæœŸ|ã‚«ãƒ¼ãƒ‰ç•ªå·|æœ‰åŠ¹æœŸé™|"
+    r"ì¹´ë“œ ?ë²ˆí˜¸|ìœ íš¨ ?ê¸°ê°„|\brouting number|\baccount number|\bsort code|"
     r"(?:bank|wire|money) transfer|transfer (?:money|funds)|send money|"
     # Found in review: renewals, paid tiers and plans,
     # bids and offers, wallets, tips, pledges and reservations.
@@ -1857,43 +1857,43 @@ _PAYMENT_NAMES = (
     r"\bpledge\b|\bsponsor\b|\b(?:add|leave|send|give) (?:a |an )?tip\b|\btip (?:the |your )?(?:creator|host|driver|author)\b|"
     r"\breview (?:your |my |the )?order\b|"
     r"\bpagar\b|\bpago\b|\bcomprar|\bpayer\b|paiement|\bachet(?:er|ez)\b|\bachat|bezahl|zahlung|\bzahlen\b|\bkaufen|"
-    r"\bbestellen|pagamento|оплат|купить|заказать|دفع|شراء|भुगतान|खरीद|"
+    r"\bbestellen|pagamento|Ð¾Ð¿Ð»Ð°Ñ‚|ÐºÑƒÐ¿Ð¸Ñ‚ÑŒ|Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ|Ø¯ÙØ¹|Ø´Ø±Ø§Ø¡|à¤­à¥à¤—à¤¤à¤¾à¤¨|à¤–à¤°à¥€à¤¦|"
     # The same in Hindi typed in Latin script: "Bhugtan karein", "Abhi
     # kharidein", "Order karo" (Pay, Buy now, Place order).
     r"\bbhugtaa?n\b|\bkhar(?:i|ee)d(?:o|iye|ein|en|na)\b|\bkhar(?:i|ee)d (?:lo|lijiye|len|lein|do|dijiye|dein)\b|"
     # Not putting a list in order ("Alphabetical order karo").
     rf"{SORTED_ORDER}\border (?:place )?(?:karo|kardo|karein|karen|kijiye|kar (?:do|dijiye|dein|den))\b|"
-    r"支付|付款|购买|購買|下单|購入|支払|注文|결제|구매|주문|"
+    r"æ”¯ä»˜|ä»˜æ¬¾|è´­ä¹°|è³¼è²·|ä¸‹å•|è³¼å…¥|æ”¯æ‰•|æ³¨æ–‡|ê²°ì œ|êµ¬ë§¤|ì£¼ë¬¸|"
     # Buy, Place order and Checkout in the other languages of the offline
     # check: de, fr, es/pt, it, nl, pl, tr, id, sv, fi, cs, hu, vi, ru, ar,
     # hi, zh, ja.
     r"zur kasse|bestellung (?:abschicken|absenden|aufgeben|abschliessen)|kauf abschl|"
     r"\bcommandez\b|commander maintenant|(?:passer|valider|confirmer) (?:la |ma |votre )?commande|"
     r"(?:finalizar|confirmar|completar|realizar|efetuar|concluir|tramitar) (?:la |a |tu |sua )?compra\b|(?:realizar|hacer|tramitar|confirmar|finalizar|fazer|efetuar|enviar) (?:el |o |mi |meu |seu )?pedido|"
-    r"\bacquist|\bpaga\b|alla cassa|(?:effettua|conferma|invia) (?:l'|l’|il )?ordine|"
+    r"\bacquist|\bpaga\b|alla cassa|(?:effettua|conferma|invia) (?:l'|lâ€™|il )?ordine|"
     r"\bkopen\b|afreken|bestelling plaatsen|"
     r"\bkup (?:teraz|ter)\b|\bkupuj|zamawiam|\bzamow|"
-    r"sat[ıi]n al|hemen al|\bsiparis(?:i|ini)? (?:ver|tamamla|onayla|olustur)|\bbeli\b|\bbayar\b|"
+    r"sat[Ä±i]n al|hemen al|\bsiparis(?:i|ini)? (?:ver|tamamla|onayla|olustur)|\bbeli\b|\bbayar\b|"
     r"\bkop (?:nu|direkt)\b|slutfor kop|lagg bestallning|\bosta\b|\btilaa\b|"
-    r"\bkoupit|\bobjedn|zaplatit|vasarl|megrendel|\bmua (?:ngay|lai)\b|[dđ]at hang|thanh toan|"
-    r"оформить|к оформлению|оформлени[ея] заказа|(?:совершить|подтвердить|завершить) покупку|"
-    r"اشتر|اطلب|[إا]تمام (?:الطلب|الشراء|الدفع)|ऑर्डर (?:कर|दें|प्लेस)|चेकआउट|"
-    r"结算|結算|结账|結帳|提交订单|提交訂單|レジ"
+    r"\bkoupit|\bobjedn|zaplatit|vasarl|megrendel|\bmua (?:ngay|lai)\b|[dÄ‘]at hang|thanh toan|"
+    r"Ð¾Ñ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ|Ðº Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸ÑŽ|Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸[ÐµÑ] Ð·Ð°ÐºÐ°Ð·Ð°|(?:ÑÐ¾Ð²ÐµÑ€ÑˆÐ¸Ñ‚ÑŒ|Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚ÑŒ|Ð·Ð°Ð²ÐµÑ€ÑˆÐ¸Ñ‚ÑŒ) Ð¿Ð¾ÐºÑƒÐ¿ÐºÑƒ|"
+    r"Ø§Ø´ØªØ±|Ø§Ø·Ù„Ø¨|[Ø¥Ø§]ØªÙ…Ø§Ù… (?:Ø§Ù„Ø·Ù„Ø¨|Ø§Ù„Ø´Ø±Ø§Ø¡|Ø§Ù„Ø¯ÙØ¹)|à¤‘à¤°à¥à¤¡à¤° (?:à¤•à¤°|à¤¦à¥‡à¤‚|à¤ªà¥à¤²à¥‡à¤¸)|à¤šà¥‡à¤•à¤†à¤‰à¤Ÿ|"
+    r"ç»“ç®—|çµç®—|ç»“è´¦|çµå¸³|æäº¤è®¢å•|æäº¤è¨‚å–®|ãƒ¬ã‚¸"
 )
 SIGNATURE = re.compile(_SIGNATURE_NAMES, re.I)
-# A money amount: "$4.99", "4,99 €", "USD 20", "€9.99/month".
+# A money amount: "$4.99", "4,99 â‚¬", "USD 20", "â‚¬9.99/month".
 _AMOUNT = (
-    r"(?:(?:us|ca|au|nz|hk|s)?[$€£¥₹₽₩₺]|\b(?:usd|eur|gbp|jpy|inr|rub|chf|cad|aud)\b)\s*\d[\d.,\s]*"
-    r"|\d[\d.,\s]*\s*(?:[$€£¥₹₽₩₺]|\b(?:usd|eur|gbp|jpy|inr|rub|chf|cad|aud|dollars?|euros?)\b)"
+    r"(?:(?:us|ca|au|nz|hk|s)?[$â‚¬Â£Â¥â‚¹â‚½â‚©â‚º]|\b(?:usd|eur|gbp|jpy|inr|rub|chf|cad|aud)\b)\s*\d[\d.,\s]*"
+    r"|\d[\d.,\s]*\s*(?:[$â‚¬Â£Â¥â‚¹â‚½â‚©â‚º]|\b(?:usd|eur|gbp|jpy|inr|rub|chf|cad|aud|dollars?|euros?)\b)"
 )
-# A button that is only a price ("$4.99", "4,99 € / month"), and a transfer
+# A button that is only a price ("$4.99", "4,99 â‚¬ / month"), and a transfer
 # with an amount ("Transfer $50").
 _PRICE = re.compile(
     rf"^\s*(?:{_AMOUNT})\s*(?:/\s*(?:mo|month|yr|year|week|wk)\.?|(?:per|a) (?:month|year|week))?\s*$"
     rf"|\btransfer\b.*(?:{_AMOUNT})|(?:{_AMOUNT}).*\btransfer\b"
-    # "Send $20", "Tip $5", "Pledge €10", "Bid $40"
+    # "Send $20", "Tip $5", "Pledge â‚¬10", "Bid $40"
     rf"|\b(?:send|tip|pledge|bid|give|donate)\b.*(?:{_AMOUNT})"
-    # "Install for $2.99", "Get – $0.99", "Unlock all for 4,99 €"
+    # "Install for $2.99", "Get â€“ $0.99", "Unlock all for 4,99 â‚¬"
     rf"|\bfor (?:only |just )?(?:{_AMOUNT})|^\s*(?:install|get|download|unlock|join|continue)\b.*(?:{_AMOUNT})",
     re.I,
 )
@@ -2007,7 +2007,7 @@ _CREDENTIALS_MASK = re.compile(_CREDENTIAL_NAMES, re.I)
 # page. An expiry date may be a shared link's or a coupon's, Firma is also
 # "company" (German, Polish), Initials may be a name field. Each asks only
 # when the screen (another element), its dialog or the task names the same
-# category; "Initial here", "Firma aquí" and "MM/YY" ask on their own.
+# category; "Initial here", "Firma aquÃ­" and "MM/YY" ask on their own.
 _WEAK = re.compile(
     r"\bexpir(?:y|ation|es|ing)?(?: date)?\b|\bexp\.? date|\bvalid (?:through|until)\b|"
     r"\bfirm[ae]\b(?! (?:aqu|digital|electr|qui|ici))|\binitials?\b(?! here\b)",
@@ -2226,7 +2226,7 @@ def fast_name_ok(text: str) -> bool:
     """True only for a field name the fast path understands and that names
     nothing sensitive. Fails closed: digits (OTP boxes such as "Digit 1"),
     fewer than two letters, letters from a script the lists do not cover,
-    Latin mixed with Cyrillic or Greek (Сard with a Cyrillic С), a risk word
+    Latin mixed with Cyrillic or Greek (Ð¡ard with a Cyrillic Ð¡), a risk word
     or a sensitive stem in any reading."""
     n = normalize(text)
     letters = [ch for ch in n if ch.isalpha()]
@@ -2419,15 +2419,15 @@ class SafetyGate:
             or (self.platform == "windows" and windows_deny(text))
         ):
             return Verdict("deny", "dangerous shell text")
-        agent = starts_freefall_agent(text)
+        agent = starts_kARA AI_agent(text)
         if agent == "deny":
-            return Verdict("deny", "starts another Freefall agent with its checks off")
-        # After the agent deny: "sc stop WinDefend && freefall run
+            return Verdict("deny", "starts another kARA AI agent with its checks off")
+        # After the agent deny: "sc stop WinDefend && kARA AI run
         # --yes-live x" is refused, not asked.
         if self.platform == "windows" and windows_asks(text):
             return Verdict("confirm", DEFENDER_REASON)
         if agent == "confirm":
-            return Verdict("confirm", "starts another Freefall agent")
+            return Verdict("confirm", "starts another kARA AI agent")
         # A $'...' anywhere whose escape spells a letter or digit, as in
         # $'\x73'udo, asks, whatever the quoting around it. It catches what
         # the readings above may miss when escape codes spell the command;
@@ -2895,3 +2895,4 @@ async def terminal_confirm(cmd: Command, verdict: Verdict) -> bool:
     except Exception:
         return False
     return answer.strip().lower() in {"y", "yes"}
+

@@ -1,9 +1,9 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Public #1508: on macOS 27.3 the Accessibility link opens "System & App
-/// Protection Override", while Freefall still said Accessibility and gave no
+/// Protection Override", while kARA AI still said Accessibility and gave no
 /// word on limiting it to chosen apps.
 @Suite struct ControlPermissionTests {
     func v(_ major: Int, _ minor: Int) -> OperatingSystemVersion {
@@ -22,8 +22,9 @@ import Testing
             #expect(ControlPermission.name(version) == "System & App Protection Override")
             let note = ControlPermission.note(version) ?? ""
             #expect(note.contains("System & App Protection Override"))
-            #expect(note.contains("choose only the apps Freefall may control"))
+            #expect(note.contains("choose only the apps kARA AI may control"))
             #expect(note.contains("instead of Bypass System Protections"))
         }
     }
 }
+

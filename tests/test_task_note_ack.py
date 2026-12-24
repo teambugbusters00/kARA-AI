@@ -1,4 +1,4 @@
-"""A rejected or interrupted note must not reach task history or the client."""
+﻿"""A rejected or interrupted note must not reach task history or the client."""
 
 import asyncio
 from contextlib import asynccontextmanager
@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 
 
 def app_fields(mcp):
@@ -102,3 +102,4 @@ def test_stop_while_a_note_is_pending():
             assert all(update["notes"] == [] for update in updates(s))
 
     asyncio.run(run())
+

@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Open menus, popovers, sheets and dialogs are listed first in the element
 /// table, so the cap never cuts them and their numbers come first.
@@ -116,3 +116,4 @@ final class FakeNode: ContextNode {
         return child
     }
 }
+

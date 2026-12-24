@@ -1,4 +1,4 @@
-"""Small Win32 helpers shared by the Windows-only backends.
+﻿"""Small Win32 helpers shared by the Windows-only backends.
 
 ctypes only: no new dependency, and nothing here is imported on other platforms
 except for the shared tag constant (which is plain data).
@@ -40,5 +40,6 @@ def ensure_dpi_aware() -> None:
     if shcore.SetProcessDpiAwareness(per_monitor) != 0:
         current = ctypes.c_int()
         if shcore.GetProcessDpiAwareness(None, ctypes.byref(current)) != 0 or current.value != per_monitor:
-            raise RuntimeError("Per-monitor DPI awareness unavailable. Run Freefall in a fresh Python process.")
+            raise RuntimeError("Per-monitor DPI awareness unavailable. Run kARA AI in a fresh Python process.")
     _DPI_AWARE = True
+

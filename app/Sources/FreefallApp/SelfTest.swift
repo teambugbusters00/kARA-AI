@@ -1,10 +1,10 @@
-import AppKit
+﻿import AppKit
 import Darwin
-import FreefallClient
-import FreefallCore
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
-/// `Freefall --self-test DIR`: proves this copy of the app works on this Mac,
+/// `kARA AI --self-test DIR`: proves this copy of the app works on this Mac,
 /// the way a first launch would, without touching the user's setup.
 ///
 /// It walks the onboarding to the model page, picks the Demo model the way
@@ -24,7 +24,7 @@ import SwiftUI
 /// window (rendered from the app's own views, not a screen capture). Exits 0
 /// when the dry run finished.
 enum SelfTest {
-    static let suite = "ai.freefall.app.selftest"
+    static let suite = "ai.kARA AI.app.selftest"
     static var keep: [AnyObject] = []
     static var started = Date()
     static var result: [String: Any] = [:]
@@ -152,3 +152,4 @@ enum SelfTest {
         return Int(UInt16(bigEndian: addr.sin_port))
     }
 }
+

@@ -1,17 +1,17 @@
-import asyncio
+﻿import asyncio
 
 import pytest
 
-from freefall.act.events import HeldState, plan_events, release_all
-from freefall.act.executor import Executor
-from freefall.act.interrupt import ESC_KEYCODE, UserInputMonitor
-from freefall.act.keys import KEY_CODES, MODIFIER_FLAGS, parse_combo
-from freefall.act.mapping import Mapping
-from freefall.act.quartz import DryRunBackend
-from freefall.clock import SessionClock
-from freefall.commands import parse_line
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import DisplayGeometry, Frame
+from kARA AI.act.events import HeldState, plan_events, release_all
+from kARA AI.act.executor import Executor
+from kARA AI.act.interrupt import ESC_KEYCODE, UserInputMonitor
+from kARA AI.act.keys import KEY_CODES, MODIFIER_FLAGS, parse_combo
+from kARA AI.act.mapping import Mapping
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.clock import SessionClock
+from kARA AI.commands import parse_line
+from kARA AI.safety.killswitch import KillSwitch
+from kARA AI.types import DisplayGeometry, Frame
 from brain_host import as_brain_host
 
 
@@ -42,7 +42,7 @@ def test_failed_chord_releases_only_posted_keys():
 
 def test_layout_key_up_uses_original_code():
     from types import SimpleNamespace
-    from freefall.act.quartz import QuartzBackend
+    from kARA AI.act.quartz import QuartzBackend
 
     backend = QuartzBackend.__new__(QuartzBackend)
     backend.source = None
@@ -60,7 +60,7 @@ def test_layout_key_up_uses_original_code():
 
 
 def test_parse_combo_plus_and_safety():
-    from freefall.safety.gate import SafetyGate
+    from kARA AI.safety.gate import SafetyGate
 
     assert parse_combo("+") is None
     assert parse_combo("plus") == ["+"]
@@ -75,7 +75,7 @@ def test_layout_shifted_and_option_punctuation():
     """Italian ISO layout stub: no real keyboard, nothing is posted."""
     from types import SimpleNamespace
 
-    from freefall.act.quartz import QuartzBackend
+    from kARA AI.act.quartz import QuartzBackend
 
     shift = MODIFIER_FLAGS["shift"]
     option = MODIFIER_FLAGS["option"]
@@ -84,10 +84,10 @@ def test_layout_shifted_and_option_punctuation():
         (6, 0): "z",
         (10, 0): "\\",
         (12, 0): "q",
-        (24, 0): "ì",
+        (24, 0): "Ã¬",
         (29, 0): "0",
         (30, 0): "+",
-        (33, 0): "è",
+        (33, 0): "Ã¨",
         (43, 0): ",",
         (50, 0): "<",
         (29, shift): "=",
@@ -325,3 +325,4 @@ def test_input_monitor_logic():
     assert not ks.stopped
     mon.handle("key_down", ESC_KEYCODE, tagged=False, now=3.2)
     assert ks.stopped and killed == [1]
+

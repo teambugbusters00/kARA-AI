@@ -1,4 +1,4 @@
-"""The Rust line parser's parity fixture still says what this Python parser does.
+﻿"""The Rust line parser's parity fixture still says what this Python parser does.
 
 clients/brain/lines/tests/fixtures/lines_cases.json holds the Python
 parser's results for every line and streamed session of the test suite and
@@ -21,15 +21,15 @@ from pathlib import Path
 
 from brain_host import as_brain_host
 
-from freefall import commands as c
-from freefall import draw
-from freefall.act import keys
-from freefall.elements import ElementTable
+from kARA AI import commands as c
+from kARA AI import draw
+from kARA AI.act import keys
+from kARA AI.elements import ElementTable
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "clients/brain/lines/tests/fixtures/lines_cases.json"
-SENTINEL = "⟦c⟧"
-REPR_SENTINEL = "⟦r⟧"
+SENTINEL = "âŸ¦câŸ§"
+REPR_SENTINEL = "âŸ¦râŸ§"
 ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_"
 
 
@@ -187,7 +187,7 @@ def _jsonable(v):
 
 
 def test_element_tables_and_stores_are_the_same():
-    from freefall.elements import ElementStore, parse_table
+    from kARA AI.elements import ElementStore, parse_table
 
     act = fixture()["act"]
     assert len(act["ax"]) >= 30
@@ -220,8 +220,8 @@ def test_element_tables_and_stores_are_the_same():
 
 
 def test_event_plans_and_mappings_are_the_same(monkeypatch):
-    from freefall.act import events
-    from freefall.act.mapping import Mapping
+    from kARA AI.act import events
+    from kARA AI.act.mapping import Mapping
 
     # The fixture holds a Mac brain's plans, as the Rust parser makes them. On
     # Windows the events are the same, but describe() names the virtual-key
@@ -275,8 +275,8 @@ def test_draw_budgets_are_the_same():
 
 
 def test_text_cleaning_roles_and_key_codes_are_the_same():
-    from freefall.commands import element_role
-    from freefall.elements import _clean_text
+    from kARA AI.commands import element_role
+    from kARA AI.elements import _clean_text
 
     f = fixture()
     act = f["act"]
@@ -291,3 +291,4 @@ def test_text_cleaning_roles_and_key_codes_are_the_same():
         assert {"a" + ch + "b": "0", "a b": "1", "ab": "2"}.get(r, "3") == act["clean"][i], hex(cp)
         assert element_role({"role": "AX" + ch + "Z"}) == roles.get(cp, ch + "z"), hex(cp)
     assert act["keys"] == {"codes": keys.KEY_CODES, "flags": keys.MODIFIER_FLAGS}
+

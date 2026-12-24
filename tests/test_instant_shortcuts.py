@@ -1,4 +1,4 @@
-"""Local shortcuts (find bar, back, forward, reload, new tab, undo), English
+﻿"""Local shortcuts (find bar, back, forward, reload, new tab, undo), English
 and Spanish: one key chord each, matched without a model, and still decided
 by the safety gate like any line a model writes. No TCP, model or real input."""
 
@@ -9,9 +9,9 @@ import pytest
 from brain_host import as_brain_host
 from test_instant import NoNetwork, ack, client, send, until
 
-from freefall import instant
-from freefall.commands import parse_line
-from freefall.safety.gate import SafetyGate, Verdict
+from kARA AI import instant
+from kARA AI.commands import parse_line
+from kARA AI.safety.gate import SafetyGate, Verdict
 
 MAC = {
     "find": ("cmd", "f"),
@@ -36,28 +36,28 @@ PHRASES = [
     ("Find on this page", "find"),
     ("search this page", "find"),
     ("show find", "find"),
-    ("Abre la barra de búsqueda", "find"),
+    ("Abre la barra de bÃºsqueda", "find"),
     ("abre la barra de busqueda", "find"),  # no accent
-    ("buscar en esta página", "find"),
+    ("buscar en esta pÃ¡gina", "find"),
     ("Go back", "back"),
     ("back", "back"),
-    ("Atrás", "back"),
+    ("AtrÃ¡s", "back"),
     ("atras", "back"),
-    ("volver atrás", "back"),
+    ("volver atrÃ¡s", "back"),
     ("go forward", "forward"),
     ("adelante", "forward"),
     ("Reload the page", "reload"),
     ("refresh", "reload"),
-    ("Recarga la página", "reload"),
+    ("Recarga la pÃ¡gina", "reload"),
     ("actualizar", "reload"),
     ("New tab", "new_tab"),
     ("open a new tab", "new_tab"),
-    ("Nueva pestaña", "new_tab"),
+    ("Nueva pestaÃ±a", "new_tab"),
     ("abre una nueva pestana", "new_tab"),
     ("undo", "undo"),
     ("Undo that, please", "undo"),
     ("Deshacer", "undo"),
-    ("¡Deshaz eso!", None),  # imperative "deshaz" is not in the list: the model decides
+    ("Â¡Deshaz eso!", None),  # imperative "deshaz" is not in the list: the model decides
 ]
 
 
@@ -88,9 +88,9 @@ def test_shortcut_phrases_map_to_one_chord_per_platform(text, name):
         "new tab with gmail",
         '"undo"',  # quoted: words to act on, never a shortcut
         "search 'this page'",
-        "“go back”",
-        "¿Puedes volver atrás?",
-        "busca Jev en esta página",
+        "â€œgo backâ€",
+        "Â¿Puedes volver atrÃ¡s?",
+        "busca Jev en esta pÃ¡gina",
     ],
 )
 def test_ambiguous_quoted_or_longer_requests_go_to_the_model(text):
@@ -157,10 +157,10 @@ def test_a_denied_shortcut_posts_nothing(monkeypatch):
 @pytest.mark.parametrize(
     "text, name",
     [
-        ("Atrás", "back"),
-        ("Nueva pestaña", "new_tab"),
-        ("buscar en esta página", "find"),
-        ("Recarga la página", "reload"),
+        ("AtrÃ¡s", "back"),
+        ("Nueva pestaÃ±a", "new_tab"),
+        ("buscar en esta pÃ¡gina", "find"),
+        ("Recarga la pÃ¡gina", "reload"),
     ],
 )
 def test_decomposed_accent_forms_match_too(text, name):
@@ -174,7 +174,7 @@ def test_decomposed_accent_forms_match_too(text, name):
     assert mac is not None and mac.kind == "press" and mac.keys == MAC[name], text
 
 
-@pytest.mark.parametrize("body", ["Ω", "R = 4.7 kΩ", "atrás"])
+@pytest.mark.parametrize("body", ["â„¦", "R = 4.7 kâ„¦", "atraÌs"])
 def test_typed_text_is_not_normalised(body):
     """Only the copy matched against the shortcut phrases is normalised: the
     text that gets typed stays as sent. NFC turns the Ohm sign (U+2126) into
@@ -186,3 +186,4 @@ def test_typed_text_is_not_normalised(body):
         got = instant.match(text, platform="macos", app="Safari")
         assert got is not None and got.kind == "type", text
         assert got.text == body, (text, got.text)
+

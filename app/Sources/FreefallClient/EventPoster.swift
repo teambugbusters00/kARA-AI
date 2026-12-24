@@ -1,7 +1,7 @@
-import ApplicationServices
+﻿import ApplicationServices
 import CoreGraphics
 import Foundation
-import FreefallCore
+import kARA AICore
 
 /// Where OS events go.
 public enum PostTarget: Hashable, Sendable {
@@ -34,7 +34,7 @@ public final class RecordingPoster: EventPoster {
     public func clear() { log.removeAll() }
 }
 
-/// Builds CGEvents tagged with `Freefall.eventTag` and posts them.
+/// Builds CGEvents tagged with `kARA AI.eventTag` and posts them.
 public final class CGEventPoster: EventPoster {
     let source: CGEventSource?
     /// Last position we sent to each target, used for button events without coordinates.
@@ -42,7 +42,7 @@ public final class CGEventPoster: EventPoster {
 
     public init() {
         source = CGEventSource(stateID: .privateState)
-        source?.userData = Freefall.eventTag
+        source?.userData = kARA AI.eventTag
         // Let our events through right after real user input.
         source?.localEventsSuppressionInterval = 0
     }
@@ -72,7 +72,7 @@ public final class CGEventPoster: EventPoster {
     }
 
     func tag(_ ev: CGEvent, flags: UInt64) {
-        ev.setIntegerValueField(.eventSourceUserData, value: Freefall.eventTag)
+        ev.setIntegerValueField(.eventSourceUserData, value: kARA AI.eventTag)
         ev.flags = CGEventFlags(rawValue: flags)
     }
 
@@ -155,3 +155,4 @@ public final class CGEventPoster: EventPoster {
         }
     }
 }
+

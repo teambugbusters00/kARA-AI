@@ -1,4 +1,4 @@
-//! Freefall's command lines in Rust (Rust brain phase 2a).
+﻿//! kARA AI's command lines in Rust (Rust brain phase 2a).
 //!
 //! The line grammar the planner writes (`click 10 20`, `type "hi"`,
 //! `press cmd+t`, `box #3 "Search"` ...): parsing, validation, the canonical
@@ -16,3 +16,4 @@ pub mod links;
 pub mod mapping;
 
 pub use commands::{Command, Elements, LineParser, Parsed, Rejected, parse_line};
+

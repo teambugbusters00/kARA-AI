@@ -1,4 +1,4 @@
-"""Everyday spoken requests, first try, with a stub model (docs/bench-everyday.md).
+﻿"""Everyday spoken requests, first try, with a stub model (docs/bench-everyday.md).
 
 Each request is spoken the way the app sends an on-device transcript
 (`input.text.append`, spoken), to a real brain session over a real
@@ -23,9 +23,9 @@ import pytest
 from everyday_cases import CASES, STILL_PAGE, Case, Outcome
 from everyday_mac import FakeMac
 from brain_host import as_brain_host
-from freefall.config import Config
-from freefall.server import Hub
-from freefall.server.session import HEADER
+from kARA AI.config import Config
+from kARA AI.server import Hub
+from kARA AI.server.session import HEADER
 from ws_test_server import APP_OWNER_TOKEN, owner_fields, socket_dir, ws_connection
 
 # True: correct on the first try. Measured with this stub model and FakeMac.
@@ -74,7 +74,7 @@ async def _send(ws, kind, **data):
 async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[FakeMac, Outcome]:
     as_brain_host(monkeypatch, "macos")
     model = StubModel(case.model)
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *a, **k: model)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *a, **k: model)
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")  # never used: the stub plans
     mac = FakeMac(front=case.front, running=set(case.running), page_scrolls=case.page_scrolls)
     config = Config(provider="openai:gpt-6-luna", decider="local", stt="fake:search", app_response_timeout_s=0.4)
@@ -228,3 +228,4 @@ def test_first_try_score():
     ten = sum(MEASURED[c.id] for c in CASES)
     print(f"\neveryday requests, first try with a stub model: {ten}/10; still page: {MEASURED[STILL_PAGE.id]}")
     assert ten == sum(RECORDED[c.id] for c in CASES)
+

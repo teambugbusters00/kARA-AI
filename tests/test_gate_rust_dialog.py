@@ -1,4 +1,4 @@
-"""The Windows and Linux clients send the `dialog` field of an element (the
+﻿"""The Windows and Linux clients send the `dialog` field of an element (the
 title and text of the dialog, alert or file chooser it sits in), as the Mac
 client does, so the safety gate's dialog floor and the routine replay's
 dialog skip work on their elements too.
@@ -14,10 +14,10 @@ from pathlib import Path
 
 import pytest
 
-from freefall.commands import Command, element_dialog, parse_line
-from freefall.elements import parse_table
-from freefall.safety.gate import SafetyGate
-from freefall.tasks.routines import Step
+from kARA AI.commands import Command, element_dialog, parse_line
+from kARA AI.elements import parse_table
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.tasks.routines import Step
 
 from test_gate_bypasses import run
 
@@ -76,3 +76,4 @@ def test_routine_replay_skips_a_rust_client_element_in_a_dialog():
     bare = [{k: v for k, v in e.items() if k != "dialog"} for e in elements()]
     resolved = step.resolve(table(bare), "delete the report")
     assert resolved is not None and resolved.raw == "press #2"
+

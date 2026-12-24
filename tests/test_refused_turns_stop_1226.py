@@ -1,4 +1,4 @@
-"""public #1226 (reported by @PrathameshKulkarni2k4): on Windows, Background
+﻿"""public #1226 (reported by @PrathameshKulkarni2k4): on Windows, Background
 mode bound to Notepad planned its steps, then stopped with "max_turns:
 Stopped after 6 turns without finishing", raising max_turns changed nothing,
 and the client printed no command results.
@@ -20,7 +20,7 @@ from brain_host import as_brain_host
 from test_background_recovery import planner
 from test_server import ack, client, send, until
 
-from freefall.brain.loop import REFUSED_TURNS_LIMIT
+from kARA AI.brain.loop import REFUSED_TURNS_LIMIT
 
 OPEN_NOTEPAD = ["press win+r", 'type "notepad"', "press enter", 'type "hello"']
 
@@ -77,3 +77,4 @@ def test_a_turn_that_runs_a_line_resets_the_count(monkeypatch):
     # Two refused turns, a turn that ran a click, then the limit counted afresh.
     assert len(seen) == 3 + REFUSED_TURNS_LIMIT
     assert error["code"] == "stuck"
+

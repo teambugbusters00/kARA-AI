@@ -1,4 +1,4 @@
-"""Pointer lane: the move threshold must compare against the last sent point.
+﻿"""Pointer lane: the move threshold must compare against the last sent point.
 
 A step smaller than MOVE_MIN_PX is dropped on purpose, but the pointer only
 moves when a `move` line is sent. Remembering a dropped step as the new
@@ -6,8 +6,8 @@ reference makes every later small step look small too, so slow motion never
 reaches the target.
 """
 
-from freefall.point.gestures import Gesture, Lane
-from freefall.point.wire import Rect
+from kARA AI.point.gestures import Gesture, Lane
+from kARA AI.point.wire import Rect
 
 
 def test_small_moves_accumulate_instead_of_being_lost():
@@ -25,3 +25,4 @@ def test_jitter_around_the_last_sent_point_is_still_dropped():
     assert lane.lines(Gesture("move", 0.5033, 0.5)) == []  # 1 px
     assert lane.lines(Gesture("move", 0.5, 0.5)) == []  # back to the sent point
     assert lane.cursor == (150, 100)
+

@@ -1,8 +1,8 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallApp
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIApp
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// With "Start the brain automatically" on, a program the app did not start
 /// that holds the brain's port gets no session: it could be another user's
@@ -33,3 +33,4 @@ import Testing
     #expect(state.session == nil)
     #expect(state.status == .unreachable(BrainLaunch.ownBrainMissingNote))
 }
+

@@ -1,12 +1,12 @@
-"""What a push-to-talk recording asks for, before anything is planned.
+﻿"""What a push-to-talk recording asks for, before anything is planned.
 
   heard_speech(pcm, rate)   False for silence: nothing is transcribed (or sent
                             to a cloud speech service) for a recording without
                             a single loud enough moment
   clean_transcript(text)    drops the non-speech tags speech-to-text writes for
-                            noise ("[BLANK_AUDIO]", "(coughing)", "[gunshot]", "♪")
+                            noise ("[BLANK_AUDIO]", "(coughing)", "[gunshot]", "â™ª")
   is_stop(text)             True when the whole utterance is a stop word
-                            ("stop", "arrête", "توقف" ...): the session stops
+                            ("stop", "arrÃªte", "ØªÙˆÙ‚Ù" ...): the session stops
                             the running task instead of starting a new one
 
 Stop words are whole utterances only, so "stop the timer" stays a task.
@@ -31,8 +31,8 @@ def heard_speech(pcm: bytes, rate: int) -> bool:
     return any(rms_dbfs(pcm[i : i + step]) > SILENCE_DBFS for i in range(0, len(pcm), step))
 
 
-# [BLANK_AUDIO], [ Silence ], (coughs), (music), *laughs*, ♪ ... ♪
-_TAGS = re.compile(r"\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|[♪♫]+")
+# [BLANK_AUDIO], [ Silence ], (coughs), (music), *laughs*, â™ª ... â™ª
+_TAGS = re.compile(r"\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|[â™ªâ™«]+")
 
 
 def clean_transcript(text: str) -> str:
@@ -46,7 +46,7 @@ def clean_transcript(text: str) -> str:
 def _norm(text: str) -> str:
     """Lower case, no punctuation except ' and -, no combining marks (Arabic
     short vowels, decomposed accents), single spaces."""
-    s = unicodedata.normalize("NFD", text.replace("’", "'").lower())
+    s = unicodedata.normalize("NFD", text.replace("â€™", "'").lower())
     s = "".join(
         " " if unicodedata.category(ch)[0] == "P" and ch not in "'-" else ch
         for ch in s
@@ -71,13 +71,13 @@ _STOP_WORDS = {
     "nevermind",
     "freeze",
     # French
-    "arrête",
+    "arrÃªte",
     "arrete",
-    "arrêtez",
+    "arrÃªtez",
     "arretez",
-    "arrête-toi",
-    "arrête toi",
-    "arrête ça",
+    "arrÃªte-toi",
+    "arrÃªte toi",
+    "arrÃªte Ã§a",
     "stoppe",
     "annule",
     "annuler",
@@ -92,42 +92,42 @@ _STOP_WORDS = {
     # German
     "stopp",
     "abbrechen",
-    "aufhören",
-    "hör auf",
+    "aufhÃ¶ren",
+    "hÃ¶r auf",
     # Arabic (with and without the article and hamza forms)
-    "توقف",
-    "وقف",
-    "قف",
-    "أوقف",
-    "اوقف",
-    "كفى",
-    "إلغاء",
-    "الغاء",
-    "ألغ",
-    "الغ",
+    "ØªÙˆÙ‚Ù",
+    "ÙˆÙ‚Ù",
+    "Ù‚Ù",
+    "Ø£ÙˆÙ‚Ù",
+    "Ø§ÙˆÙ‚Ù",
+    "ÙƒÙÙ‰",
+    "Ø¥Ù„ØºØ§Ø¡",
+    "Ø§Ù„ØºØ§Ø¡",
+    "Ø£Ù„Øº",
+    "Ø§Ù„Øº",
     # Hindi, Chinese, Japanese, Korean, Russian
-    "रुको",
-    "बंद करो",
-    "रुक जाओ",
-    "停",
-    "停止",
-    "停下",
-    "别动",
-    "取消",
-    "止めて",
-    "やめて",
-    "ストップ",
-    "止まれ",
-    "멈춰",
-    "그만",
-    "정지",
-    "стоп",
-    "остановись",
-    "хватит",
-    "отмена",
+    "à¤°à¥à¤•à¥‹",
+    "à¤¬à¤‚à¤¦ à¤•à¤°à¥‹",
+    "à¤°à¥à¤• à¤œà¤¾à¤“",
+    "åœ",
+    "åœæ­¢",
+    "åœä¸‹",
+    "åˆ«åŠ¨",
+    "å–æ¶ˆ",
+    "æ­¢ã‚ã¦",
+    "ã‚„ã‚ã¦",
+    "ã‚¹ãƒˆãƒƒãƒ—",
+    "æ­¢ã¾ã‚Œ",
+    "ë©ˆì¶°",
+    "ê·¸ë§Œ",
+    "ì •ì§€",
+    "ÑÑ‚Ð¾Ð¿",
+    "Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸ÑÑŒ",
+    "Ñ…Ð²Ð°Ñ‚Ð¸Ñ‚",
+    "Ð¾Ñ‚Ð¼ÐµÐ½Ð°",
 }
 _STOP_WORDS = {_norm(w) for w in _STOP_WORDS}
-_POLITE = r"hey|ok|okay|please|freefall|s'il te plait|por favor|bitte|من فضلك"
+_POLITE = r"hey|ok|okay|please|kARA AI|s'il te plait|por favor|bitte|Ù…Ù† ÙØ¶Ù„Ùƒ"
 _LEAD = re.compile(rf"^(?:(?:{_POLITE})\s+)+")
 _TRAIL = re.compile(rf"(?:\s+(?:{_POLITE}))+$")
 
@@ -137,6 +137,7 @@ def is_stop(text: str) -> bool:
     s = _TRAIL.sub("", _LEAD.sub("", s)).strip()
     if s in _STOP_WORDS:
         return True
-    # "stop, stop" / "arrête arrête"
+    # "stop, stop" / "arrÃªte arrÃªte"
     parts = s.split()
     return len(parts) in (2, 3) and len(set(parts)) == 1 and parts[0] in _STOP_WORDS
+

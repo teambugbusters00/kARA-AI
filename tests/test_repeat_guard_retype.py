@@ -1,4 +1,4 @@
-"""The repeat guard and a retype that changes the screen (public #1313, item 4 of #1260).
+﻿"""The repeat guard and a retype that changes the screen (public #1313, item 4 of #1260).
 
 A field that appends shows new text after every identical `type`, so a
 changed screen is no sign of progress for a turn that types: the same typing
@@ -13,9 +13,9 @@ import asyncio
 
 import pytest
 
-from freefall.brain.loop import RunResult
-from freefall.decide.fake import FakeDecider
-from freefall.server.session import failure_message
+from kARA AI.brain.loop import RunResult
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.server.session import failure_message
 from test_brain import _clicks, _live, _screen_moves_after_each_action
 
 # The local decider's step_done has no opinion: a fixed 0.5.
@@ -237,3 +237,4 @@ def test_y_and_return_with_no_screen_change_is_still_stuck():
     brain.frontmost_app = lambda: "Terminal"
     result = asyncio.run(brain.run("run the installer and accept every prompt"))
     assert result.status == "stuck" and result.turns == 3
+

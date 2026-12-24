@@ -1,4 +1,4 @@
-"""Instant commands: matched before any model call, run through the safety
+﻿"""Instant commands: matched before any model call, run through the safety
 gate and the session's mode. No TCP, no model, no key, no real input."""
 
 import asyncio
@@ -13,12 +13,12 @@ from io import BytesIO
 import pytest
 from PIL import Image
 
-from freefall import instant
-from freefall.commands import Command, Rejected, parse_line
-from freefall.config import Config
-from freefall.safety.gate import SafetyGate
-from freefall.server import Hub
-from freefall.server.session import HEADER
+from kARA AI import instant
+from kARA AI.commands import Command, Rejected, parse_line
+from kARA AI.config import Config
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.server import Hub
+from kARA AI.server.session import HEADER
 from brain_host import as_brain_host
 from ws_test_server import APP_OWNER_TOKEN, owner_fields, socket_dir, ws_connection
 
@@ -306,7 +306,7 @@ class NoNetwork:
         monkeypatch.setattr(socket.socket, "connect", connect)
         monkeypatch.setattr(socket.socket, "connect_ex", connect_ex)
         monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
-        monkeypatch.setattr("freefall.server.session.get_provider", no_model)
+        monkeypatch.setattr("kARA AI.server.session.get_provider", no_model)
 
 
 @asynccontextmanager
@@ -555,7 +555,7 @@ def test_unmatched_text_still_goes_to_the_model(monkeypatch):
         built.append(args[0])
         return Planner()
 
-    monkeypatch.setattr("freefall.server.session.get_provider", provider)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", provider)
     monkeypatch.setenv(
         "OPENAI_API_KEY", "test-key"
     )  # stand-in planner: no real key, but a task's start checks that one is set (missing_key)
@@ -609,3 +609,4 @@ def test_open_refusals_stay_instant_and_never_call_planner(
 
     asyncio.run(run())
     assert net.calls == []
+

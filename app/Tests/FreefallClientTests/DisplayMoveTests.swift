@@ -1,8 +1,8 @@
-import CoreVideo
+﻿import CoreVideo
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Private mode follows the shared app to another display (public #844).
 /// Synthetic windows, displays and a fake filter switch: no real capture,
@@ -144,3 +144,4 @@ import Testing
         #expect(moved([(1000, 1000, 40, 30)]) == nil)  // off every display
     }
 }
+

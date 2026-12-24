@@ -1,4 +1,4 @@
-"""Continuous change-gated capture loop on a background thread."""
+﻿"""Continuous change-gated capture loop on a background thread."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ class Capturer:
 
     def start(self) -> "Capturer":
         if self._thread is None:
-            self._thread = threading.Thread(target=self._run, name="freefall-capture", daemon=True)
+            self._thread = threading.Thread(target=self._run, name="kARA AI-capture", daemon=True)
             self._thread.start()
         return self
 
@@ -107,3 +107,4 @@ class Capturer:
         if self._thread:
             self._thread.join(timeout=2.0)
             self._thread = None
+

@@ -1,7 +1,7 @@
-import AppKit
+﻿import AppKit
 import SwiftUI
 
-/// Freefall design tokens. Every colour, font,
+/// kARA AI design tokens. Every colour, font,
 /// radius, spring and timing used by the overlay and the app comes from here.
 public enum Theme {
     /// Light/dark colour from two hex values (alpha optional).
@@ -167,7 +167,7 @@ public struct FloatingSurface<S: Shape>: ViewModifier {
     let material: Material
     public func body(content: Content) -> some View {
         let solid = Theme.Accessibility.reduceTransparency || Theme.Accessibility.increaseContrast
-            || ProcessInfo.processInfo.environment["FREEFALL_SOLID"] == "1"
+            || ProcessInfo.processInfo.environment["kARA AI_SOLID"] == "1"
         content
             .background {
                 if solid {
@@ -188,3 +188,4 @@ extension View {
         modifier(FloatingSurface(shape: shape, material: material))
     }
 }
+

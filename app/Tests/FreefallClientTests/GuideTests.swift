@@ -1,8 +1,8 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Records what it was asked to say; never makes a sound.
 final class FakeSpeech: SpeechEngine {
@@ -171,7 +171,7 @@ final class FakeSink: PCMSink {
         var escapes = 0
         tap.onEscape = { escapes += 1 }
         tap.handle(ObservedInput(kind: .keyDown, keyCode: 53, userData: 0, time: 1))
-        tap.handle(ObservedInput(kind: .keyDown, keyCode: 53, userData: Freefall.eventTag, time: 3))
+        tap.handle(ObservedInput(kind: .keyDown, keyCode: 53, userData: kARA AI.eventTag, time: 3))
         tap.handle(ObservedInput(kind: .keyDown, keyCode: 0, userData: 0, time: 5))
         #expect(escapes == 1)
     }
@@ -208,7 +208,7 @@ final class FakeSink: PCMSink {
         #expect(Speech.make(SpeechSettings(enabled: true), openAIKey: { "k" }) is SystemSpeech)
         #expect(Speech.make(SpeechSettings(enabled: true, engine: .openai), openAIKey: { "  " }) is SystemSpeech)
         #expect(Speech.make(SpeechSettings(enabled: true, engine: .openai, voice: "nova"), openAIKey: { "k" }) is OpenAISpeech)
-        // freefall-client and other configs without speech stay silent.
+        // kARA AI-client and other configs without speech stay silent.
         #expect(ClientSession(config: SessionConfig()).speaker == nil)
     }
 
@@ -304,3 +304,4 @@ final class FakeSink: PCMSink {
         #expect(!errors.value.joined().contains("sk-secret"))
     }
 }
+

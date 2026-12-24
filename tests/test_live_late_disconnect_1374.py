@@ -1,4 +1,4 @@
-"""public #1374: a late Live disconnect reported an old error after a retry.
+﻿"""public #1374: a late Live disconnect reported an old error after a retry.
 
 When the provider dropped Live, the old backend's close could finish after
 the user had already started Live again on the same provider, and that
@@ -14,9 +14,9 @@ from unittest.mock import AsyncMock
 import pytest
 from test_live import local_session
 
-from freefall.live.base import LiveEvent
-from freefall.live.fake import FakeLiveBackend
-from freefall.server.session import LiveStartError
+from kARA AI.live.base import LiveEvent
+from kARA AI.live.fake import FakeLiveBackend
+from kARA AI.server.session import LiveStartError
 
 
 def states(s):
@@ -97,3 +97,4 @@ def test_a_refused_retry_keeps_its_own_error_last(monkeypatch):
     out, before = asyncio.run(run())
     assert len(out) == before
     assert out[-1]["on"] is False and "no Gemini API key" in out[-1]["error"]
+

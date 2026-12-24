@@ -1,10 +1,10 @@
-//! The core's `Accessibility` over AT-SPI: read the bound target's tree, and
+﻿//! The core's `Accessibility` over AT-SPI: read the bound target's tree, and
 //! act on its elements without the pointer (Action, Component.GrabFocus,
 //! EditableText). Generic over the D-Bus seam so it is tested on any OS.
 
-use freefall_client_core::backend::{Accessibility, AxAction};
-use freefall_client_core::privacy::{AxNode, ProcessProbe, SECURE_ROLE, TargetBinding};
-use freefall_client_core::protocol::AxElement;
+use kARA AI_client_core::backend::{Accessibility, AxAction};
+use kARA AI_client_core::privacy::{AxNode, ProcessProbe, SECURE_ROLE, TargetBinding};
+use kARA AI_client_core::protocol::AxElement;
 
 use crate::atspi::{self, Listed, PRESS_ACTIONS, Source};
 
@@ -70,7 +70,7 @@ impl<S: Source> Accessibility for AtspiAx<S> {
 mod tests {
     use super::*;
     use crate::atspi::tests::{Alive, FakeBus, obj};
-    use freefall_client_core::privacy::element_table;
+    use kARA AI_client_core::privacy::element_table;
     use std::collections::HashMap;
 
     #[test]
@@ -130,3 +130,4 @@ mod tests {
         );
     }
 }
+

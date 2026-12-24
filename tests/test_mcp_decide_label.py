@@ -1,4 +1,4 @@
-"""An MCP `decide` sends the newest frames to the decider's model, so the menu
+﻿"""An MCP `decide` sends the newest frames to the decider's model, so the menu
 bar must not read idle meanwhile (#108 review note): the session shows
 Thinking for the call and goes back to Listening, and a running task keeps
 its own label."""
@@ -7,9 +7,9 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 
 QUESTION = {"name": "q", "kind": "predicate", "instructions": "Is a dialog open?"}
 
@@ -69,3 +69,4 @@ def test_a_failed_decide_still_goes_back_to_listening():
             await s.close()
 
     asyncio.run(run())
+

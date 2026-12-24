@@ -1,4 +1,4 @@
-"""Per-run bridge from the streaming planner to an acknowledging client."""
+﻿"""Per-run bridge from the streaming planner to an acknowledging client."""
 
 import base64
 import math
@@ -241,16 +241,16 @@ class MissingKey(ValueError):
         """`platform`: the client's, from session.create (the Mac app sends none)."""
         self.vendor, self.env = vendor, env
         name = VENDOR_NAMES.get(vendor, vendor)
-        if os.environ.get("FREEFALL_APP_KEYS") is not None:
-            # Freefall.app started this brain (cli.APP_KEYS_ENV) and strips
+        if os.environ.get("kARA AI_APP_KEYS") is not None:
+            # kARA AI.app started this brain (cli.APP_KEYS_ENV) and strips
             # inherited keys from it: a variable would never reach it.
             super().__init__(f"No key for {name}. Paste it in Settings > Models.")
         elif platform == "windows":
             # The Windows client has no settings screen. The brain keeps the
             # user's environment, and setx keeps the key for every later start.
-            super().__init__(f"No key for {name}. Run setx {env} <your key> in a terminal, then start Freefall again.")
+            super().__init__(f"No key for {name}. Run setx {env} <your key> in a terminal, then start kARA AI again.")
         elif platform == "linux":
-            super().__init__(f"No key for {name}. Run export {env}=<your key>, then start Freefall from that terminal.")
+            super().__init__(f"No key for {name}. Run export {env}=<your key>, then start kARA AI from that terminal.")
         else:
             super().__init__(f"No key for {name}. Add it in Settings > Models, or export {env}=<your key>.")
 
@@ -716,3 +716,4 @@ class SessionBrain(Brain):
         s.cmd_id = f"c_{s.serial:012d}"
         item = dict(cmd_id=s.cmd_id, line="release mouse", seq=frame.seq, frame_seq=frame.seq, mode=s.mode)
         await s.emit("computer.commands", cmds=[item])
+

@@ -1,7 +1,7 @@
-import AppKit
+﻿import AppKit
 import CoreAudio
 import Foundation
-import FreefallCore
+import kARA AICore
 import ServiceManagement
 
 // MARK: - Copy the answer
@@ -115,8 +115,8 @@ public final class LaunchAtLogin {
     public var note: String? {
         if let lastError { return lastError }
         switch service.state {
-        case .needsApproval: return "Approve Freefall in System Settings > General > Login Items."
-        case .unavailable: return "Available once Freefall runs as an app from its bundle."
+        case .needsApproval: return "Approve kARA AI in System Settings > General > Login Items."
+        case .unavailable: return "Available once kARA AI runs as an app from its bundle."
         default: return nil
         }
     }
@@ -134,3 +134,4 @@ public final class LaunchAtLogin {
         }
     }
 }
+

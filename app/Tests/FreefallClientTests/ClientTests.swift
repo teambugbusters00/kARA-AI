@@ -1,11 +1,11 @@
-import ApplicationServices
+﻿import ApplicationServices
 import AVFoundation
 import CoreGraphics
 import Foundation
 import Security
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Everything here is offline: no screen capture, no microphone, no posted events.
 @Suite struct ClientTests {
@@ -581,7 +581,7 @@ import Testing
         // Below the target's menu, another app's window still refuses outside it.
         #expect(refused([row(target, layer: 101, 450, 150, 150, 200), row(other, layer: 0, 0, 0, 800, 600), base], 300, 300))
 
-        // Freefall's own windows: skipped only when they ignore mouse events.
+        // kARA AI's own windows: skipped only when they ignore mouse events.
         let overlay = [row(own, layer: 1000, 0, 0, 800, 600, number: 42), base]
         #expect(!refused(overlay, 200, 200, clickThrough: [42]))
         #expect(refused(overlay, 200, 200))
@@ -623,7 +623,7 @@ import Testing
     }
 
     /// The blocker is the first window under the point, including
-    /// Freefall's own pill, and a window without an owner name still reads.
+    /// kARA AI's own pill, and a window without an owner name still reads.
     @Test func offTargetNamesTheFirstWindowUnderThePoint() {
         let info = [row(600, layer: 3, 150, 150, 100, 80, name: "Slack"), row(601, layer: 0, 120, 120, 300, 200, name: "Mail"),
                     row(602, layer: 0, 400, 380, 50, 50), row(500, layer: 0, 100, 100, 400, 300, name: "FixtureApp")]
@@ -633,7 +633,7 @@ import Testing
         }
         #expect(blocker(200, 200) == "Slack")  // Slack's panel is above Mail
         #expect(blocker(300, 300) == "Mail")
-        #expect(blocker(200, 200, pill: [CGRect(x: 190, y: 190, width: 20, height: 20)]) == "Freefall")
+        #expect(blocker(200, 200, pill: [CGRect(x: 190, y: 190, width: 20, height: 20)]) == "kARA AI")
         #expect(blocker(410, 390) == nil)  // a window with no owner name
         for owner in [nil, ""] as [String?] {
             let msg = Executor.offTarget(app: "FixtureApp", blocker: StackedWindow(x: 0, y: 0, w: 1, h: 1, isTarget: false, owner: owner))
@@ -776,7 +776,7 @@ import Testing
         let m = UserInputTap.observe(.leftMouseDown, event(.leftMouseDown), time: 2)
         #expect(m?.kind == .mouseDown)
         #expect(m?.isOurs == false)
-        let ours = UserInputTap.observe(.leftMouseDown, event(.leftMouseDown, tag: Freefall.eventTag), time: 3)
+        let ours = UserInputTap.observe(.leftMouseDown, event(.leftMouseDown, tag: kARA AI.eventTag), time: 3)
         #expect(ours?.isOurs == true)
         #expect(UserInputTap.observe(.tapDisabledByTimeout, event(.leftMouseDown), time: 4) == nil)
     }
@@ -788,7 +788,7 @@ import Testing
         var seen: [InputArbiter.Decision] = []
         tap.onDecision = { d, _ in seen.append(d) }
         // our own click: ignored
-        tap.handle(UserInputTap.observe(.leftMouseDown, event(.leftMouseDown, tag: Freefall.eventTag), time: 1)!)
+        tap.handle(UserInputTap.observe(.leftMouseDown, event(.leftMouseDown, tag: kARA AI.eventTag), time: 1)!)
         // user's click while busy: interrupt
         tap.handle(UserInputTap.observe(.leftMouseDown, event(.leftMouseDown), time: 1.1)!)
         busy = false
@@ -1029,7 +1029,7 @@ import Testing
         let m = BuddyModel()
         var t = 100.0
         m.clock = { t }
-        m.injectedReason = { nil }  // no input from Freefall in this test
+        m.injectedReason = { nil }  // no input from kARA AI in this test
         var answers: [(String, Bool)] = []
         m.onConfirm = { id, ok in answers.append((id, ok)) }
         m.requestConfirm(id: "c1", summary: "Press Send", countdown: 10)
@@ -1103,7 +1103,7 @@ import Testing
     @Test func keyboardLayoutResolvesFromBackgroundQueueWithoutCrash() async {
         await MainActor.run { KeyboardLayout.shared.warmUp() }
         let code: UInt16? = await withCheckedContinuation { c in
-            DispatchQueue(label: "test.freefall.exec").async {
+            DispatchQueue(label: "test.kARA AI.exec").async {
                 c.resume(returning: KeyboardLayout.shared.resolve("a"))
             }
         }
@@ -1253,3 +1253,4 @@ import Testing
         #expect(out?.ok == true && out?.via == "ax-value")
     }
 }
+

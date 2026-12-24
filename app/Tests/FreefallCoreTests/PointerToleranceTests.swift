@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Pointer tolerance (Settings > Safety): drift just below and just above
 /// each tolerance, Standard equal to the rule before the setting existed,
@@ -120,3 +120,4 @@ import Testing
         }
     }
 }
+

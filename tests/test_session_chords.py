@@ -1,4 +1,4 @@
-"""macOS lock, log out, Force Quit and power chords: loginwindow handles them
+﻿"""macOS lock, log out, Force Quit and power chords: loginwindow handles them
 even when the keys are posted to one process, so Private Drive and Background
 refuse them with the rest of their turn, like the other system shortcuts."""
 
@@ -8,8 +8,8 @@ import pytest
 from brain_host import as_brain_host
 from test_brain import make
 
-from freefall.brain.loop import global_shortcut, private_drive_shortcut
-from freefall.commands import parse_line
+from kARA AI.brain.loop import global_shortcut, private_drive_shortcut
+from kARA AI.commands import parse_line
 
 
 def press(keys):
@@ -91,3 +91,4 @@ def test_private_drive_feedback_off_macos_does_not_claim_keys_go_to_the_app(monk
     ctx2 = provider.calls[1]["messages"][1].content
     assert "refused: in Private mode system shortcuts and screenshots are not sent" in ctx2
     assert "keys go only to the shared app" not in ctx2
+

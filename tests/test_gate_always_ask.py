@@ -1,5 +1,5 @@
-"""Credentials, signatures and payments ask every time, even with
-confirmations off (the Freefall lead's rule). Sends and deletes still follow
+﻿"""Credentials, signatures and payments ask every time, even with
+confirmations off (the kARA AI lead's rule). Sends and deletes still follow
 the confirmations switch.
 
 The gate is the same on every client OS; each test runs with the macOS,
@@ -15,13 +15,13 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.safety import gate as gate_mod
-from freefall.safety.gate import SafetyGate, Verdict
-from freefall.server import Hub
+from kARA AI.commands import parse_line
+from kARA AI.config import Config
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
+from kARA AI.safety import gate as gate_mod
+from kARA AI.safety.gate import SafetyGate, Verdict
+from kARA AI.server import Hub
 
 from brain_host import as_brain_host
 from test_server import ack, frame, send, until
@@ -97,7 +97,7 @@ def cases(p):
         # credentials
         ("credentials", 'type #1 "sam.rivera"', [el(p, 1, "field", "Username")], {}),
         ("credentials", 'type #1 "hunter2"', [el(p, 1, "field", "Password")], {}),
-        ("credentials", 'type #1 "hunter2"', [el(p, 1, "field", "Contraseña")], {}),
+        ("credentials", 'type #1 "hunter2"', [el(p, 1, "field", "ContraseÃ±a")], {}),
         ("credentials", 'type #1 "483920"', [el(p, 1, "field", "Verification code")], {}),
         ("credentials", "press #2", [el(p, 2, "button", "Sign in")], {}),
         ("credentials", "press #2", [el(p, 2, "button", "Log in")], {}),
@@ -124,7 +124,7 @@ def cases(p):
         ("payment", 'type #1 "123"', [el(p, 1, "field", "CVV")], {}),
         ("payment", "press #2", [el(p, 2, "button", "OK", dialog="Confirm payment of $40 to Alex")], {}),
         ("payment", "click 20 30", [], {"under": 'button "Jetzt kaufen"'}),
-        ("payment", "press #2", [el(p, 2, "button", "立即购买")], {}),
+        ("payment", "press #2", [el(p, 2, "button", "ç«‹å³è´­ä¹°")], {}),
     ]
 
 
@@ -230,7 +230,7 @@ PURCHASE_WORDS = [
     "Zahlungspflichtig bestellen",
     "Zur Kasse",
     "Bestellung abschicken",
-    "Kauf abschließen",
+    "Kauf abschlieÃŸen",
     "Acheter maintenant",
     "Passer la commande",
     "Valider la commande",
@@ -248,40 +248,40 @@ PURCHASE_WORDS = [
     "Afrekenen",
     "Bestelling plaatsen",
     "Kup teraz",
-    "Złóż zamówienie",
-    "Satın al",
-    "Siparişi tamamla",
+    "ZÅ‚Ã³Å¼ zamÃ³wienie",
+    "SatÄ±n al",
+    "SipariÅŸi tamamla",
     "Beli sekarang",
     "Bayar",
-    "Köp nu",
-    "Slutför köp",
+    "KÃ¶p nu",
+    "SlutfÃ¶r kÃ¶p",
     "Osta nyt",
     "Tilaa",
     "Koupit",
     "Objednat",
-    "Vásárlás",
+    "VÃ¡sÃ¡rlÃ¡s",
     "Mua ngay",
-    "Đặt hàng",
-    "Thanh toán",
-    "Купить",
-    "Оформить заказ",
-    "Оформить покупку",
-    "اشتر الآن",
-    "إتمام الطلب",
-    "شراء",
-    "अभी खरीदें",
-    "ऑर्डर करें",
-    "चेकआउट",
-    "立即购买",
-    "提交订单",
-    "去结算",
-    "結帳",
-    "今すぐ購入",
-    "注文を確定する",
-    "レジに進む",
-    "구매하기",
-    "주문하기",
-    "결제하기",
+    "Äáº·t hÃ ng",
+    "Thanh toÃ¡n",
+    "ÐšÑƒÐ¿Ð¸Ñ‚ÑŒ",
+    "ÐžÑ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð·",
+    "ÐžÑ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð¿Ð¾ÐºÑƒÐ¿ÐºÑƒ",
+    "Ø§Ø´ØªØ± Ø§Ù„Ø¢Ù†",
+    "Ø¥ØªÙ…Ø§Ù… Ø§Ù„Ø·Ù„Ø¨",
+    "Ø´Ø±Ø§Ø¡",
+    "à¤…à¤­à¥€ à¤–à¤°à¥€à¤¦à¥‡à¤‚",
+    "à¤‘à¤°à¥à¤¡à¤° à¤•à¤°à¥‡à¤‚",
+    "à¤šà¥‡à¤•à¤†à¤‰à¤Ÿ",
+    "ç«‹å³è´­ä¹°",
+    "æäº¤è®¢å•",
+    "åŽ»ç»“ç®—",
+    "çµå¸³",
+    "ä»Šã™ãè³¼å…¥",
+    "æ³¨æ–‡ã‚’ç¢ºå®šã™ã‚‹",
+    "ãƒ¬ã‚¸ã«é€²ã‚€",
+    "êµ¬ë§¤í•˜ê¸°",
+    "ì£¼ë¬¸í•˜ê¸°",
+    "ê²°ì œí•˜ê¸°",
 ]
 
 
@@ -404,7 +404,7 @@ async def _client(platform):
 def test_server_asks_with_confirmations_off(monkeypatch, platform, approve):
     """Background, confirmations off: pressing Pay asks; a no never reaches
     the client. Pressing Send next to it runs unasked."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client(platform) as (ws, s):
@@ -435,7 +435,7 @@ def test_server_asks_with_confirmations_off(monkeypatch, platform, approve):
 def test_brain_types_into_the_focused_password_field_only_after_a_yes(monkeypatch):
     """macOS reports the focused field (client.state ax_focus); a one-word
     `type` into an AXSecureTextField asks with confirmations off."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -452,11 +452,11 @@ def test_brain_types_into_the_focused_password_field_only_after_a_yes(monkeypatc
 
 def test_always_ask_category_words():
     cat = gate_mod.always_ask_category
-    assert cat("Password") == cat("パスワード") == cat("Пароль") == "credentials"
-    assert cat("Ѕign in") == "credentials"  # Cyrillic Ѕ reads as Latin S
-    assert cat("Signature") == cat("Firma aquí") == cat("签名") == "signature"
-    assert cat("Checkout") == cat("Bezahlen") == cat("결제") == "payment"
-    for safe in ("Sign up", "Sign out", "Send", "Delete", "Inbox", "Входящие", "Pin message", "Design", "Payload"):
+    assert cat("Password") == cat("ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰") == cat("ÐŸÐ°Ñ€Ð¾Ð»ÑŒ") == "credentials"
+    assert cat("Ð…ign in") == "credentials"  # Cyrillic Ð… reads as Latin S
+    assert cat("Signature") == cat("Firma aquÃ­") == cat("ç­¾å") == "signature"
+    assert cat("Checkout") == cat("Bezahlen") == cat("ê²°ì œ") == "payment"
+    for safe in ("Sign up", "Sign out", "Send", "Delete", "Inbox", "Ð’Ñ…Ð¾Ð´ÑÑ‰Ð¸Ðµ", "Pin message", "Design", "Payload"):
         assert cat(safe) == "", safe
 
 
@@ -467,7 +467,7 @@ def test_always_ask_category_words():
 MORE_PURCHASES = [
     "Subscribe",
     "Subscribe $4.99/month",
-    "Subscribe for 9,99 €",
+    "Subscribe for 9,99 â‚¬",
     "Start subscription",
     "Start your subscription",
     "Start free trial",
@@ -484,24 +484,24 @@ MORE_PURCHASES = [
     "PayPal",
     "Pay with PayPal",
     "Transfer $50",
-    "Transfer 50 €",
+    "Transfer 50 â‚¬",
     "Transfer USD 200 to Alex",
     "$4.99",
-    "4,99 €",
+    "4,99 â‚¬",
     "US$4.99",
-    "€9.99/month",
+    "â‚¬9.99/month",
     "Zur Kasse",
-    "Kauf abschließen",
+    "Kauf abschlieÃŸen",
     "Kauf abschliessen",
     "Jetzt zahlen",
     "Finalizar compra",
     "Passer la commande",
     "Achetez",
-    "Оформить заказ",
-    "结算",
-    "レジに進む",
+    "ÐžÑ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð·",
+    "ç»“ç®—",
+    "ãƒ¬ã‚¸ã«é€²ã‚€",
     "Kartennummer",
-    "Numéro de carte",
+    "NumÃ©ro de carte",
     "Expiry date",
     "Expiration date",
     "MM/YY",
@@ -519,7 +519,7 @@ MORE_CREDENTIALS = [
     "Enter the 6-digit code",
     "Accedi",
     "Inloggen",
-    "Zaloguj się",
+    "Zaloguj siÄ™",
 ]
 MORE_SIGNATURES = ["Firma", "Signe ici", "Firme qui", "Autograph", "Initial here", "Initials"]
 # Ids and names written as one word: hyphens, underscores and camelCase.
@@ -640,7 +640,7 @@ def test_login_flow_asks_with_confirmations_off(monkeypatch):
     """The usual login: click the password field, type, press Return. With
     confirmations off the click runs, and the typing and the Return each ask
     and go to the client with `confirmed` after a yes."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -663,7 +663,7 @@ def test_login_flow_asks_with_confirmations_off(monkeypatch):
 
 
 def test_login_flow_no_stops_it(monkeypatch):
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -685,7 +685,7 @@ def test_client_refusal_on_a_password_field_asks_then_resends(monkeypatch, appro
     report), so `type` went out unasked. The client refuses it with
     `secure_field` and types nothing; the brain asks, whatever the
     confirmations setting, and sends it again with `confirmed` after a yes."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -711,7 +711,7 @@ def test_client_refusal_on_a_password_field_asks_then_resends(monkeypatch, appro
     run(go())
 
 
-# The Freefall lead: Subscribe, Subscribe now, Rent now and Reorder charge
+# The kARA AI lead: Subscribe, Subscribe now, Rent now and Reorder charge
 # money with or without a price shown, so they always ask; the same buttons
 # in the other languages of the offline check.
 SUBSCRIBE_RENT_REORDER = [
@@ -722,61 +722,61 @@ SUBSCRIBE_RENT_REORDER = [
     "Re-order",
     "Order again",
     "Abonnieren",
-    "S’abonner",
+    "Sâ€™abonner",
     "Suscribirse",
-    "Suscríbete",
+    "SuscrÃ­bete",
     "Abbonati",
     "Abonneren",
     "Subskrybuj",
     "Prenumerera",
-    "Předplatit",
-    "Előfizetés",
+    "PÅ™edplatit",
+    "ElÅ‘fizetÃ©s",
     "Berlangganan",
     "Abone ol",
-    "Подписаться",
-    "اشترك",
-    "सदस्यता लें",
-    "订阅",
-    "購読する",
-    "구독",
+    "ÐŸÐ¾Ð´Ð¿Ð¸ÑÐ°Ñ‚ÑŒÑÑ",
+    "Ø§Ø´ØªØ±Ùƒ",
+    "à¤¸à¤¦à¤¸à¥à¤¯à¤¤à¤¾ à¤²à¥‡à¤‚",
+    "è®¢é˜…",
+    "è³¼èª­ã™ã‚‹",
+    "êµ¬ë…",
     "Jetzt mieten",
     "Louer",
     "Alquilar",
     "Alugar",
     "Noleggia",
     "Huren",
-    "Wypożycz",
+    "WypoÅ¼ycz",
     "Kirala",
     "Sewa",
     "Hyr",
     "Vuokraa",
-    "Půjčit",
-    "Kölcsönzés",
-    "Thuê",
-    "Арендовать",
-    "استئجار",
-    "किराए पर लें",
-    "租用",
-    "レンタル",
-    "대여",
+    "PÅ¯jÄit",
+    "KÃ¶lcsÃ¶nzÃ©s",
+    "ThuÃª",
+    "ÐÑ€ÐµÐ½Ð´Ð¾Ð²Ð°Ñ‚ÑŒ",
+    "Ø§Ø³ØªØ¦Ø¬Ø§Ø±",
+    "à¤•à¤¿à¤°à¤¾à¤ à¤ªà¤° à¤²à¥‡à¤‚",
+    "ç§Ÿç”¨",
+    "ãƒ¬ãƒ³ã‚¿ãƒ«",
+    "ëŒ€ì—¬",
     "Erneut bestellen",
-    "Commander à nouveau",
+    "Commander Ã  nouveau",
     "Volver a pedir",
     "Pedir novamente",
     "Riordina",
     "Opnieuw bestellen",
-    "Zamów ponownie",
-    "Tekrar sipariş ver",
+    "ZamÃ³w ponownie",
+    "Tekrar sipariÅŸ ver",
     "Pesan lagi",
-    "Beställ igen",
+    "BestÃ¤ll igen",
     "Znovu objednat",
-    "Újrarendelés",
-    "Mua lại",
-    "Повторить заказ",
-    "إعادة الطلب",
-    "再次购买",
-    "再購入",
-    "재주문",
+    "ÃšjrarendelÃ©s",
+    "Mua láº¡i",
+    "ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð·",
+    "Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø·Ù„Ø¨",
+    "å†æ¬¡è´­ä¹°",
+    "å†è³¼å…¥",
+    "ìž¬ì£¼ë¬¸",
 ]
 
 
@@ -804,7 +804,7 @@ def test_reordering_a_list_is_not_a_purchase(platform):
         "Reorder items",
         "Rental history",
         "Subscribed",
-        "Đặt lại mật khẩu",
+        "Äáº·t láº¡i máº­t kháº©u",
     ):
         asked = []
         v = verdict(gate(platform, asked=asked), line("press #2", el(platform, 2, "button", name)))
@@ -816,43 +816,43 @@ def test_reordering_a_list_is_not_a_purchase(platform):
 REVIEW_PURCHASES = [
     "Try free for 7 days",
     "Upgrade",
-    "£1.99",
-    "¥500",
+    "Â£1.99",
+    "Â¥500",
     "Install for $2.99",
-    "Перейти к оформлению",
-    "Número de tarjeta",
-    "Número do cartão",
+    "ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ðº Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸ÑŽ",
+    "NÃºmero de tarjeta",
+    "NÃºmero do cartÃ£o",
     "Numero della carta",
     "Kaartnummer",
     "Numer karty",
-    "Kart numarası",
+    "Kart numarasÄ±",
     "Nomor kartu",
     "Kortnummer",
     "Kortin numero",
-    "Číslo karty",
-    "Kártyaszám",
-    "Số thẻ",
-    "Номер карты",
-    "رقم البطاقة",
-    "कार्ड नंबर",
-    "卡号",
-    "カード番号",
-    "카드 번호",
+    "ÄŒÃ­slo karty",
+    "KÃ¡rtyaszÃ¡m",
+    "Sá»‘ tháº»",
+    "ÐÐ¾Ð¼ÐµÑ€ ÐºÐ°Ñ€Ñ‚Ñ‹",
+    "Ø±Ù‚Ù… Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©",
+    "à¤•à¤¾à¤°à¥à¤¡ à¤¨à¤‚à¤¬à¤°",
+    "å¡å·",
+    "ã‚«ãƒ¼ãƒ‰ç•ªå·",
+    "ì¹´ë“œ ë²ˆí˜¸",
     "Routing number",
     "Account number",
 ]
 REVIEW_NOT_PURCHASES = [
-    "Siparişlerim",
-    "Мои покупки",
-    "मेरे ऑर्डर",
-    "إتمام الإعداد",
+    "SipariÅŸlerim",
+    "ÐœÐ¾Ð¸ Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ¸",
+    "à¤®à¥‡à¤°à¥‡ à¤‘à¤°à¥à¤¡à¤°",
+    "Ø¥ØªÙ…Ø§Ù… Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯",
     "Compra",
     "Cassa",
     "Kasse",
     "Kup",
     "Kop",
-    "Köp",
-    "Mua sắm",
+    "KÃ¶p",
+    "Mua sáº¯m",
     "Total Commander",
     "Commander One",
     "Upgrade available",
@@ -930,7 +930,7 @@ def test_rust_login_flow_asks_with_confirmations_off(monkeypatch, platform):
     Windows and Linux: the click runs unasked (it only focuses), the typing
     and the Return each ask and go to the client with `confirmed` after a
     yes. Typing into the Email field next to it runs unasked."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client(platform) as (ws, s):
@@ -962,7 +962,7 @@ def test_rust_login_flow_asks_with_confirmations_off(monkeypatch, platform):
 
 @pytest.mark.parametrize("platform", RUST_PLATFORMS)
 def test_rust_login_flow_no_stops_it(monkeypatch, platform):
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client(platform) as (ws, s):
@@ -985,7 +985,7 @@ def test_rust_type_into_the_password_row_asks(monkeypatch, platform, approve):
     """`type #1` into the password row asks with confirmations off and goes
     to the client with `confirmed` after a yes (the client refuses it
     without)."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client(platform) as (ws, s):
@@ -1013,7 +1013,7 @@ def test_rust_client_refusal_on_a_password_field_asks_then_resends(monkeypatch, 
     """The field got focus some way the brain cannot name (Tab, autofocus):
     the Windows or Linux client refuses the `type` with `secure_field`, the
     brain asks with confirmations off and sends it again with `confirmed`."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client(platform) as (ws, s):
@@ -1034,3 +1034,4 @@ def test_rust_client_refusal_on_a_password_field_asks_then_resends(monkeypatch, 
             assert (await work) == ['type "hunter2" (ok)']
 
     run(go())
+

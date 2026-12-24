@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 
-/// Line-command grammar, mirror of `freefall/commands.py`.
+/// Line-command grammar, mirror of `kARA AI/commands.py`.
 ///
 ///     move X Y            click X Y [left|right|middle] [xN]     double X Y
 ///     drag X1 Y1 X2 Y2    scroll X Y DX DY                        type "text"
@@ -192,12 +192,12 @@ public enum CommandParser {
 
     static func clean(_ line: String) -> String {
         var s = line
-        for (a, b) in [("“", "\""), ("”", "\""), ("„", "\""), ("‘", "'"), ("’", "'")] {
+        for (a, b) in [("â€œ", "\""), ("â€", "\""), ("â€ž", "\""), ("â€˜", "'"), ("â€™", "'")] {
             s = s.replacingOccurrences(of: a, with: b)
         }
         s = s.trimmingCharacters(in: .whitespaces)
         // strip one prefix: bullets, "1." / "1)", or backticks
-        if let r = s.range(of: #"^(?:[-*•>]+\s*|\d+[.)]\s+|`+)"#, options: .regularExpression) {
+        if let r = s.range(of: #"^(?:[-*â€¢>]+\s*|\d+[.)]\s+|`+)"#, options: .regularExpression) {
             s.removeSubrange(r)
         }
         while s.hasSuffix("`") { s.removeLast() }
@@ -486,3 +486,4 @@ public struct LineParser {
         return [p]
     }
 }
+

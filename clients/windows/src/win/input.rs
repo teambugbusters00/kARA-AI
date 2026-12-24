@@ -1,4 +1,4 @@
-//! Input. Background mode: window messages posted to the bound target only
+﻿//! Input. Background mode: window messages posted to the bound target only
 //! (the window under the point, or the target's focused window), checked
 //! against the target's pid and start time; the pointer never moves.
 //! Drive mode: SendInput records tagged with EVENT_TAG in dwExtraInfo,
@@ -8,10 +8,10 @@
 
 use std::time::Duration;
 
-use freefall_client_core::backend::Input;
-use freefall_client_core::plan::{Held, PlannedEvent};
-use freefall_client_core::privacy::TargetBinding;
-use freefall_client_core::protocol::Mode;
+use kARA AI_client_core::backend::Input;
+use kARA AI_client_core::plan::{Held, PlannedEvent};
+use kARA AI_client_core::privacy::TargetBinding;
+use kARA AI_client_core::protocol::Mode;
 use windows::Win32::Foundation::{HWND, LPARAM, POINT, WPARAM};
 use windows::Win32::Graphics::Gdi::ScreenToClient;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
@@ -325,3 +325,4 @@ impl WinInput {
         Ok(names)
     }
 }
+

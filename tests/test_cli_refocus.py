@@ -1,4 +1,4 @@
-"""Approved keyboard lines go to the target app, not the terminal (issue #236).
+﻿"""Approved keyboard lines go to the target app, not the terminal (issue #236).
 
 The CLI posts keys to whichever app has focus. To answer a terminal
 confirmation the user brings the terminal forward, so the brain records the
@@ -13,13 +13,13 @@ import subprocess
 
 import pytest
 
-from freefall.act import focus
-from freefall.act.focus import MacFrontApp, bring_to_front, make_front_app
-from freefall.brain import loop
-from freefall.brain.loop import TARGET_NOT_IN_FRONT, sends_keys
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
+from kARA AI.act import focus
+from kARA AI.act.focus import MacFrontApp, bring_to_front, make_front_app
+from kARA AI.brain import loop
+from kARA AI.brain.loop import TARGET_NOT_IN_FRONT, sends_keys
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
 
 from brain_host import as_brain_host
 from test_elements import FIELD, payload
@@ -947,3 +947,4 @@ def test_mac_app_name_reads_a_printable_display_name(monkeypatch, out, name):
     calls = fake_mac(monkeypatch, out)
     assert MacFrontApp().app_name(4242) == name
     assert calls == [[focus.LSAPPINFO, "info", "-only", "name", "#4242"]]
+

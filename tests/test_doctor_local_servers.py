@@ -1,9 +1,9 @@
-import asyncio
+﻿import asyncio
 
 import httpx
 
-from freefall.cli import _local_servers
-from freefall.config import Config
+from kARA AI.cli import _local_servers
+from kARA AI.config import Config
 
 
 def test_local_servers_requires_200_openai_json_and_skips_loopback_proxy(monkeypatch):
@@ -74,3 +74,4 @@ def test_local_servers_sends_bearer_auth_when_ollama_api_key_is_set(monkeypatch)
     assert seen_headers[11434] == f"Bearer {token}"
     assert seen_headers[1234] is None and seen_headers[8000] is None
     assert status_with_key["ollama"] == f"reachable at {cfg.base_url('ollama')} (1 models)"
+

@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// Companion settings: shortcuts, microphone, memory. Stored as one JSON
 /// value in UserDefaults so a new field never breaks older saved settings.
@@ -8,12 +8,12 @@ public struct CompanionSettings: Codable, Equatable, Sendable {
     public var talk = Shortcut.defaultTalk
     /// An extra stop shortcut. Esc twice always stops too and cannot be turned off.
     public var stop: Shortcut?
-    /// Opens the command box from any app (default ⇧⌘Space; nil = none). It
+    /// Opens the command box from any app (default â‡§âŒ˜Space; nil = none). It
     /// is how the box opens when the menu-bar icon hides behind the notch.
     public var open: Shortcut? = Shortcut.defaultOpen
     /// Core Audio device UID of the chosen microphone; nil = system default.
     public var microphoneUID: String?
-    /// Remember recent tasks and stated preferences (~/.freefall/memory.json).
+    /// Remember recent tasks and stated preferences (~/.kARA AI/memory.json).
     public var memoryEnabled = true
 
     public init() {}
@@ -25,14 +25,14 @@ public struct CompanionSettings: Codable, Equatable, Sendable {
         return (try? JSONDecoder().decode(CompanionSettings.self, from: data)) ?? CompanionSettings()
     }
 
-    /// Set once the ⌃Space clash was handled on this Mac, so a user who then
-    /// picks ⌃Space on purpose keeps it (with the note in Settings).
+    /// Set once the âŒƒSpace clash was handled on this Mac, so a user who then
+    /// picks âŒƒSpace on purpose keeps it (with the note in Settings).
     public static let talkMovedKey = "talkMovedOffControlSpace"
 
     /// The settings for this Mac. When macOS switches the input source on
-    /// ⌃Space here (`SystemShortcuts.holds`), a talk shortcut of ⌃Space, the
-    /// default or one saved before the clash was known, becomes ⌃⇧Space, once.
-    /// `moved` is true when a saved ⌃Space was changed: the app says so.
+    /// âŒƒSpace here (`SystemShortcuts.holds`), a talk shortcut of âŒƒSpace, the
+    /// default or one saved before the clash was known, becomes âŒƒâ‡§Space, once.
+    /// `moved` is true when a saved âŒƒSpace was changed: the app says so.
     public static func load(from d: UserDefaults, symbolicHotKeys: [String: Any]?,
                             keyboardSources: Int) -> (settings: CompanionSettings, moved: Bool) {
         var s = load(from: d)
@@ -124,7 +124,7 @@ public enum WireLimits {
     public static let typeChars = CommandParser.maxTypeChars
 }
 
-/// The answer Freefall gave in words, made ready to copy or insert.
+/// The answer kARA AI gave in words, made ready to copy or insert.
 public enum AnswerText {
     /// What Insert types: one line, so typing never presses Return (which
     /// sends in chat apps), whitespace collapsed, and Unicode control and
@@ -150,3 +150,4 @@ public enum AnswerText {
         return "type \"\(q)\""
     }
 }
+

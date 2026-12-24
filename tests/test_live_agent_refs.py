@@ -1,4 +1,4 @@
-"""Tests for LiveAgent target reference resolution in act() command lines."""
+﻿"""Tests for LiveAgent target reference resolution in act() command lines."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ from io import BytesIO
 
 from PIL import Image
 
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 
 FIXTURE = [
     dict(role="AXTextField", placeholder="Search", id="search-field", x=907, y=558, w=259, h=20),
@@ -126,3 +126,4 @@ def test_drag_rejects_ungrounded_destination_coordinates():
             await s.live_stop()
 
     asyncio.run(run())
+

@@ -1,4 +1,4 @@
-import array
+﻿import array
 import asyncio
 import json
 import math
@@ -6,10 +6,10 @@ import os
 
 import pytest
 
-from freefall.audio import EnergyVAD, FakeSTT, VoicePipeline, read_wav, write_wav
-from freefall.audio.sources import resample, wav_chunks
-from freefall.cli import build_parser, main
-from freefall.decide.fake import FakeDecider
+from kARA AI.audio import EnergyVAD, FakeSTT, VoicePipeline, read_wav, write_wav
+from kARA AI.audio.sources import resample, wav_chunks
+from kARA AI.cli import build_parser, main
+from kARA AI.decide.fake import FakeDecider
 
 RATE = 16000
 
@@ -84,7 +84,7 @@ def test_wav_roundtrip_and_resample(tmp_path):
 
 @pytest.fixture
 def voice_home(tmp_path, monkeypatch):
-    home = tmp_path / "Test 名"
+    home = tmp_path / "Test å"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
@@ -207,8 +207,8 @@ def test_voice_source_failure_is_reported_not_hung(monkeypatch):
     the source is a stub that raises."""
     import types
 
-    from freefall import audio, cli
-    from freefall.config import Config
+    from kARA AI import audio, cli
+    from kARA AI.config import Config
 
     async def broken_mic(*_a, **_k):
         raise RuntimeError("live mic needs the voice extra")
@@ -242,11 +242,11 @@ def test_openai_transcription_language(monkeypatch, tmp_path, setting, expected)
 
     import httpx
 
-    from freefall.audio import stt as stt_mod
-    from freefall.config import load_config
+    from kARA AI.audio import stt as stt_mod
+    from kARA AI.config import load_config
 
-    monkeypatch.delenv("FREEFALL_STT_LANGUAGE", raising=False)
-    monkeypatch.delenv("FREEFALL_OPENAI_BASE_URL", raising=False)
+    monkeypatch.delenv("kARA AI_STT_LANGUAGE", raising=False)
+    monkeypatch.delenv("kARA AI_OPENAI_BASE_URL", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     config_file = tmp_path / "config.toml"
     config_file.write_text(setting, encoding="utf-8")
@@ -284,8 +284,8 @@ def test_gemini_stt_mocked(monkeypatch):
 
     import httpx
 
-    from freefall.audio import stt as stt_mod
-    from freefall.config import Config
+    from kARA AI.audio import stt as stt_mod
+    from kARA AI.config import Config
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     seen = {}
@@ -317,8 +317,8 @@ def _stt_capture(monkeypatch, spec, env=None):
 
     import httpx
 
-    from freefall.audio import stt as stt_mod
-    from freefall.config import Config
+    from kARA AI.audio import stt as stt_mod
+    from kARA AI.config import Config
 
     for name in ("OPENAI_API_KEY", "OPENAI_COMPATIBLE_API_KEY"):
         monkeypatch.delenv(name, raising=False)
@@ -366,8 +366,8 @@ def test_deepseek_stt_mocked(monkeypatch):
     import httpx
     import pytest
 
-    from freefall.audio import stt as stt_mod
-    from freefall.config import Config
+    from kARA AI.audio import stt as stt_mod
+    from kARA AI.config import Config
 
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-key")
     seen = []
@@ -376,7 +376,7 @@ def test_deepseek_stt_mocked(monkeypatch):
         seen.append(req)
         if len(seen) > 1:
             return httpx.Response(429, json={"error": {"message": "slow down"}})
-        return httpx.Response(200, json={"request_id": "r", "text": " ouvre les réglages ", "duration_ms": 100})
+        return httpx.Response(200, json={"request_id": "r", "text": " ouvre les rÃ©glages ", "duration_ms": 100})
 
     async def run():
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
@@ -387,7 +387,7 @@ def test_deepseek_stt_mocked(monkeypatch):
                     await rec.transcribe(tone(0.1), RATE)
                 return text
 
-    assert asyncio.run(run()) == "ouvre les réglages"
+    assert asyncio.run(run()) == "ouvre les rÃ©glages"
     assert str(seen[0].url) == "https://api.deepseek.com/v1/tools/asr"
     assert seen[0].headers["authorization"] == "Bearer test-key"
     assert b'name="file"' in seen[0].content and b"RIFF" in seen[0].content
@@ -399,8 +399,8 @@ def test_deepseek_stt_refuses_audio_over_its_cap_before_sending(monkeypatch):
     import httpx
     import pytest
 
-    from freefall.audio import stt as stt_mod
-    from freefall.config import Config
+    from kARA AI.audio import stt as stt_mod
+    from kARA AI.config import Config
 
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-key")
     seen = []
@@ -421,3 +421,4 @@ def test_deepseek_stt_refuses_audio_over_its_cap_before_sending(monkeypatch):
 
     asyncio.run(run())
     assert len(seen) == 1, "the long one never left the Mac"
+

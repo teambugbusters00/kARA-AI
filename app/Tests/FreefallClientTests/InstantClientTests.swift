@@ -1,8 +1,8 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Instant commands and pointer tolerance on the client. Offline: nothing is
 /// opened, posted or captured (`performOpen` is replaced).
@@ -245,7 +245,7 @@ import Testing
     }
 
     @Test func instantLinesParseOnTheClient() {
-        // The lines src/freefall/instant.py sends.
+        // The lines src/kARA AI/instant.py sends.
         for line in ["scroll 64 48 0 360", "press control+tab", "press control+shift+tab", "press cmd+=", "press cmd+-",
                      "press cmd+t", "click 20 20", "click 20 20 right", "double 20 20", "type \"hi\"", "open \"Safari\""] {
             #expect(CommandParser.parse(line, width: 128, height: 96)?.command != nil, "\(line)")
@@ -284,3 +284,4 @@ import Testing
         #expect(UserInputTap.observe(.keyDown, key, time: 1)?.x == nil)
     }
 }
+

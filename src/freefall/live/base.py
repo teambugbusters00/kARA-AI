@@ -1,9 +1,9 @@
-"""Shared types for always-on live sessions.
+﻿"""Shared types for always-on live sessions.
 
 A live backend is one persistent realtime session with a multimodal model:
 mic audio and screen frames go in continuously, and events come out (user and
 agent transcripts, agent audio, function calls, barge-in, usage). The
-`LiveAgent` (agent.py) turns function calls into Freefall line commands.
+`LiveAgent` (agent.py) turns function calls into kARA AI line commands.
 """
 
 from __future__ import annotations
@@ -116,3 +116,4 @@ def resample_pcm16(pcm: bytes, src: int, dst: int) -> bytes:
         s1 = a[j + 1] if j + 1 < n else s0
         out[i] = int(s0 + (s1 - s0) * f)
     return out.tobytes()
+

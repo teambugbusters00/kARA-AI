@@ -1,4 +1,4 @@
-"""An identical screen heartbeat is a fresh observation of the same pixels."""
+﻿"""An identical screen heartbeat is a fresh observation of the same pixels."""
 
 import asyncio
 import json
@@ -7,10 +7,10 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from freefall.capture import encode_jpeg
-from freefall.config import Config
-from freefall.privacy import FrameGuard
-from freefall.server.session import HEADER, Session
+from kARA AI.capture import encode_jpeg
+from kARA AI.config import Config
+from kARA AI.privacy import FrameGuard
+from kARA AI.server.session import HEADER, Session
 
 
 @pytest.fixture
@@ -88,3 +88,4 @@ def test_dropped_jpeg_is_not_reused(session):
         session.media(packet(2, jpeg))
     assert decode.call_count == 1
     assert session.ring.newest().changed
+

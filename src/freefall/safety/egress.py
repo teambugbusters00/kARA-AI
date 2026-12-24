@@ -1,6 +1,6 @@
-"""Which providers and deciders a caller may pick (public #957).
+﻿"""Which providers and deciders a caller may pick (public #957).
 
-An MCP caller can name a provider or a decider for a task (`freefall_run_task`),
+An MCP caller can name a provider or a decider for a task (`kARA AI_run_task`),
 and the session client names the Live provider (`live.start`). Both choose
 where screen frames and the microphone go, so the brain checks them against
 the user's own configuration instead of taking the caller's word:
@@ -85,7 +85,7 @@ def keep_local(cfg: Config) -> list[str]:
     (OpenAI) are not used just because a key for them is in the environment.
     The safety check falls back to the offline 'local' checker, and push to
     talk is off until a speech model on this computer is picked. A job the user
-    named (config file, FREEFALL_* variable or flag, `cfg.named`) keeps
+    named (config file, kARA AI_* variable or flag, `cfg.named`) keeps
     what they named. Changes `cfg`; returns what it changed, in plain words.
     """
     if not is_local("provider", cfg.provider, cfg):
@@ -152,3 +152,4 @@ def check(kind: str, spec: object, cfg: Config) -> str:
         f"{kind} {spec!r} is not allowed: a caller can choose only {', '.join(repr(a) for a in allowed)}"
         f" (add others to {setting} in your config) or one that stays on this computer"
     )
+

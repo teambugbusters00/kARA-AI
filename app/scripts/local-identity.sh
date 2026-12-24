@@ -1,4 +1,4 @@
-#!/bin/sh
+﻿#!/bin/sh
 # Print the SHA-1 of a stable, self-signed code signing identity for local
 # builds, creating it on first use.
 #
@@ -14,13 +14,13 @@
 # account can read (mode 600, in Application Support below), so a program
 # running as you can read it too. It is not a Developer ID: builds signed with
 # it run only here. Remove it with:
-#   security delete-keychain ~/Library/Keychains/freefall-signing.keychain-db
-#   rm "$HOME/Library/Application Support/Freefall/signing-keychain.pass"
+#   security delete-keychain ~/Library/Keychains/kARA AI-signing.keychain-db
+#   rm "$HOME/Library/Application Support/kARA AI/signing-keychain.pass"
 set -eu
 
-NAME="Freefall Local Signing"
-KC="$HOME/Library/Keychains/freefall-signing.keychain-db"
-SUPPORT="$HOME/Library/Application Support/Freefall"
+NAME="kARA AI Local Signing"
+KC="$HOME/Library/Keychains/kARA AI-signing.keychain-db"
+SUPPORT="$HOME/Library/Application Support/kARA AI"
 PASSFILE="$SUPPORT/signing-keychain.pass"
 
 identity() { security find-certificate -c "$NAME" -Z "$KC" 2>/dev/null | awk '/SHA-1/{print $3; exit}'; }
@@ -67,3 +67,4 @@ security import "$WORK/id.p12" -k "$KC" -P "$P12PASS" -T /usr/bin/codesign >/dev
 security set-key-partition-list -S apple-tool:,apple: -s -k "$KCPASS" "$KC" >/dev/null
 echo "    created the local signing identity \"$NAME\" in $KC" >&2
 identity
+

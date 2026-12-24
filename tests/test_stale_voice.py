@@ -1,8 +1,8 @@
-import asyncio
+﻿import asyncio
 
 import pytest
 
-from freefall.audio import VoicePipeline
+from kARA AI.audio import VoicePipeline
 
 RATE = 16_000
 SPEECH = b"\x40\x1f" * (RATE * 90 // 1000)
@@ -99,3 +99,4 @@ def test_running_intent_callback_can_receive_final_before_finishing():
         assert intent_done.is_set()
 
     asyncio.run(scenario())
+

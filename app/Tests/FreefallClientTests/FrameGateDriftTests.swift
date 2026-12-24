@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallClient
+﻿import Testing
+@testable import kARA AIClient
 
 struct FrameGateDriftTests {
     @Test func reportsGradualChangesAgainstTheLastChangedFrame() {
@@ -15,3 +15,4 @@ struct FrameGateDriftTests {
         #expect(gate.feed(grid, width: 1280, height: 800) == nil)
     }
 }
+

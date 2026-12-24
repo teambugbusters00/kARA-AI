@@ -1,5 +1,5 @@
-"""Live model catalogs (OpenRouter, Vercel AI Gateway) filtered to models that
-can drive Freefall: they take images and call tools.
+﻿"""Live model catalogs (OpenRouter, Vercel AI Gateway) filtered to models that
+can drive kARA AI: they take images and call tools.
 
 The catalog request is a plain GET of the public model list: no key, no
 cookie, no prompt, no screen. It goes to the same host as the provider
@@ -10,8 +10,8 @@ the profile folder (`data_dir/catalog/<vendor>.json`) with its fetch date for
 date is shown.
 
 `tested_models.json` (committed next to this file) lists the models that
-passed the Freefall benchmark; they are marked "tested with
-Freefall".
+passed the kARA AI benchmark; they are marked "tested with
+kARA AI".
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from .config import Config
 CATALOG_VENDORS = ("openrouter", "vercel")
 TTL_S = 24 * 3600
 TIMEOUT = httpx.Timeout(15.0)
-USER_AGENT = "freefall-catalog/1"
+USER_AGENT = "kARA AI-catalog/1"
 TESTED_FILE = Path(__file__).with_name("tested_models.json")
 MAX_BYTES = 16 * 1024 * 1024  # a model list, not a download
 
@@ -50,7 +50,7 @@ class Model:
     context: int = 0
     tested: bool = False
 
-    def drives_freefall(self) -> bool:
+    def drives_kARA AI(self) -> bool:
         return self.vision and self.tools
 
 
@@ -259,10 +259,11 @@ def load(
 
 
 def to_json(cat: Catalog, models: list[Model]) -> dict[str, Any]:
-    """Shape the app reads (`freefall models --json`)."""
+    """Shape the app reads (`kARA AI models --json`)."""
     return {
         "vendor": cat.vendor,
         "fetched_at": cat.date,
         "source": cat.source,
         "models": [asdict(m) for m in models],
     }
+

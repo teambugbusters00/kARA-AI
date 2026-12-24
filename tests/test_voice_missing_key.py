@@ -1,4 +1,4 @@
-"""CLI voice never listens in silence.
+﻿"""CLI voice never listens in silence.
 
 `run --voice` used to start the microphone with no speech-to-text key: every
 utterance failed, the failure was kept until the input ended, and a live
@@ -12,10 +12,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from freefall import audio
-from freefall.audio.stt import make_stt, missing_key
-from freefall.cli import _voice_start
-from freefall.config import Config
+from kARA AI import audio
+from kARA AI.audio.stt import make_stt, missing_key
+from kARA AI.cli import _voice_start
+from kARA AI.config import Config
 
 KEY_ENVS = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", "GROQ_API_KEY", "DEEPSEEK_API_KEY")
 
@@ -53,3 +53,4 @@ def test_voice_without_a_key_refuses_before_recording(no_keys, monkeypatch):
         asyncio.run(_voice_start(args, cfg, None, SimpleNamespace(), lambda _: None))
     msg = str(exc.value)
     assert "GEMINI_API_KEY" in msg and "nothing was recorded" in msg
+

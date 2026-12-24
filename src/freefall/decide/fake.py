@@ -1,4 +1,4 @@
-"""Scripted decider for tests: answers come from a dict, calls are recorded."""
+﻿"""Scripted decider for tests: answers come from a dict, calls are recorded."""
 
 from __future__ import annotations
 
@@ -39,11 +39,12 @@ class FakeDecider:
 
 
 def create(spec_rest: str, config) -> FakeDecider:
-    """Offline benchmarks can set FREEFALL_FAKE_ANSWERS (JSON, question
-    name -> answer) and FREEFALL_FAKE_DECIDE_MS (simulated latency)."""
+    """Offline benchmarks can set kARA AI_FAKE_ANSWERS (JSON, question
+    name -> answer) and kARA AI_FAKE_DECIDE_MS (simulated latency)."""
     import json
     import os
 
-    answers = json.loads(os.environ.get("FREEFALL_FAKE_ANSWERS") or "{}")
-    delay = float(os.environ.get("FREEFALL_FAKE_DECIDE_MS") or 0) / 1000
+    answers = json.loads(os.environ.get("kARA AI_FAKE_ANSWERS") or "{}")
+    delay = float(os.environ.get("kARA AI_FAKE_DECIDE_MS") or 0) / 1000
     return FakeDecider(answers, delay_s=delay)
+

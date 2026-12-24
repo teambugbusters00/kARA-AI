@@ -1,6 +1,6 @@
-"""A run log path that is not a regular file is refused, not read forever.
+﻿"""A run log path that is not a regular file is refused, not read forever.
 
-`freefall replay /dev/zero` pulled the device into memory until the process
+`kARA AI replay /dev/zero` pulled the device into memory until the process
 died with a MemoryError: the reader opened whatever it was given.
 """
 
@@ -9,8 +9,8 @@ import sys
 
 import pytest
 
-from freefall.cli import main
-from freefall.telemetry import RunRecordError, iter_run
+from kARA AI.cli import main
+from kARA AI.telemetry import RunRecordError, iter_run
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="no character devices or FIFOs")
@@ -47,3 +47,4 @@ def test_a_missing_run_log_still_says_it_does_not_exist(tmp_path, capsys):
     err = capsys.readouterr().err
     assert "No such file" in err
     assert "not a regular file" not in err
+

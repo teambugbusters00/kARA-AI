@@ -1,6 +1,6 @@
-# Freefall protocol
+﻿# kARA AI protocol
 
-`freefall-protocol.v1.json` is the client-brain wire contract as JSON Schema
+`kARA AI-protocol.v1.json` is the client-brain wire contract as JSON Schema
 (draft 2020-12). One WebSocket per session at `ws://127.0.0.1:8765/v1/session`.
 Each text frame is one JSON envelope `{type, id, session, ts, data}` and
 validates against the schema; binary frames carry media with a 13-byte header
@@ -85,3 +85,4 @@ confirmation and client acknowledgment. An unresolved step passes the
 original request and progress to the configured planner. A denial, a stop
 or an uncertain acknowledgment ends the run. Guide never acts. Clients
 without this capability keep the ordinary task flow.
+

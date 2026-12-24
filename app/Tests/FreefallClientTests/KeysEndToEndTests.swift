@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// First run with a real provider, the way the app does it: the key sits in a
 /// throwaway Keychain item, the app-owned brain is started with no key in its
@@ -10,13 +10,13 @@ import Testing
 /// capture, nothing posted). Opt in, with OPENROUTER_API_KEY in the environment
 /// of the test run only (the test copies it into the throwaway Keychain item):
 ///
-///   FREEFALL_E2E_KEYS=1 app/scripts/test.sh --filter KeysEndToEndTests
+///   kARA AI_E2E_KEYS=1 app/scripts/test.sh --filter KeysEndToEndTests
 ///
 /// One small request to openrouter:google/gemini-3.1-flash-lite (well under a cent).
 @Suite(.serialized) struct KeysEndToEndTests {
     static let env = ProcessInfo.processInfo.environment
     static var enabled: Bool {
-        env["FREEFALL_E2E_KEYS"] == "1" && !(env["OPENROUTER_API_KEY"] ?? "").isEmpty && BrainProcessTests.hasVenv
+        env["kARA AI_E2E_KEYS"] == "1" && !(env["OPENROUTER_API_KEY"] ?? "").isEmpty && BrainProcessTests.hasVenv
     }
     static let root = BrainProcessTests.root
     static let python = BrainProcessTests.venvPython
@@ -76,7 +76,7 @@ import Testing
     @Test(.enabled(if: KeysEndToEndTests.enabled)) func demoThenRealProviderThroughTheKeychain() throws {
         let key = try #require(Self.env["OPENROUTER_API_KEY"])
         let saved = KeychainStore.service
-        KeychainStore.service = "ai.freefall.test.\(UUID().uuidString)"
+        KeychainStore.service = "ai.kARA AI.test.\(UUID().uuidString)"
         defer {
             KeychainStore.delete(account: "OPENROUTER_API_KEY")
             KeychainStore.service = saved
@@ -103,7 +103,7 @@ import Testing
         let real = BrainProcessTests().ensure(b, port: port, spec: spec,
                                               keys: { KeychainStore.keys(for: BrainLaunch.brainKeyAccounts(provider: "OpenRouter", liveProvider: live)) })
         #expect(real == .started && b.spec == spec, "log: \(b.logTail())")
-        #expect(b.logTail().contains("uses OPENROUTER_API_KEY, from Freefall.app (Keychain)"), "log: \(b.logTail())")
+        #expect(b.logTail().contains("uses OPENROUTER_API_KEY, from kARA AI.app (Keychain)"), "log: \(b.logTail())")
         let realOut = try dryRun(port: port, text: "Find the blue Search button and say what it does. Dry run: change nothing.", jpeg: jpeg)
         #expect(realOut.contains("'state': 'done'"), "real client: \(realOut.suffix(2000))")
         #expect(realOut.contains("say ") || realOut.contains("computer.commands"), "the model answered: \(realOut.suffix(2000))")
@@ -116,3 +116,4 @@ import Testing
         print(BrainLaunch.redact("E2E client tail:\n" + String(realOut.suffix(1200)), secrets: [key]))
     }
 }
+

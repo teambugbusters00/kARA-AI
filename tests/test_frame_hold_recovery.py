@@ -1,4 +1,4 @@
-"""Hold transitions through the real session, gate and acknowledging wire.
+﻿"""Hold transitions through the real session, gate and acknowledging wire.
 
 Synthetic frames and fake models only: no desktop capture or OS input.
 """
@@ -9,9 +9,9 @@ import json
 import pytest
 
 from brain_host import as_brain_host
-from freefall.providers.fake import FakeProvider
-from freefall.safety import acting
-from freefall.server.dispatch import SessionBrain
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety import acting
+from kARA AI.server.dispatch import SessionBrain
 from test_frames_held import HELD, state
 from test_server import ack, client, frame, send, until
 
@@ -383,3 +383,4 @@ def test_a_key_release_can_still_be_delivered_during_a_hold():
             assert result == ["release shift (ok)"]
 
     asyncio.run(run())
+

@@ -1,4 +1,4 @@
-"""Freefall MCP tools. The app is the only live input backend."""
+﻿"""kARA AI MCP tools. The app is the only live input backend."""
 
 import asyncio
 import hmac
@@ -23,9 +23,9 @@ Mode = Literal["dry-run", "background", "drive", "guide"]
 
 class LocalHTTP(FastMCP):
     def streamable_http_app(self):
-        token = os.environ.get("FREEFALL_MCP_TOKEN", "")
+        token = os.environ.get("kARA AI_MCP_TOKEN", "")
         if len(token) < 32 or not token.isascii() or not token.isprintable() or " " in token:
-            raise ValueError("Set FREEFALL_MCP_TOKEN to a random token (32+ printable ASCII characters, no spaces)")
+            raise ValueError("Set kARA AI_MCP_TOKEN to a random token (32+ printable ASCII characters, no spaces)")
         expected = ("Bearer " + token).encode()
         app = super().streamable_http_app()
 
@@ -78,7 +78,7 @@ class Bridge:
         return reader, writer, token
 
     async def call(self, op, **args):
-        path = socket_path(int(os.getenv("FREEFALL_PORT", "8765")))
+        path = socket_path(int(os.getenv("kARA AI_PORT", "8765")))
         conn = None
         if sys.platform == "win32":
             conn = await self._open_windows(path)
@@ -125,7 +125,7 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
     Settings.model_rebuild()
     server = LocalHTTP if http else FastMCP
     m = server(
-        "freefall",
+        "kARA AI",
         host=host,
         port=port,
         stateless_http=http,
@@ -133,7 +133,7 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
     )
 
     @m.tool()
-    async def freefall_observe():
+    async def kARA AI_observe():
         """Return the latest JPEG, frame sequence, mode, label and task states."""
         data = await bridge.call("observe")
         jpeg = data.pop("jpeg")
@@ -143,19 +143,19 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
         ]
 
     @m.tool()
-    async def freefall_run_task(
+    async def kARA AI_run_task(
         text: str,
         mode: Mode | None = None,
         provider: str | None = None,
         decider: str | None = None,
     ) -> dict:
         """Start a task in `mode`, or in the app's current mode (Background by default; dry-run
-        without the app). Poll freefall_task_status with task_id. Drive needs explicit app consent."""
+        without the app). Poll kARA AI_task_status with task_id. Drive needs explicit app consent."""
         return await bridge.call("run_task", text=text, mode=mode, provider=provider, decider=decider)
 
     @m.tool()
-    async def freefall_task_status(id: int) -> dict:
-        """Look up one task by the numeric task_id freefall_run_task returned, as `id`: its state,
+    async def kARA AI_task_status(id: int) -> dict:
+        """Look up one task by the numeric task_id kARA AI_run_task returned, as `id`: its state,
         notes and outcome ("needs_input" when it ended on a question for the user,
         "completed", "stopped", or null while running). Treat the id as an opaque number. After a reconnect, a brain restart
         or an upgrade an earlier id may be unknown; then its outcome is unavailable, so check
@@ -164,21 +164,21 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
         return await bridge.call("task_status", id=id)
 
     @m.tool()
-    async def freefall_tasks() -> list[dict]:
+    async def kARA AI_tasks() -> list[dict]:
         """List this session's active, queued, done and stopped tasks. Each has `outcome`:
         "needs_input" (done on a question for the user: bring it back to them), "completed",
         "stopped", or null while active or queued."""
         return await bridge.call("tasks")
 
     @m.tool()
-    async def freefall_act(lines: list[str]) -> list[str]:
+    async def kARA AI_act(lines: list[str]) -> list[str]:
         """Run validated command lines in order through safety in the current mode. Coordinates are JPEG pixels."""
         return await bridge.call("act", lines=lines)
 
     @m.tool()
-    async def freefall_point(instruction: str) -> list[str]:
+    async def kARA AI_point(instruction: str) -> list[str]:
         """Hand one short mouse step, e.g. 'Click the "Apply" button', to the pointer lane (Dexter).
-        Its clicks, moves and scrolls run through safety in the current mode. Needs FREEFALL_POINTER
+        Its clicks, moves and scrolls run through safety in the current mode. Needs kARA AI_POINTER
         and a client capturing one target app."""
         instruction = instruction.strip()
         if not instruction:
@@ -189,17 +189,17 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
         return await bridge.call("act", lines=[f'point "{quoted}"'])
 
     @m.tool()
-    async def freefall_decide(questions: list[Decision]) -> list[dict]:
+    async def kARA AI_decide(questions: list[Decision]) -> list[dict]:
         """Ask predicate, choice (options) or score (levels) questions about the screen without acting."""
         return await bridge.call("decide", questions=[q.model_dump() for q in questions])
 
     @m.tool()
-    async def freefall_stop() -> dict:
+    async def kARA AI_stop() -> dict:
         """Cancel the current task and pending commands. A fresh frame is required to resume."""
         return await bridge.call("stop")
 
     @m.tool()
-    async def freefall_set_mode(mode: Mode) -> dict:
+    async def kARA AI_set_mode(mode: Mode) -> dict:
         """Select a supported input mode while idle. Only the app can grant drive consent."""
         return await bridge.call("set_mode", mode=mode)
 
@@ -222,3 +222,4 @@ def run(http):
             await bridge.close()
 
     asyncio.run(serve_http())
+

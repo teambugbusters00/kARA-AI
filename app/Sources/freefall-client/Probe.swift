@@ -1,6 +1,6 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 
 /// Local, brain-free commands: read the AX tree, locate elements, run lines.
 enum Probe {
@@ -40,7 +40,7 @@ enum Probe {
 
     /// Element center in frame pixels for the display that holds it. With
     /// `appFrame`, in the pixels of a frame cropped to the app's windows (what
-    /// `freefall-client connect --target-app` sends by default).
+    /// `kARA AI-client connect --target-app` sends by default).
     static func locate(app name: String, id: String, appFrame: Bool = false) -> (x: Int, y: Int, mapping: Mapping) {
         let n = node(app: name, id: id)
         guard let f = n.frame else { fail("element '\(id)' has no frame") }
@@ -106,7 +106,7 @@ enum Probe {
     }
 
     /// The element table the client sends for the app (cropped app frame,
-    /// like `freefall-client connect --target-app`), then element lines run against it
+    /// like `kARA AI-client connect --target-app`), then element lines run against it
     /// (`press #2`, `type #1 "Jev"`) with the same re-check as a session.
     static func elements(app name: String, lines: [String], mode: InputMode) {
         let a = app(name)
@@ -150,6 +150,7 @@ enum Probe {
 }
 
 func fail(_ msg: String) -> Never {
-    FileHandle.standardError.write(Data(("freefall-client: " + msg + "\n").utf8))
+    FileHandle.standardError.write(Data(("kARA AI-client: " + msg + "\n").utf8))
     exit(1)
 }
+

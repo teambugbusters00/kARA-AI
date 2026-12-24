@@ -1,6 +1,6 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 
 /// "Copy a report" (Settings > About, and the card that shows a problem).
 /// What goes in, and what never does, is `DiagnosticReport`'s job; this
@@ -28,7 +28,7 @@ extension AppState {
             DiagnosticReport.LastTask(state: $0.state, mode: $0.mode, steps: $0.steps.count, seconds: $0.duration)
         }
         return DiagnosticReport.Facts(
-            appVersion: Freefall.version, macOS: ProcessInfo.processInfo.operatingSystemVersionString,
+            appVersion: kARA AI.version, macOS: ProcessInfo.processInfo.operatingSystemVersionString,
             macModel: Self.macModel(), mode: mode.rawValue, captureMode: captureMode.rawValue,
             provider: provider, model: model, modelKey: key, brain: "\(brainState) at \(brainURL)",
             permissions: currentPermissions(now: now), lastTask: last,
@@ -55,3 +55,4 @@ extension AppState {
         return String(cString: bytes)
     }
 }
+

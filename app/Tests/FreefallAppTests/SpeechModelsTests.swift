@@ -1,7 +1,7 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// The installer onboarding and Settings share, driven by a fake
 /// `speech-model` tool that prints fixed lines. No brain, no model, no download.
@@ -73,3 +73,4 @@ import Testing
         #expect(m.state("whisper:turbo") == .missing)
     }
 }
+

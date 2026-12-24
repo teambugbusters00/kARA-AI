@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 @Suite struct ApplicationNamesTests {
     /// A locale this Mac does not use, so the name is only in another language.
@@ -43,7 +43,7 @@ import Testing
     @Test func exactLocalizedNameResolvesOnlyOneBundle() throws {
         let dir = tempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
-        let name = "Δ42 Tools"
+        let name = "Î”42 Tools"
         let first = try writeApp(in: dir, localized: name)
         let id = try #require(Bundle(url: first)?.bundleIdentifier)
         func resolve(_ query: String) -> OpenTarget? {
@@ -99,9 +99,9 @@ import Testing
     @Test func privateModeOpensTheSharedAppByItsLocalizedOrBundleName() throws {
         let dir = tempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
-        let shared = try writeApp(in: dir, file: "SharedApp", id: "example.sharedapp", localized: "Partagé")
+        let shared = try writeApp(in: dir, file: "SharedApp", id: "example.sharedapp", localized: "PartagÃ©")
         for target in ["SharedApp", "example.sharedapp"] {
-            for query in ["Partagé", "example.sharedapp", "SharedApp"] {
+            for query in ["PartagÃ©", "example.sharedapp", "SharedApp"] {
                 let (ex, opened) = executor(target: target, dir: dir, mode: .background)
                 let out = ex.open(query)
                 #expect(out.ok, "target \(target), open \(query): \(out.error ?? "")")
@@ -142,12 +142,12 @@ import Testing
     @Test func openingByLocalizedNameNeverChangesTheSharedApp() throws {
         let dir = tempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
-        let shared = try writeApp(in: dir, file: "SharedApp", id: "example.sharedapp", localized: "Partagé")
+        let shared = try writeApp(in: dir, file: "SharedApp", id: "example.sharedapp", localized: "PartagÃ©")
         let other = try writeApp(in: dir, file: "Other", id: "example.other", localized: "Autre")
         for mode in [InputMode.dryRun, .background, .drive] {
             for target in ["SharedApp", "example.sharedapp"] {
                 let (ex, opened) = executor(target: target, dir: dir, mode: mode)
-                #expect(ex.open("Partagé").ok)
+                #expect(ex.open("PartagÃ©").ok)
                 #expect(ex.open("Autre").error == "off_target_app")
                 #expect(ex.targetApp == target)
                 #expect(opened().map(path) == (mode == .dryRun ? [] : [real(shared)]))
@@ -163,3 +163,4 @@ import Testing
         }
     }
 }
+

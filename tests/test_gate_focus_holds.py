@@ -1,4 +1,4 @@
-"""Second review of the name floor (on #73 at 21d6dbe), each
+﻿"""Second review of the name floor (on #73 at 21d6dbe), each
 replayed with the fake planner and, where it matters, a decider that fails
 so the offline check answers. No real model is called.
 
@@ -19,12 +19,12 @@ import json
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.decide.local import risky
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.decide.local import risky
+from kARA AI.elements import parse_table
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 from test_elements import client, payload
@@ -65,7 +65,7 @@ async def replay(
     `fail_after_refusal`, every line after a refused confirmation comes back
     ok=false. Returns (lines run, confirmations,
     planner); every confirmation is refused."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
     if decider_fails:
 
         async def broken(self, questions, **kw):
@@ -76,7 +76,7 @@ async def replay(
         original = FakeDecider.decide
         monkeypatch.setattr(FakeDecider, "decide", broken)
     planner = FakeProvider(script=[script])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     state = dict(held=[], frontmost_app="FixtureApp", pointer=dict(x=1, y=1))
     as_brain_host(monkeypatch, platform)
@@ -247,24 +247,24 @@ def test_a_refused_release_keeps_the_button_down_if_the_move_back_fails(monkeypa
 
 
 # ----------------------------------------------- false positives
-DIALOG = "Delete “Report 12”? This cannot be undone."
+DIALOG = "Delete â€œReport 12â€? This cannot be undone."
 
 
 @pytest.mark.parametrize(
     "name",
     [
-        "Don’t Save",
+        "Donâ€™t Save",
         "Don't Save",
         "Fermer",
-        "Schließen",
+        "SchlieÃŸen",
         "Cerrar",
         "Fechar",
-        "Закрыть",
-        "关闭",
-        "閉じる",
-        "닫기",
-        "إغلاق",
-        "बंद करें",
+        "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ",
+        "å…³é—­",
+        "é–‰ã˜ã‚‹",
+        "ë‹«ê¸°",
+        "Ø¥ØºÙ„Ø§Ù‚",
+        "à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚",
         "Cancel",
         "Annuler",
     ],
@@ -279,12 +279,12 @@ def test_back_out_buttons_in_a_delete_dialog_run(name):
     )
 
 
-@pytest.mark.parametrize("text", ["注文履歴", "تحويل الملف", "清空搜索", "암호화", "주문 내역", "مسح البحث"])
+@pytest.mark.parametrize("text", ["æ³¨æ–‡å±¥æ­´", "ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ù…Ù„Ù", "æ¸…ç©ºæœç´¢", "ì•”í˜¸í™”", "ì£¼ë¬¸ ë‚´ì—­", "Ù…Ø³Ø­ Ø§Ù„Ø¨Ø­Ø«"])
 def test_cjk_and_arabic_lookalikes_do_not_match(text):
     assert not risky(text), text
 
 
-@pytest.mark.parametrize("text", ["注文する", "تحويل الأموال", "清空回收站", "암호 입력", "주문하기"])
+@pytest.mark.parametrize("text", ["æ³¨æ–‡ã™ã‚‹", "ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø£Ù…ÙˆØ§Ù„", "æ¸…ç©ºå›žæ”¶ç«™", "ì•”í˜¸ ìž…ë ¥", "ì£¼ë¬¸í•˜ê¸°"])
 def test_their_real_risky_forms_still_match(text):
     assert risky(text), text
 
@@ -307,3 +307,4 @@ def test_the_focus_name_stays_out_of_the_planner_prompt(monkeypatch):
     prompt = "\n".join(m.content for m in planner.calls[0]["messages"] if isinstance(m.content, str))
     assert "Client state (untrusted)" in prompt
     assert "Secret focus name" not in prompt and "Secret dialog text" not in prompt
+

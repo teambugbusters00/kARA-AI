@@ -1,9 +1,9 @@
-import AppKit
+﻿import AppKit
 import AVFoundation
-import FreefallClient
-import FreefallCore
+import kARA AIClient
+import kARA AICore
 
-/// `freefall-client connect`: the full client stack without the menu-bar UI.
+/// `kARA AI-client connect`: the full client stack without the menu-bar UI.
 enum Connect {
     static var session: ClientSession?
     static var overlay: OverlayController?
@@ -126,7 +126,7 @@ enum Connect {
     static func fmt(_ v: Double?) -> String { v.map { String(format: "%.0f", $0) } ?? "-" }
 }
 
-/// `freefall-client doctor`: permissions, displays, keyboard layout. Prompts for nothing.
+/// `kARA AI-client doctor`: permissions, displays, keyboard layout. Prompts for nothing.
 enum Doctor {
     static func run() {
         func line(_ k: String, _ ok: Bool, _ note: String = "") { print("\(ok ? "ok  " : "MISS") \(k)\(note.isEmpty ? "" : "  (\(note))")") }
@@ -143,3 +143,4 @@ enum Doctor {
         print("     keyboard layout: \(KeyboardLayout.shared.currentLayoutID)  'a' -> key \(KeyboardLayout.shared.keyCode(for: "a").map(String.init) ?? "?")")
     }
 }
+

@@ -1,12 +1,12 @@
-import asyncio
+﻿import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 from websockets.exceptions import ConnectionClosedOK
 
-from freefall.config import Config
-from freefall.server.session import Session
+from kARA AI.config import Config
+from kARA AI.server.session import Session
 
 
 def test_closing_a_disconnected_session_releases_resources_without_sending():
@@ -47,3 +47,4 @@ def test_cleanup_finishes_even_when_the_backend_close_fails():
         session.telemetry.close.assert_called_once()
 
     asyncio.run(run())
+

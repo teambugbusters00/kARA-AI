@@ -1,13 +1,13 @@
-//! Draw lines: shapes, ink and the answer card on the client's overlay.
-//! Port of the parser half of `freefall/draw.py` (parse, format_line,
+﻿//! Draw lines: shapes, ink and the answer card on the client's overlay.
+//! Port of the parser half of `kARA AI/draw.py` (parse, format_line,
 //! to_frame, asks_for_secret, strip_links); the draw budget comes with the
 //! session (phase 6).
 
 use std::sync::OnceLock;
 
-use freefall_pycompat::pattern::Flags;
-use freefall_pycompat::re::{PyRe, group};
-use freefall_pycompat::text::{self, is_printable, is_printable_char, is_space, len, lower, repr, strip};
+use kARA AI_pycompat::pattern::Flags;
+use kARA AI_pycompat::re::{PyRe, group};
+use kARA AI_pycompat::text::{self, is_printable, is_printable_char, is_space, len, lower, repr, strip};
 use serde_json::{Map, Value, json};
 
 use crate::commands::{
@@ -247,7 +247,7 @@ fn draw_text(raw: &str, verb: &str) -> Result<String, String> {
     }
     if asks_for_secret(&t) {
         return Err(format!(
-            "{verb} text asks for a password or code: Freefall never asks for one on screen"
+            "{verb} text asks for a password or code: kARA AI never asks for one on screen"
         ));
     }
     Ok(t)
@@ -829,3 +829,4 @@ impl DrawBudget {
         }
     }
 }
+

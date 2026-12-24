@@ -1,4 +1,4 @@
-//! Frames of a portal ScreenCast stream from PipeWire (Linux, `pipewire`
+﻿//! Frames of a portal ScreenCast stream from PipeWire (Linux, `pipewire`
 //! feature). The PipeWire loop runs on its own thread and keeps the newest
 //! frame; capture takes a copy when it needs one.
 //!
@@ -216,7 +216,7 @@ impl PipeWireFrames {
         let (ready_tx, ready_rx) = mpsc::channel();
         let shared = latest.clone();
         std::thread::Builder::new()
-            .name("freefall-pipewire".into())
+            .name("kARA AI-pipewire".into())
             .spawn(move || {
                 let fail = |tx: &mpsc::Sender<Result<(), String>>, e: pw::Error| {
                     let _ = tx.send(Err(format!("pipewire: {e}")));
@@ -263,7 +263,7 @@ impl PipeWireFrames {
                     }
                     Link::Node(node) => Some(node),
                 };
-                let stream = match pw::stream::StreamBox::new(&core, "freefall-capture", props) {
+                let stream = match pw::stream::StreamBox::new(&core, "kARA AI-capture", props) {
                     Ok(s) => s,
                     Err(e) => return fail(&ready_tx, e),
                 };
@@ -519,7 +519,7 @@ mod tests {
         // is ignored, as on a buffer that needs no sync.
         use std::io::Write;
         use std::os::fd::AsRawFd;
-        let path = std::env::temp_dir().join(format!("freefall-dmabuf-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("kARA AI-dmabuf-{}", std::process::id()));
         let mut file = std::fs::File::create(&path).unwrap();
         let bytes: Vec<u8> = (0..=255).cycle().take(8192).collect();
         file.write_all(&bytes).unwrap();
@@ -535,3 +535,4 @@ mod tests {
         let _ = std::fs::remove_file(&path);
     }
 }
+

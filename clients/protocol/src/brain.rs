@@ -1,4 +1,4 @@
-//! The brain's side of the wire: every client-to-brain payload with every
+﻿//! The brain's side of the wire: every client-to-brain payload with every
 //! field of its schema, and the brain-to-client payloads the client crates
 //! do not decode yet. Rust brain phase 1.
 //!
@@ -66,7 +66,7 @@ pub struct SessionCreate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_notes: Option<bool>,
     /// The app that started the brain proves its owner token with a fresh
-    /// nonce and HMAC-SHA256(token, "freefall owner app\n" + nonce); the
+    /// nonce and HMAC-SHA256(token, "kARA AI owner app\n" + nonce); the
     /// token itself never crosses the socket.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner_nonce: Option<String>,
@@ -609,3 +609,4 @@ pub fn encode_brain(kind: &str, id: &str, session: &str, ts: f64, data: &impl Se
     };
     serde_json::to_string(&env).map_err(|e| e.to_string())
 }
+

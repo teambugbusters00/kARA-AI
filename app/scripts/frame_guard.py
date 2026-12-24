@@ -1,4 +1,4 @@
-"""Refuse to continue an E2E run when the brain's newest frame shows more
+﻿"""Refuse to continue an E2E run when the brain's newest frame shows more
 than the target app. Needs PYTHONPATH=src (Pillow).
 
     python app/scripts/frame_guard.py "X Y" "X Y" ...   # element centers (frame px) inside the app
@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brain_ctl import call  # noqa: E402
 
-from freefall.privacy import box_around, check  # noqa: E402
+from kARA AI.privacy import box_around, check  # noqa: E402
 
 
 def main(argv):
@@ -35,3 +35,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

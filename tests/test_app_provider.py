@@ -1,4 +1,4 @@
-"""The app's model choice against the user's config (public #1276): with a
+﻿"""The app's model choice against the user's config (public #1276): with a
 minimal config.toml that names a model for the same local server, that model
 is used, not the app's Local default. A model on another service does not
 replace the app's choice, which decides the company the app names to the
@@ -9,11 +9,11 @@ import asyncio
 import httpx
 import pytest
 
-from freefall.cli import build_parser, cmd_serve
-from freefall.config import load_config
-from freefall.providers import _http
-from freefall.providers.base import Message, ProviderError
-from freefall.providers.openai_compatible import OpenAICompatibleProvider
+from kARA AI.cli import build_parser, cmd_serve
+from kARA AI.config import load_config
+from kARA AI.providers import _http
+from kARA AI.providers.base import Message, ProviderError
+from kARA AI.providers.openai_compatible import OpenAICompatibleProvider
 
 APP_DEFAULT = "ollama:qwen2.5vl:7b"  # the app's Local default (BrainLaunch.swift)
 MINIMAL = '[keys]\nollama = "OLLAMA_API_KEY"\n'
@@ -21,7 +21,7 @@ MINIMAL = '[keys]\nollama = "OLLAMA_API_KEY"\n'
 
 @pytest.fixture(autouse=True)
 def _no_provider_env(monkeypatch):
-    monkeypatch.delenv("FREEFALL_PROVIDER", raising=False)
+    monkeypatch.delenv("kARA AI_PROVIDER", raising=False)
 
 
 def config_file(tmp_path, text):
@@ -48,7 +48,7 @@ def test_a_config_without_a_provider_uses_the_app_choice(tmp_path):
 
 
 def test_the_environment_counts_as_the_users_choice(tmp_path, monkeypatch):
-    monkeypatch.setenv("FREEFALL_PROVIDER", "ollama:llava:13b")
+    monkeypatch.setenv("kARA AI_PROVIDER", "ollama:llava:13b")
     cfg = load_config(config_file(tmp_path, MINIMAL), app_provider=APP_DEFAULT)
     assert cfg.provider == "ollama:llava:13b"
 
@@ -76,7 +76,7 @@ def test_serve_prints_which_model_it_uses(tmp_path, monkeypatch, capsys):
     async def fake_serve(host, port, cfg, *a, **kw):
         print(f"serving {cfg.provider}")
 
-    monkeypatch.setattr("freefall.server.serve", fake_serve)
+    monkeypatch.setattr("kARA AI.server.serve", fake_serve)
     args = build_parser().parse_args(["serve", "--config", str(path), "--app-provider", APP_DEFAULT])
     assert args.func(args) in (None, 0)
     out = capsys.readouterr().out
@@ -149,3 +149,4 @@ def test_the_config_wins_only_on_the_same_company(tmp_path, app, config, wins):
     cfg = load_config(config_file(tmp_path, f'provider = "{config}"\n'), app_provider=app)
     assert cfg.provider == (config if wins else app)
     assert ("on another service" in cfg.provider_note) is not wins
+

@@ -1,5 +1,5 @@
-import AppKit
-import FreefallCore
+﻿import AppKit
+import kARA AICore
 import SwiftUI
 
 /// Every drawing on screen (docs/draw.md). Main thread only.
@@ -199,7 +199,7 @@ enum DrawHitTest {
 
 /// One transparent, click-through panel per display for the drawings: above
 /// normal and full-screen windows (one level under the companion), on every
-/// Space, never key or main, never activating Freefall. It takes mouse
+/// Space, never key or main, never activating kARA AI. It takes mouse
 /// events only while the pointer is on a drawing.
 final class DrawPanel: NSPanel {
     let display: DisplayGeometry
@@ -250,11 +250,11 @@ public final class DrawOverlayController {
     var windowOrigins: [UInt32: CGPoint] = [:]
     var elementFrames: [String: CGRect] = [:]
     var tracking = false
-    let trackQueue = DispatchQueue(label: "freefall.draw.track")
+    let trackQueue = DispatchQueue(label: "kARA AI.draw.track")
 
     /// Frames sent to the model include the drawings (default on).
     public private(set) var visibleToModel = true
-    public static let windowsChanged = Notification.Name("FreefallDrawWindowsChanged")
+    public static let windowsChanged = Notification.Name("kARA AIDrawWindowsChanged")
 
     public init(store: DrawingStore = DrawingStore()) { self.store = store }
 
@@ -511,3 +511,4 @@ public enum SecureFields {
         return fields.contains { $0.intersects(r) }
     }
 }
+

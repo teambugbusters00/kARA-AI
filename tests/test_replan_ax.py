@@ -1,12 +1,12 @@
-"""Refresh locally without more uploads: when the screen changes during a
+﻿"""Refresh locally without more uploads: when the screen changes during a
 turn, the brain reads the accessibility table the client sends for that
 frame and asks a model about a stale plan only when the table changed."""
 
 import asyncio
 
-from freefall.decide.fake import FakeDecider
-from freefall.elements import ElementStore
-from freefall.types import Frame
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import ElementStore
+from kARA AI.types import Frame
 from test_brain import DISPLAY, make
 
 W, H = 1280, 831
@@ -189,3 +189,4 @@ def test_a_dialog_that_opens_is_still_asked_about_with_its_frame():
     asked = [c for c in decider.calls if "needs_replan" in c["questions"]]
     assert asked and all(c["images"] == 1 for c in asked)
     assert brain.replans_skipped == 0
+

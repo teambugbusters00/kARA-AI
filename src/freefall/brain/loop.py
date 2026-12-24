@@ -1,4 +1,4 @@
-"""The planner loop.
+﻿"""The planner loop.
 
 Per turn: take the newest frame, build context, stream the model, parse each
 complete line and push it onto a dispatch queue while the model keeps
@@ -259,7 +259,7 @@ class BrainConfig:
     # The model sees its own drawings in the screenshots (the client lets
     # the drawing layer into capture). The prompt says which marks are its own.
     draw_visible: bool = False
-    # The Freefall app client runs the lines: it can `open "Name"` (prompt.py).
+    # The kARA AI app client runs the lines: it can `open "Name"` (prompt.py).
     app_client: bool = False
     # Background mode: input goes to one app's pid, so global shortcuts
     # (Spotlight, Start, the app switcher) never reach the system. They are
@@ -385,8 +385,8 @@ SEND_TASK = re.compile(
     r"respond|responds|responding|answer|answers|answering|write back|write to \w+|"
     r"e-?mail|mail|dm|chat|post|tweet|text(?! (?:field|box|area|input|editor|file|into|in)\b)|texting|ping|notify|let \w+ know|tell (?!me\b|us\b)\w+|ask (?!me\b|us\b)\w+|"
     r"whatsapp|imessage|slack|telegram|"
-    r"envoyer|envoie|envoies|envoyez|envoi|réponds|répondre|écris|écrire|dis|dites|"
-    r"enviar|envía|envia|manda|mandar|mensaje|responde|responder|escribe|escribir|dile|"
+    r"envoyer|envoie|envoies|envoyez|envoi|rÃ©ponds|rÃ©pondre|Ã©cris|Ã©crire|dis|dites|"
+    r"enviar|envÃ­a|envia|manda|mandar|mensaje|responde|responder|escribe|escribir|dile|"
     r"senden|schick|schicke|schreib|schreibe|antworte|nachricht)\b",
     re.IGNORECASE,
 )
@@ -411,8 +411,8 @@ COMPOSER_NAME = re.compile(
 SHOW_TASK = re.compile(
     r"(?:\b(?:show (?:me|us)|where|circle|highlight|point out|point (?:to|at)|draw|drawing|underline|annotate|"
     r"diagram|locate|outline"
-    r"|où|montre[zr]?|montre-moi|entoure[zr]?|encercle[zr]?|surligne[zr]?|souligne[zr]?|indique-moi|pointe[zr]?"
-    r"|d[oó]nde|mu[eé]strame|ens[eé][nñ]ame|se[nñ]ala|rodea|resalta|subraya|ind[ií]came"
+    r"|oÃ¹|montre[zr]?|montre-moi|entoure[zr]?|encercle[zr]?|surligne[zr]?|souligne[zr]?|indique-moi|pointe[zr]?"
+    r"|d[oÃ³]nde|mu[eÃ©]strame|ens[eÃ©][nÃ±]ame|se[nÃ±]ala|rodea|resalta|subraya|ind[iÃ­]came"
     r"|wo|zeig(?:e)?(?: mir)?|umkreise|hebe|unterstreiche)\b"
     r"|^\W*(?:(?:please|pls|can you|could you)\b\W*)*box\b|\bbox (?:the|it|this|that|them|around|each|every|all)\b)",
     re.IGNORECASE,
@@ -420,22 +420,22 @@ SHOW_TASK = re.compile(
 # "find" and "which" (and their French, Spanish and German words): a show task
 # when no action verb follows them.
 FIND_TASK = re.compile(
-    r"\b(?:find|which|trouve[zr]?|quel(?:le)?s?|encuentra|cu[aá]l(?:es)?|finde|welche[rsnm]?)\b",
+    r"\b(?:find|which|trouve[zr]?|quel(?:le)?s?|encuentra|cu[aÃ¡]l(?:es)?|finde|welche[rsnm]?)\b",
     re.IGNORECASE,
 )
 ACTION_AFTER = re.compile(
     r"\b(?:press|click|tap|open|select|delete|remove|close|skip|play|download|install|send|submit|type|enter|"
     r"fill|turn|enable|disable|toggle|buy|add|run|launch|start|stop|save|copy|paste|accept|dismiss|change|"
     r"set|use|clique[zr]?|appuie[zr]?|ouvre[zr]?|ferme[zr]?|supprime[zr]?|lance[zr]?|envoie[zr]?|"
-    r"pulsa|presiona|haz|abre|cierra|borra|elimina|env[ií]a|klicke?|dr[uü]cke?|[oö]ffne|schlie(?:ß|ss)e|"
-    r"l[oö]sche|sende|starte)\b",
+    r"pulsa|presiona|haz|abre|cierra|borra|elimina|env[iÃ­]a|klicke?|dr[uÃ¼]cke?|[oÃ¶]ffne|schlie(?:ÃŸ|ss)e|"
+    r"l[oÃ¶]sche|sende|starte)\b",
     re.IGNORECASE,
 )
 # "mark the Save button" asks for a mark on screen; "mark all as read", "mark
-# it done", "marca como leído" are actions.
+# it done", "marca como leÃ­do" are actions.
 MARK_TASK = re.compile(r"\b(?:mark|marca|markiere)\b", re.IGNORECASE)
 MARK_ACTION = re.compile(
-    r"\b(?:mark|marca|markiere)\b.*\b(?:as|read|unread|done|complete|spam|como|le[ií]do|als|gelesen)\b",
+    r"\b(?:mark|marca|markiere)\b.*\b(?:as|read|unread|done|complete|spam|como|le[iÃ­]do|als|gelesen)\b",
     re.IGNORECASE,
 )
 
@@ -1856,7 +1856,7 @@ class Brain:
             timing.extra["error"] = "no_pointer"
             self.confirmed.append(f"{cmd.raw} (error: no pointer lane)")
             self.feedback.append(
-                "point is unavailable here: it needs FREEFALL_POINTER and a client with a target app. "
+                "point is unavailable here: it needs kARA AI_POINTER and a client with a target app. "
                 "Use click/move/scroll lines instead."
             )
             self._finish_timing(timing)
@@ -3223,3 +3223,4 @@ def timing_table(timings: list[ActionTiming]) -> str:
         cmd = pad(truncate(t.command, 34), 34)
         rows.append(pad(f"{t.turn}.{t.index}", 5) + "  " + cmd + cells)
     return "\n".join(rows)
+

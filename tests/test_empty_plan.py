@@ -1,12 +1,12 @@
-"""A stream can have valid events and still give the planner no text (#832)."""
+﻿"""A stream can have valid events and still give the planner no text (#832)."""
 
 import asyncio
 
 import httpx
 import pytest
 
-from freefall.providers import _http
-from freefall.providers.openai_compatible import OpenAICompatibleProvider
+from kARA AI.providers import _http
+from kARA AI.providers.openai_compatible import OpenAICompatibleProvider
 from test_brain import make
 
 ROLE = 'data: {"choices":[{"delta":{"role":"assistant"}}]}\n\n'
@@ -56,3 +56,4 @@ def test_stopping_before_the_first_token_is_not_a_model_failure(monkeypatch):
     result = plan(monkeypatch, END, stop=True)
     assert result.status == "stopped" and result.summary == "user stop"
     assert not result.failed_model
+

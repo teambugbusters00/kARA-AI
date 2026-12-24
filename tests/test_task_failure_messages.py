@@ -1,4 +1,4 @@
-"""A planned task that ends without `done` says why, in the overlay, in
+﻿"""A planned task that ends without `done` says why, in the overlay, in
 History and in brain.log (#96)."""
 
 import asyncio
@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.server.session import Session, failure_message
+from kARA AI.brain import RunResult
+from kARA AI.config import Config
+from kARA AI.server.session import Session, failure_message
 
 
 def finish(result=None, raises=None, monkeypatch=None):
@@ -140,3 +140,4 @@ def test_timeout_is_logged(capsys):
     errors, notes, _ = finish(raises=TimeoutError())
     assert errors == [{"code": "timeout", "message": "Task exceeded its time limit"}]
     assert "timeout: Task exceeded its time limit" in capsys.readouterr().err
+

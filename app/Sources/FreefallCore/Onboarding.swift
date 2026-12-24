@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// The first-run flow as a pure state machine, so its gates are tested.
 ///
@@ -127,7 +127,7 @@ public struct OnboardingFlow: Equatable, Sendable {
 
     /// The first look on the agent page: an instant command ("scroll down")
     /// in a dry run, before the disclosure and before any permission, so a new
-    /// user sees Freefall work first. It is the one session allowed before the
+    /// user sees kARA AI work first. It is the one session allowed before the
     /// consent because nothing can leave the Mac: the app starts its own brain
     /// on this Mac with the Demo model and no keys, the session captures
     /// nothing (blank frames, no microphone, no input tap) and the instant
@@ -235,3 +235,4 @@ public enum PermissionFocus: Equatable, Sendable {
         return granted.indices.map { i in granted[i] ? .done : (i == first ? .current : .waiting) }
     }
 }
+

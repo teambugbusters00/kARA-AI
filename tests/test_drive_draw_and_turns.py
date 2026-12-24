@@ -1,4 +1,4 @@
-"""Drive mode: the planner knows it can draw with the mouse, and gets 10 turns.
+﻿"""Drive mode: the planner knows it can draw with the mouse, and gets 10 turns.
 
 Gemini Flash Lite answered "I can't draw" to a Drive task that asked for a
 drawing: nothing in the prompt said a drag draws. And 4 of 14 real Drive runs
@@ -11,12 +11,12 @@ import json
 
 import pytest
 
-from freefall.brain.prompt import DRAW_IN_APP, DRAW_SECTION, system_prompt
-from freefall.cli import _config_from_args, build_parser
-from freefall.config import DEFAULT_MAX_TURNS, DRIVE_MAX_TURNS, Config, ConfigError, load_config
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.brain.prompt import DRAW_IN_APP, DRAW_SECTION, system_prompt
+from kARA AI.cli import _config_from_args, build_parser
+from kARA AI.config import DEFAULT_MAX_TURNS, DRIVE_MAX_TURNS, Config, ConfigError, load_config
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 from test_brain import _clicks, _live, _screen_moves_after_each_action
 
 # ---------------------------------------------------------------- the prompt
@@ -85,7 +85,7 @@ def test_max_turns_from_the_config_file_env_and_cli_still_apply(tmp_path, monkey
     toml = tmp_path / "t.toml"
     toml.write_text("max_turns = 4\n", encoding="utf-8")
     assert load_config(toml).turns_for("drive") == 4
-    monkeypatch.setenv("FREEFALL_MAX_TURNS", "8")
+    monkeypatch.setenv("kARA AI_MAX_TURNS", "8")
     assert load_config(toml).turns_for("drive") == 8
     args = build_parser().parse_args(["run", "--config", str(toml), "--max-turns", "3", "--text", "x"])
     assert _config_from_args(args).turns_for("drive") == 3
@@ -196,3 +196,4 @@ def test_the_apps_esc_twice_stops_a_drive_task_with_the_default_turns():
 
     stopped, clicks = asyncio.run(run())
     assert stopped and clicks < DRIVE_MAX_TURNS
+

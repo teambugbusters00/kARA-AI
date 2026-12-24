@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 @Suite struct PlanningTakeoverTests {
     @MainActor @Test func stopPendingPlanningBeforeTheFirstCommand() {
@@ -31,7 +31,7 @@ import Testing
         tap.onDecision = { d, _ in s.userInput(d) }
         s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Thinking"]))
         #expect(s.acceptsTakeover)
-        #expect(tap.handle(ObservedInput(kind: .keyDown, userData: Freefall.eventTag, time: 0)) == .ignore)
+        #expect(tap.handle(ObservedInput(kind: .keyDown, userData: kARA AI.eventTag, time: 0)) == .ignore)
         for i in 0..<8 {
             tap.handle(ObservedInput(kind: .mouseMove, time: 0.01 * Double(i), x: 12 * Double(i), y: 0))
         }
@@ -61,3 +61,4 @@ import Testing
         }
     }
 }
+

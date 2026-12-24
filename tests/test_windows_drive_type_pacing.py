@@ -1,4 +1,4 @@
-"""Windows Drive typing keeps its 15 ms pause at every length; the brain
+﻿"""Windows Drive typing keeps its 15 ms pause at every length; the brain
 refuses a Windows Drive `type` line over 1,000 characters up front and tells
 the model to split it (public #939, #1129). Unit tests only: no Windows
 machine and no real-app run."""
@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from freefall.commands import MAX_TYPE_CHARS, Command, parse_line
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server.dispatch import WINDOWS_DRIVE_TYPE_CHARS, type_too_long
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.commands import MAX_TYPE_CHARS, Command, parse_line
+from kARA AI.config import Config
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.dispatch import WINDOWS_DRIVE_TYPE_CHARS, type_too_long
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 
 from brain_host import as_brain_host
 
@@ -61,7 +61,7 @@ def test_only_windows_drive_type_lines_are_capped():
 
 
 def test_the_brain_platform_default_counts(monkeypatch):
-    from freefall import platforms
+    from kARA AI import platforms
 
     monkeypatch.setattr(platforms, "local_platform", lambda: "windows")
     assert type_too_long(_type(1_001), "drive", None) is not None
@@ -167,3 +167,4 @@ def test_live_and_mcp_act_refuse_the_line_before_it_gets_a_command_id(monkeypatc
     sent, confirmed, ids = asyncio.run(go())
     assert sent == [] and ids == 0
     assert confirmed == ["type (1001 characters) (refused: too long for Windows Drive)"]
+

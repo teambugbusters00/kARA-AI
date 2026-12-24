@@ -1,4 +1,4 @@
-"""Use the configured language for each utterance, including on a warm model."""
+﻿"""Use the configured language for each utterance, including on a warm model."""
 
 import asyncio
 import sys
@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from freefall.audio import local_speech
-from freefall.audio.stt import make_stt
-from freefall.config import Config
+from kARA AI.audio import local_speech
+from kARA AI.audio.stt import make_stt
+from kARA AI.config import Config
 
 CANARY = "canary:180m-flash"
 PCM = bytes(6400)
@@ -27,7 +27,7 @@ def runtime(monkeypatch):
     monkeypatch.setitem(sys.modules, "onnxruntime", MagicMock())
     monkeypatch.setattr(local_speech, "_model", None)
     monkeypatch.setattr(local_speech, "problem", lambda _: None)
-    monkeypatch.setenv("FREEFALL_SPEECH_LANGUAGE", "en")
+    monkeypatch.setenv("kARA AI_SPEECH_LANGUAGE", "en")
     return asr
 
 
@@ -57,3 +57,4 @@ def test_preloaded_model_does_not_keep_another_requests_language(runtime):
 def test_auto_detecting_models_keep_their_own_language_detection(runtime, spec):
     recognize(spec, "fr")
     assert "language" not in runtime.load_model.return_value.recognize.call_args.kwargs
+

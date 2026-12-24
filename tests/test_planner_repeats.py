@@ -1,13 +1,13 @@
-"""Repeat detection also applies to failed completion checks and app sessions (#95)."""
+﻿"""Repeat detection also applies to failed completion checks and app sessions (#95)."""
 
 import asyncio
 
 import pytest
 
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import Session
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
 from test_brain import _clicks, _live, _screen_moves_after_each_action
 
 
@@ -135,3 +135,4 @@ def test_app_skips_just_the_repeated_line_and_finishes_the_check(rest):
             await s.close()
 
     asyncio.run(run())
+

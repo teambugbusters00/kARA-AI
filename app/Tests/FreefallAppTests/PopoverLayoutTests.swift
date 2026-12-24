@@ -1,7 +1,7 @@
-import AppKit
+﻿import AppKit
 import SwiftUI
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// Public #854, #1007: the real SwiftUI command box, laid out off screen with
 /// the height limit of a 1920x1080 display (CommandBox.maxHeight). It has its
@@ -11,7 +11,7 @@ import Testing
 @MainActor
 @Test func commandBoxGrowsToFitThenScrollsWithinTheScreenAndShrinks() async throws {
     _ = NSApplication.shared
-    let suite = "ai.freefall.popover-layout-tests"
+    let suite = "ai.kARA AI.popover-layout-tests"
     let store = try #require(UserDefaults(suiteName: suite))
     store.removePersistentDomain(forName: suite)
     defer { store.removePersistentDomain(forName: suite) }
@@ -67,3 +67,4 @@ import Testing
     state.tasks = []
     #expect(try await settle(overflow: false) == idle)
 }
+

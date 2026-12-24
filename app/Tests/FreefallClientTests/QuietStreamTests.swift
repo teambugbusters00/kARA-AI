@@ -1,8 +1,8 @@
-import CoreVideo
+﻿import CoreVideo
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Public #1307: on a quiet 1x external display ScreenCaptureKit sent no
 /// callbacks for 8.9 s, and the heartbeat ran only inside a callback. A
@@ -99,3 +99,4 @@ import Testing
         #expect(fbox.asked == 1 && fbox.frames.isEmpty && !f.snapshotPending)
     }
 }
+

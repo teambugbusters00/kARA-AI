@@ -1,4 +1,4 @@
-"""SafetyGate when the decider answers with nothing usable.
+﻿"""SafetyGate when the decider answers with nothing usable.
 
 Ported from public #245 (by 751836594): an empty answer list raised
 IndexError, a missing or non-finite score was read as no risk, and NaN was
@@ -22,10 +22,10 @@ import asyncio
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.base import Answer
-from freefall.decide.fake import FakeDecider
-from freefall.safety.gate import SafetyGate, normalized_score
+from kARA AI.commands import parse_line
+from kARA AI.decide.base import Answer
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.safety.gate import SafetyGate, normalized_score
 from brain_host import as_brain_host
 
 
@@ -163,3 +163,4 @@ def test_text_only_decider_can_raise_risk_over_the_offline_check():
     gate = SafetyGate(_TextOnlyDecider([risk(4)]), platform="macos")
     v = asyncio.run(gate.check(parse_line("click 500 300"), None, "Task: open the weather app"))
     assert v.action == "confirm" and v.backend == "stub"
+

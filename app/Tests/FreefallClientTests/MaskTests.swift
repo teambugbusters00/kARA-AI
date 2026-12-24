@@ -1,9 +1,9 @@
-import CoreImage
+﻿import CoreImage
 import Foundation
 import ImageIO
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// emit()'s target-app masking (ScreenCapturer.maskedJPEG) on synthetic
 /// captures: whatever ScreenCaptureKit hands over around the window (its drop
@@ -133,3 +133,4 @@ import Testing
         #expect(Self.litOutside(Self.luma(d.jpeg), box: guardBox, slack: 4).lit < 50)
     }
 }
+

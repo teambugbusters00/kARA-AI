@@ -1,8 +1,8 @@
-import AppKit
+﻿import AppKit
 import AVFoundation
 import Combine
-import FreefallClient
-import FreefallCore
+import kARA AIClient
+import kARA AICore
 import Security
 
 /// One executed line and its six clocks (ms), for the popover and History.
@@ -174,7 +174,7 @@ final class AppState: ObservableObject {
     var pickingFirstModel = false
     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
     /// Ask before sending, deleting, paying or entering credentials (default
-    /// on). Off: Freefall asks only before quitting an app or closing a window
+    /// on). Off: kARA AI asks only before quitting an app or closing a window
     /// or tab. Sent to the brain in session.create.
     @Published var confirmRisky: Bool { didSet { defaults.set(confirmRisky, forKey: "confirmRisky"); captureChanged(oldValue != confirmRisky) } }
     @Published var countdown: Int {
@@ -191,7 +191,7 @@ final class AppState: ObservableObject {
     @Published var showBuddy: Bool { didSet { defaults.set(showBuddy, forKey: "showBuddy"); overlay.model.visible = showBuddy } }
     @Published var followCursor: Bool { didSet { defaults.set(followCursor, forKey: "followCursor"); overlay.model.followPointer = followCursor } }
     @Published var speed: Double { didSet { defaults.set(speed, forKey: "speed") } }
-    @Published var letModelSeeFreefall: Bool { didSet { defaults.set(letModelSeeFreefall, forKey: "seeFreefall") } }
+    @Published var letModelSeekARA AI: Bool { didSet { defaults.set(letModelSeekARA AI, forKey: "seekARA AI") } }
     /// Settings > Privacy: black out password manager windows in every frame (on by default).
     @Published var hidePasswordManagers: Bool {
         didSet {
@@ -220,7 +220,7 @@ final class AppState: ObservableObject {
     /// mode, only `privateApp`'s windows.
     @Published var captureMode: CaptureMode { didSet { defaults.set(captureMode.rawValue, forKey: "captureMode"); captureChanged(oldValue != captureMode) } }
     @Published var privateApp: String { didSet { defaults.set(privateApp, forKey: "privateApp"); captureChanged(oldValue != privateApp && captureMode == .app) } }
-    /// The companies the user accepted in the disclosure (what Freefall
+    /// The companies the user accepted in the disclosure (what kARA AI
     /// sends, and to whom). Stored as a set, so turning Live on or switching
     /// the model to a company not in it asks again before any frame or audio
     /// goes there.
@@ -243,13 +243,13 @@ final class AppState: ObservableObject {
     @Published var autoStartBrain: Bool { didSet { defaults.set(autoStartBrain, forKey: "autoStartBrain") } }
     /// Settings > Startup: check GitHub for a signed newer release once a day.
     /// Off by default: until it is on, or the user clicks "Check for Updates...",
-    /// Freefall makes no update request. It only tells; it never downloads by itself.
+    /// kARA AI makes no update request. It only tells; it never downloads by itself.
     @Published var updateDaily: Bool { didSet { defaults.set(updateDaily, forKey: "updateDailyCheck") } }
     /// Set by the update controller: one line in the popover when the daily check found a release.
     @Published var updateNote: String?
     /// Told after each brain start (updates: two failures in a row offer the previous version).
     var brainHealth: (Bool) -> Void = { _ in }
-    /// The popover's "Download…" on the update note (set by the app delegate).
+    /// The popover's "Downloadâ€¦" on the update note (set by the app delegate).
     var openUpdate: () -> Void = {}
     /// "Voice stays on this Mac": speech-to-text on a local Whisper server (README: Voice that stays on your Mac).
     @Published var voiceLocal: Bool { didSet { defaults.set(voiceLocal, forKey: "voiceLocal") } }
@@ -286,7 +286,7 @@ final class AppState: ObservableObject {
     /// "Play a test reply" (onboarding and Settings > Voice): one fixed line in
     /// the picked voice. No microphone, no brain. The cloud voice sends only
     /// this line to OpenAI, and only with its key saved; otherwise it plays on this Mac.
-    static let testReplyText = "Hi, I'm Freefall. Hold the talk keys and tell me what to do."
+    static let testReplyText = "Hi, I'm kARA AI. Hold the talk keys and tell me what to do."
     var testVoice: SpeechEngine?
 
     func playTestReply(_ text: String = AppState.testReplyText) {
@@ -319,9 +319,9 @@ final class AppState: ObservableObject {
     @Published var openShortcutNote: String?
     /// The open shortcut, only when it works on this Mac.
     var workingOpenShortcut: Shortcut? { openShortcutNote == nil ? companion.open : nil }
-    /// Set on the launch where a saved ⌃Space was changed to ⌃⇧Space.
+    /// Set on the launch where a saved âŒƒSpace was changed to âŒƒâ‡§Space.
     @Published var talkMovedNote: String?
-    /// The latest answer Freefall gave in words (Copy / Insert).
+    /// The latest answer kARA AI gave in words (Copy / Insert).
     @Published var answer: String?
     @Published var answerNote: String?
     /// The card holds what went wrong (an error, a lost connection), not an
@@ -418,7 +418,7 @@ final class AppState: ObservableObject {
             DispatchQueue.main.async { self.connect() }  // connect() still waits for the disclosure
         }
     }
-    /// Writes what the app found for `freefall-client doctor`; replaced in tests so no file is written.
+    /// Writes what the app found for `kARA AI-client doctor`; replaced in tests so no file is written.
     var recordReadiness: (InputReadiness.Status) -> Void = { InputReadiness.write($0) }
     /// `--self-test` sessions: no screen capture (plain gray frames instead),
     /// no input tap, no Drop flight and no voice, so its dry run asks for no
@@ -457,8 +457,8 @@ final class AppState: ObservableObject {
         self.microphones = microphones
         self.mic = mic
         let d = store
-        // Not ⌃Space on a Mac where macOS switches the input source on it: the
-        // default, and a saved ⌃Space once (the popover says so). Sample and
+        // Not âŒƒSpace on a Mac where macOS switches the input source on it: the
+        // default, and a saved âŒƒSpace once (the popover says so). Sample and
         // self-test settings keep the plain default.
         var talkMoved = false
         if d === UserDefaults.standard {
@@ -470,7 +470,7 @@ final class AppState: ObservableObject {
             companion = CompanionSettings.load(from: d)
         }
         mode = InputMode(rawValue: d.string(forKey: "mode") ?? "") ?? .background
-        brainURL = d.string(forKey: "brainURL") ?? Freefall.defaultBrainURL
+        brainURL = d.string(forKey: "brainURL") ?? kARA AI.defaultBrainURL
         if let saved = d.string(forKey: "provider") {
             provider = saved
             model = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel
@@ -505,7 +505,7 @@ final class AppState: ObservableObject {
         showBuddy = d.object(forKey: "showBuddy") as? Bool ?? true
         followCursor = d.object(forKey: "followCursor") as? Bool ?? true
         speed = d.object(forKey: "speed") as? Double ?? 0.5
-        letModelSeeFreefall = d.bool(forKey: "seeFreefall")
+        letModelSeekARA AI = d.bool(forKey: "seekARA AI")
         hidePasswordManagers = d.object(forKey: "hidePasswordManagers") as? Bool ?? true
         drawingOn = d.object(forKey: "drawingOn") as? Bool ?? true
         drawingsVisible = d.object(forKey: "drawingsVisible") as? Bool ?? true
@@ -610,7 +610,7 @@ final class AppState: ObservableObject {
     }
 
     var brainConfigText: String? {
-        let config = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/freefall/config.toml")
+        let config = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/kARA AI/config.toml")
         return try? String(contentsOf: config, encoding: .utf8)
     }
 
@@ -643,7 +643,7 @@ final class AppState: ObservableObject {
                              active: menuBarActivity.isActive, voiceLocal: voiceStaysLocal)
     }
 
-    /// Apps Private mode can share: running apps with a Dock icon, not Freefall.
+    /// Apps Private mode can share: running apps with a Dock icon, not kARA AI.
     static func shareableApps() -> [String] {
         let own = ProcessInfo.processInfo.processIdentifier
         let names = NSWorkspace.shared.runningApplications
@@ -702,7 +702,7 @@ final class AppState: ObservableObject {
     }
 
     /// Checks this app's own permissions for a request, records what it found
-    /// for `freefall-client doctor`, and returns the problem that stops the request.
+    /// for `kARA AI-client doctor`, and returns the problem that stops the request.
     /// `--self-test` sessions use gray frames and ask for nothing, so nothing stops them.
     func checkReadiness(for input: InputReadiness.Input) -> InputReadiness.Problem? {
         let permissions = currentPermissions()
@@ -720,7 +720,7 @@ final class AppState: ObservableObject {
         return p
     }
 
-    /// Writes the status file `freefall-client doctor` reads (no keys, no text).
+    /// Writes the status file `kARA AI-client doctor` reads (no keys, no text).
     func recordStatus(_ permissions: InputReadiness.Permissions? = nil) {
         let account = BrainLaunch.provider(named: provider).keyAccount
         let key = account.map { keyIsSaved($0) ? "saved" : "missing" } ?? "not-needed"
@@ -774,7 +774,7 @@ final class AppState: ObservableObject {
         if firstLook, !OnboardingFlow.firstLookAllowed(autoStartBrain: autoStartBrain, brainURL: url.absoluteString,
                                                        sessionOpen: false) {
             status = .off
-            failPending("The first look needs Freefall to start its own brain on this Mac (Settings > Brain).")
+            failPending("The first look needs kARA AI to start its own brain on this Mac (Settings > Brain).")
             return
         }
         status = .connecting
@@ -927,9 +927,9 @@ final class AppState: ObservableObject {
         cfg.confirmCountdown = Double(countdown)
         cfg.captureEnabled = disclosureAccepted
         cfg.pointerTolerance = pointerTolerance
-        cfg.capture.includeOwnWindows = letModelSeeFreefall
+        cfg.capture.includeOwnWindows = letModelSeekARA AI
         cfg.capture.hidePasswordManagers = hidePasswordManagers
-        overlay.setVisibleToCapture(letModelSeeFreefall)
+        overlay.setVisibleToCapture(letModelSeekARA AI)
         cfg.drawingsVisible = drawingsVisible
         overlay.drawing.setVisibleToModel(drawingsVisible)
         cfg.speakLive = liveVoice
@@ -1008,7 +1008,7 @@ final class AppState: ObservableObject {
         }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
-            self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) fps" }
+            self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") Â· \(Int((l.fps ?? 1).rounded())) fps" }
             if !l.on && self.live { self.endLive(notify: false) }
         }
         s.events.say = { [weak self] text in
@@ -1032,7 +1032,7 @@ final class AppState: ObservableObject {
             if n.full != n.short { self?.showProblem(n.full) }
         }
         s.events.clock = { [weak self] c in self?.clock(c) }
-        s.events.log = { NSLog("Freefall: %@", $0) }
+        s.events.log = { NSLog("kARA AI: %@", $0) }
     }
 
     /// `replay`: History's "Replay in Dry-run". The title may have been written
@@ -1350,9 +1350,9 @@ final class AppState: ObservableObject {
         overlay.model.set(state: .idle)
     }
 
-    /// Push to talk: hold ⌃Space. In Live mode the mic is already open.
+    /// Push to talk: hold âŒƒSpace. In Live mode the mic is already open.
     func startListening() {
-        session?.stopSpeaking()  // the talk shortcut silences Freefall at once
+        session?.stopSpeaking()  // the talk shortcut silences kARA AI at once
         guard !listening, !live else { return }
         guard disclosureAccepted else { needsDisclosure = true; showDisclosure(); return }
         // A denied microphone records silence: say so instead of showing Listening.
@@ -1587,7 +1587,7 @@ enum HistoryStore {
     /// Off for `--self-test`: its dry run never reads or joins the user's history.
     static var enabled = true
     static var url: URL {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Freefall")
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("kARA AI")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("history.json")
     }
@@ -1635,7 +1635,7 @@ extension TaskRecord {
         let parts = title.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1)
         guard parts.count == 2, ["type", "write"].contains(parts[0].lowercased()) else { return nil }
         var rest = String(parts[1])
-        if let f = rest.first, let l = rest.last, rest.count >= 2, "\"'“‘".contains(f), "\"'”’".contains(l) {
+        if let f = rest.first, let l = rest.last, rest.count >= 2, "\"'â€œâ€˜".contains(f), "\"'â€â€™".contains(l) {
             rest = String(rest.dropFirst().dropLast())
         }
         return rest.isEmpty ? nil : rest
@@ -1652,7 +1652,7 @@ extension TaskRecord {
 final class PermissionsModel: ObservableObject {
     @Published var screen = CGPreflightScreenCaptureAccess()
     @Published var accessibility = AXIsProcessTrusted()
-    // Microphone state lives in MicrophonePermission (FreefallClient/Audio.swift).
+    // Microphone state lives in MicrophonePermission (kARA AIClient/Audio.swift).
     private var timer: Timer?
 
     func poll() {
@@ -1703,3 +1703,4 @@ final class PermissionsModel: ObservableObject {
         if let u = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)") { NSWorkspace.shared.open(u) }
     }
 }
+

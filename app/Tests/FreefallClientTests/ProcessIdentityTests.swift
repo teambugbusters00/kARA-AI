@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 @Suite struct ProcessIdentityTests {
     @Test func ownProcessHasAStableIdentity() {
@@ -22,3 +22,4 @@ import Testing
         #expect(ProcessIdentity.of(-1) == nil)
     }
 }
+

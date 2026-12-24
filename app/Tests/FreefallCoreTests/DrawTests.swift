@@ -1,7 +1,7 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Draw lines, their limits and the overlay geometry (docs/draw.md): the
 /// mirror of tests/test_draw.py's grammar tests, plus the client's own maths.
@@ -273,7 +273,7 @@ import Testing
     }
 }
 
-/// Which of Freefall's windows reach the frames sent to the model.
+/// Which of kARA AI's windows reach the frames sent to the model.
 @Suite struct CaptureOwnWindowTests {
     let draw: [UInt32] = [41, 42], other: UInt32 = 7, popover: UInt32 = 50
 
@@ -281,7 +281,7 @@ import Testing
         let f = OwnWindowFilter.choose(includeOwn: false, drawVisible: true, drawWindows: draw)
         #expect(f == .excludeApp(except: draw))
         #expect(f.shows(41, isOurs: true) && f.shows(42, isOurs: true))
-        #expect(!f.shows(popover, isOurs: true) && f.shows(other, isOurs: false))  // the rest of Freefall stays out
+        #expect(!f.shows(popover, isOurs: true) && f.shows(other, isOurs: false))  // the rest of kARA AI stays out
     }
 
     @Test func hidingThemKeepsThemOutOfEveryFrame() {
@@ -330,3 +330,4 @@ import Testing
         #expect(DrawWords.done(DrawSpec(shape: .answer, text: "long")) == "Answered")
     }
 }
+

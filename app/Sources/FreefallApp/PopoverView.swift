@@ -1,5 +1,5 @@
-import FreefallClient
-import FreefallCore
+﻿import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 /// Menu-bar popover: ask, pick a mode, watch the steps. Width 360.
@@ -145,7 +145,7 @@ struct PopoverView: View {
     var header: some View {
         HStack(spacing: 8) {
             DropMark(size: 16)
-            Text("Freefall").font(T.headline).foregroundStyle(P.ink)
+            Text("kARA AI").font(T.headline).foregroundStyle(P.ink)
             Spacer()
             HStack(spacing: 5) {
                 Circle().fill(statusText.1).frame(width: 6, height: 6)
@@ -174,7 +174,7 @@ struct PopoverView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(state.listening ? "Stop listening" : "Talk")
             .help("Talk: hold \(state.companion.talk.display)")
-            TextField("Ask Freefall to do something", text: $state.draft)
+            TextField("Ask kARA AI to do something", text: $state.draft)
                 .textFieldStyle(.plain)
                 .font(T.body)
                 .foregroundStyle(P.ink)
@@ -197,7 +197,7 @@ struct PopoverView: View {
             Text("to talk from any app").font(T.caption).foregroundStyle(P.ink2)
             Spacer(minLength: 4)
             Text("Instant: \u{201C}scroll down\u{201D}").font(T.caption).foregroundStyle(P.ink3).lineLimit(1)
-                .help("Instant commands need no model: " + Freefall.instantExamples.joined(separator: ", "))
+                .help("Instant commands need no model: " + kARA AI.instantExamples.joined(separator: ", "))
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Talk shortcut: hold \(state.companion.talk.words), from any app")
@@ -224,7 +224,7 @@ struct PopoverView: View {
             Image(systemName: "arrow.down.circle").font(.system(size: 10)).foregroundStyle(P.sky)
             Text(note).font(T.caption).foregroundStyle(P.ink2).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Button("Download…") { state.openUpdate() }.buttonStyle(LinkButton())
+            Button("Downloadâ€¦") { state.openUpdate() }.buttonStyle(LinkButton())
             Button("Later") { state.updateNote = nil }.buttonStyle(LinkButton())
         }
         .accessibilityElement(children: .contain)
@@ -377,3 +377,4 @@ struct PopoverView: View {
         return f.string(from: d)
     }
 }
+

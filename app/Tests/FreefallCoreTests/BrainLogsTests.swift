@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Each brain start used to replace brain.log, including the automatic
 /// restart after the brain stopped, so the error that stopped it was gone.
@@ -58,3 +58,4 @@ import Testing
         #expect(!FileManager.default.fileExists(atPath: BrainLogs.previous(log)[0].path))
     }
 }
+

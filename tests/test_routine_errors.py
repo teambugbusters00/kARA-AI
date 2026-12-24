@@ -1,4 +1,4 @@
-"""A routine set the brain refuses says which routine and why.
+﻿"""A routine set the brain refuses says which routine and why.
 
 The client sends up to 32 named routines with `routines.set`. One malformed
 entry used to refuse the whole set with "invalid named routine", naming no
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from freefall.server.routines import catalog, match
+from kARA AI.server.routines import catalog, match
 
 PLAN = {"request": "search for Jev", "target": "FixtureApp", "steps": [{"action": "plan"}]}
 
@@ -91,3 +91,4 @@ def test_a_request_that_cannot_be_replayed_names_the_field():
     plan = dict(PLAN, request="reset\x00the password")
     message = refusal({"routines": [routine("broken", plan)]})
     assert "routine 1" in message and "request" in message
+

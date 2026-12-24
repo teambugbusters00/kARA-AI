@@ -1,5 +1,5 @@
-"""Public #2629: a look-alike repo copied the README and pointed to a Windows
-download that was not Freefall. The README and the site's install section name
+﻿"""Public #2629: a look-alike repo copied the README and pointed to a Windows
+download that was not kARA AI. The README and the site's install section name
 the only official download sources, say to check SHA256SUMS, and say where to
 report a look-alike."""
 
@@ -23,7 +23,7 @@ def test_the_install_section_names_the_official_downloads(page):
     install = text[text.index("Install") :]
     note = install[: install.index("SHA256SUMS") + 400]
     assert "Security" in note and "only official downloads" in note
-    assert re.search(REPO_URL + r"/releases", note) and "freefall.run" in note
+    assert re.search(REPO_URL + r"/releases", note) and "kARA AI.run" in note
     assert "SHA256SUMS" in note
     # The installer host the page itself prints ({{SITE_URL}}, the Pages site
     # after the export) is named as official, so the note never tells readers
@@ -35,3 +35,4 @@ def test_the_install_section_names_the_official_downloads(page):
     assert re.search(r"look-alike .*" + REPO_URL + r"/issues", note, re.S)
     # Near the top: before the first download link of the section.
     assert install.index("only official downloads") < install.index("/releases/latest/download/")
+

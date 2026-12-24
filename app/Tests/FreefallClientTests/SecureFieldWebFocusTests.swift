@@ -1,10 +1,10 @@
-import ApplicationServices
+﻿import ApplicationServices
 import CoreGraphics
 import Foundation
 import Testing
 
-@testable import FreefallClient
-import FreefallCore
+@testable import kARA AIClient
+import kARA AICore
 
 /// F11 and F12 with stubbed Accessibility: whole-screen focus is asked of the
 /// focused application (with the short timeout set first), and a web page's
@@ -429,7 +429,7 @@ import FreefallCore
         t.role[3] = .value("AXWebArea")
         t.children[3] = .value(0)
         #expect(SecureFieldMask.focusedField(.app(42), t.ops) == .hiddenPage)
-        // Its own hold, which says Freefall cannot see the page, not "click into the app".
+        // Its own hold, which says kARA AI cannot see the page, not "click into the app".
         let (m, _) = mask()
         m.focused = { _ in .hiddenPage }
         #expect(m.verdict(.app(42)) == .hold(.webPageHidden))
@@ -699,3 +699,4 @@ import FreefallCore
         #expect(SecureFieldMask.loadFlipped(from: file).isEmpty)
     }
 }
+

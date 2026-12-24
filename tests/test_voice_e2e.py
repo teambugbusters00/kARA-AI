@@ -1,4 +1,4 @@
-"""Voice end to end through the brain session, the app's own wire.
+﻿"""Voice end to end through the brain session, the app's own wire.
 
 The requests are the `say` WAVs in tests/fixtures/voice (scripts/make_voice_fixtures.py),
 streamed as the app streams the microphone: PCM16 at 24 kHz, then
@@ -17,11 +17,11 @@ from pathlib import Path
 import httpx
 import pytest
 
-from freefall.audio import read_wav
-from freefall.audio.sources import resample
-from freefall.audio.utterance import clean_transcript, heard_speech, is_stop
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
+from kARA AI.audio import read_wav
+from kARA AI.audio.sources import resample
+from kARA AI.audio.utterance import clean_transcript, heard_speech, is_stop
+from kARA AI.config import Config
+from kARA AI.providers.fake import FakeProvider
 
 from brain_host import as_brain_host
 from test_voice_local import offline, whisper  # noqa: F401  (fixtures)
@@ -34,10 +34,10 @@ FIRST = "click 100 50"
 RECORDED = {
     "en_open_type": "Open the notes fixture and type hello.",
     "fr_open_type": "Ouvre les notes et tape bonjour.",
-    "ar_open_type": "افتح الملاحظات وكتب مرحباً",
+    "ar_open_type": "Ø§ÙØªØ­ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª ÙˆÙƒØªØ¨ Ù…Ø±Ø­Ø¨Ø§Ù‹",
     "en_stop": "Stop.",
-    "fr_stop": "Arrête.",
-    "ar_stop": "وقف.",
+    "fr_stop": "ArrÃªte.",
+    "ar_stop": "ÙˆÙ‚Ù.",
     "silence": "[BLANK_AUDIO]",
     "cough": "[gunshot]",
     "en_fast": "Open the Note picture and tie it Hello.",
@@ -67,10 +67,10 @@ def test_silence_is_not_speech_but_a_cough_and_a_word_are():
 
 
 def test_noise_tags_are_not_a_request():
-    for text in ("[BLANK_AUDIO]", " [ Silence ] ", "(coughing)", "[gunshot]", "*cough*", "♪ ♪", "...", "", None):
+    for text in ("[BLANK_AUDIO]", " [ Silence ] ", "(coughing)", "[gunshot]", "*cough*", "â™ª â™ª", "...", "", None):
         assert clean_transcript(text) == "", text
     assert clean_transcript(" Open the notes. [BLANK_AUDIO]") == "Open the notes."
-    assert clean_transcript("افتح الملاحظات") == "افتح الملاحظات"
+    assert clean_transcript("Ø§ÙØªØ­ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª") == "Ø§ÙØªØ­ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª"
 
 
 @pytest.mark.parametrize(
@@ -81,28 +81,28 @@ def test_noise_tags_are_not_a_request():
         "STOP!",
         "Stop, stop.",
         "please stop",
-        "Freefall, stop.",
+        "kARA AI, stop.",
         "stop it",
         "Cancel.",
         "never mind",
-        "Arrête.",
-        "arrête !",
-        "Arrêtez.",
-        "arrête-toi",
+        "ArrÃªte.",
+        "arrÃªte !",
+        "ArrÃªtez.",
+        "arrÃªte-toi",
         "annule",
         "para",
         "Stopp!",
         "pare",
-        "وقف.",
-        "توقف",
-        "توقّف",
-        "قف!",
-        "كفى",
-        "停止。",
-        "やめて",
-        "멈춰",
-        "Стоп!",
-        "रुको",
+        "ÙˆÙ‚Ù.",
+        "ØªÙˆÙ‚Ù",
+        "ØªÙˆÙ‚Ù‘Ù",
+        "Ù‚Ù!",
+        "ÙƒÙÙ‰",
+        "åœæ­¢ã€‚",
+        "ã‚„ã‚ã¦",
+        "ë©ˆì¶°",
+        "Ð¡Ñ‚Ð¾Ð¿!",
+        "à¤°à¥à¤•à¥‹",
     ],
 )
 def test_stop_words(text):
@@ -117,8 +117,8 @@ def test_stop_words(text):
         "type stop",
         "cancel my subscription",
         "para el correo",
-        "arrête la musique",
-        "توقف عن التشغيل الآن واغلق النافذة",
+        "arrÃªte la musique",
+        "ØªÙˆÙ‚Ù Ø¹Ù† Ø§Ù„ØªØ´ØºÙŠÙ„ Ø§Ù„Ø¢Ù† ÙˆØ§ØºÙ„Ù‚ Ø§Ù„Ù†Ø§ÙØ°Ø©",
         "[BLANK_AUDIO]",
         "",
         "Open the notes fixture",
@@ -160,7 +160,7 @@ class Client:
             pass
 
     async def speak(self, name):
-        from freefall.server.session import HEADER
+        from kARA AI.server.session import HEADER
 
         pcm = pcm24(name)
         step = int(24000 * 0.04) * 2
@@ -200,11 +200,11 @@ def wire(cfg, body, monkeypatch):
     from websockets.asyncio.client import connect
     from websockets.asyncio.server import serve
 
-    from freefall.server import Hub
-    from freefall.server.session import HEADER
+    from kARA AI.server import Hub
+    from kARA AI.server.session import HEADER
 
     planner = FakeProvider("scripted", SCRIPT)
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_a, **_k: planner)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_a, **_k: planner)
     buf = io.BytesIO()
     Image.new("RGB", (320, 200), "white").save(buf, "JPEG")
 
@@ -330,7 +330,7 @@ def test_noise_starts_nothing_and_the_session_still_answers(name, offline, whisp
 
 def test_a_very_fast_speaker_does_not_crash_the_session(offline, whisper, monkeypatch):  # noqa: F811
     """Check 5: whisper mishears a 480 wpm request; it is planned like any
-    other request (push to talk is addressed to Freefall) and nothing breaks."""
+    other request (push to talk is addressed to kARA AI) and nothing breaks."""
     as_brain_host(monkeypatch, "macos")
     whisper.text = RECORDED["en_fast"]
 
@@ -349,7 +349,7 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
     the audio goes to OpenAI (doctor, before anything is sent), reports
     voice_local false, and transcribes each request with one call."""
     as_brain_host(monkeypatch, "macos")
-    from freefall.cli import voice_check
+    from kARA AI.cli import voice_check
 
     posts = []
 
@@ -358,7 +358,7 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
         return httpx.Response(200, json={"text": RECORDED["en_open_type"]})
 
     monkeypatch.setattr(
-        "freefall.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        "kARA AI.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
     )
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0000000000000000")
     cfg = Config(provider="fake:scripted", decider="local", stt="openai:gpt-4o-mini-transcribe", stt_language="en")
@@ -377,3 +377,4 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
     wire(cfg, body, monkeypatch)
     assert posts == ["https://api.openai.com/v1/audio/transcriptions"]
     assert offline == []
+

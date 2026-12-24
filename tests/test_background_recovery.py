@@ -1,4 +1,4 @@
-"""Background mode: a refused first step is feedback, not the end of the task.
+﻿"""Background mode: a refused first step is feedback, not the end of the task.
 
 Reported from the public repo: in Background mode (the app's default) the
 planner's habit of opening Spotlight first (`press cmd+space`) came back from
@@ -17,11 +17,11 @@ import asyncio
 
 import pytest
 
-from freefall.brain.prompt import BACKGROUND_HINT, system_prompt
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.server.dispatch import CLIPBOARD_NOTICE, MAX_RECOVERIES, RECOVERY_HINTS, recoverable
-from freefall.server.session import HISTORY_END, HISTORY_START, HISTORY_TTL_S, history_hint
+from kARA AI.brain.prompt import BACKGROUND_HINT, system_prompt
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.dispatch import CLIPBOARD_NOTICE, MAX_RECOVERIES, RECOVERY_HINTS, recoverable
+from kARA AI.server.session import HISTORY_END, HISTORY_START, HISTORY_TTL_S, history_hint
 from brain_host import as_brain_host
 from test_server import ack, client, send, until
 
@@ -30,7 +30,7 @@ from io import BytesIO
 
 from PIL import Image
 
-from freefall.commands import GUIDE_VERBS, MUTATING, Command, grid_to_frame, parse_line
+from kARA AI.commands import GUIDE_VERBS, MUTATING, Command, grid_to_frame, parse_line
 
 
 def planner(monkeypatch, turns, seen):
@@ -42,7 +42,7 @@ def planner(monkeypatch, turns, seen):
             for line in turns[min(len(seen), len(turns)) - 1]:
                 yield line + "\n"
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: Planner())
     monkeypatch.setenv(
         "OPENROUTER_API_KEY", "test-key"
     )  # stand-in planner: no real key, but a task's start checks that one is set (missing_key)
@@ -127,7 +127,7 @@ def test_refusal_gets_a_retry_even_if_early_step_done_would_pass(monkeypatch, fi
     # known refusal, including one after a successful click in the same turn.
     seen, lines = [], []
     planner(monkeypatch, [first, ['open "Safari"', 'done "opened Safari"']], seen)
-    monkeypatch.setattr("freefall.server.session.get_decider", lambda *_: FakeDecider({"step_done": 0.95}))
+    monkeypatch.setattr("kARA AI.server.session.get_decider", lambda *_: FakeDecider({"step_done": 0.95}))
 
     async def request(key, kind, timeout, *, cmds):
         line = cmds[0]["line"]
@@ -352,7 +352,7 @@ def test_copy_sends_the_region_of_the_frame_as_a_picture(monkeypatch):
             img = Image.open(BytesIO(base64.b64decode(c["image"]["png"])))
             assert img.format == "PNG" and img.size == (50, 40) == (c["image"]["width"], c["image"]["height"])
             await ack(ws, c)
-            # The user's clipboard was replaced: Freefall says so.
+            # The user's clipboard was replaced: kARA AI says so.
             assert (await until(ws, "say"))["text"] == CLIPBOARD_NOTICE
             await ack(ws, (await until(ws, "computer.commands"))["cmds"][0])
             await until(ws, "task.updated", state="done")
@@ -377,14 +377,14 @@ def test_copy_grammar():
 def test_drive_uses_the_display_name_reported_for_an_opened_app(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     seen = []
-    planner(monkeypatch, [['open "Δ42"', 'done "OK"']], seen)
+    planner(monkeypatch, [['open "Î”42"', 'done "OK"']], seen)
 
     async def run():
         async with client("drive", platform="macos", drive_consent=True) as (ws, s):
             s.cfg.provider = "openrouter:test/planner"
-            await send(ws, "input.text.append", text="Δ42")
+            await send(ws, "input.text.append", text="Î”42")
             cmd = (await until(ws, "computer.commands"))["cmds"][0]
-            assert cmd["line"] == 'open "Δ42"'
+            assert cmd["line"] == 'open "Î”42"'
             await send(ws, "client.state", frontmost_app="XYZ")
             await send(
                 ws,
@@ -404,11 +404,11 @@ def test_an_opened_apps_name_never_changes_the_shared_app_or_the_excluded_apps(m
     """A localized name only changes which app `open` targets. What the client
     reports back never touches the --exclude-app bundle list, the app Private
     mode shares, or what is captured; Background drops the name entirely."""
-    from freefall.server.dispatch import WireSink
+    from kARA AI.server.dispatch import WireSink
 
     as_brain_host(monkeypatch, "macos")
     seen, results = [], []
-    planner(monkeypatch, [['open "Partagé"', 'done "OK"']], seen)
+    planner(monkeypatch, [['open "PartagÃ©"', 'done "OK"']], seen)
     execute = WireSink.execute
 
     async def recording(self, cmd, frame):
@@ -425,9 +425,9 @@ def test_an_opened_apps_name_never_changes_the_shared_app_or_the_excluded_apps(m
         async with client(mode, **create) as (ws, s):
             s.cfg.provider = "openrouter:test/planner"
             s.cfg.exclude_bundle_ids = ["com.example.hidden"]
-            await send(ws, "input.text.append", text="Partagé")
+            await send(ws, "input.text.append", text="PartagÃ©")
             cmd = (await until(ws, "computer.commands"))["cmds"][0]
-            assert cmd["line"] == 'open "Partagé"' and cmd["mode"] == mode
+            assert cmd["line"] == 'open "PartagÃ©"' and cmd["mode"] == mode
             # The client says "Other" came forward: Drive checks the reported name.
             await send(ws, "client.state", frontmost_app="Other")
             await send(
@@ -446,3 +446,4 @@ def test_an_opened_apps_name_never_changes_the_shared_app_or_the_excluded_apps(m
     opened = [r for r in results if r.command.verb == "open"]
     assert len(opened) == 1 and opened[0].error is None
     assert opened[0].opened_app == ("Other" if mode == "drive" else None)
+

@@ -1,7 +1,7 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// Regression: during Run onboarding again, picking Fully local or Demo
 /// changed the setting but not the running brain, so frames kept going to the
@@ -55,7 +55,7 @@ import Testing
 
 @MainActor
 @Test func spokenRepliesStayOffForUpgradingUsersAndKeepAnExplicitChoice() {
-    let suite = "ai.freefall.app.voice-default-tests"
+    let suite = "ai.kARA AI.app.voice-default-tests"
     guard let store = UserDefaults(suiteName: suite) else { return }
     store.removePersistentDomain(forName: suite)
     defer { store.removePersistentDomain(forName: suite) }
@@ -69,7 +69,7 @@ import Testing
 /// someone who turned spoken replies on, and never in a quiet session.
 @MainActor
 @Test func liveVoiceIsOptInLikeSpokenReplies() {
-    let suite = "ai.freefall.app.live-voice-default-tests"
+    let suite = "ai.kARA AI.app.live-voice-default-tests"
     guard let store = UserDefaults(suiteName: suite) else { return }
     store.removePersistentDomain(forName: suite)
     defer { store.removePersistentDomain(forName: suite) }
@@ -85,7 +85,7 @@ import Testing
 /// `AppState.store` is neither read nor written by that state.
 @MainActor
 @Test func anInjectedStoreIsTheOnlyOneTheStateReadsAndWrites() {
-    let suite = "ai.freefall.app.injected-store-tests"
+    let suite = "ai.kARA AI.app.injected-store-tests"
     guard let store = UserDefaults(suiteName: suite) else { return }
     store.removePersistentDomain(forName: suite)
     defer { store.removePersistentDomain(forName: suite) }
@@ -102,3 +102,4 @@ import Testing
     #expect(OnboardingView.demoLine.hasPrefix("Demo runs on this Mac and never acts."))
     #expect(!OnboardingView.demoLine.contains("Nothing leaves"))
 }
+

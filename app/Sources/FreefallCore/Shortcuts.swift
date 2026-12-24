@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// A global keyboard shortcut: one key plus modifiers. Pure, so the rules
 /// (defaults, display, conflicts) are tested without registering anything.
@@ -7,10 +7,10 @@ public struct Shortcut: Codable, Equatable, Hashable, Sendable {
         case control, option, shift, cmd
         public var symbol: String {
             switch self {
-            case .control: return "⌃"
-            case .option: return "⌥"
-            case .shift: return "⇧"
-            case .cmd: return "⌘"
+            case .control: return "âŒƒ"
+            case .option: return "âŒ¥"
+            case .shift: return "â‡§"
+            case .cmd: return "âŒ˜"
             }
         }
         /// Carbon `RegisterEventHotKey` modifier bits (cmdKey, shiftKey, optionKey, controlKey).
@@ -56,10 +56,10 @@ public struct Shortcut: Codable, Equatable, Hashable, Sendable {
         self.init(keyCode: key, modifiers: mods)
     }
 
-    /// Push to talk, unchanged since 0.1: hold ⌃Space.
+    /// Push to talk, unchanged since 0.1: hold âŒƒSpace.
     public static let defaultTalk = Shortcut(keyCode: 49, modifiers: [.control])
-    /// Open the command box from any app: ⇧⌘Space. Not ⌃⇧Space (the talk
-    /// shortcut where macOS holds ⌃Space for input sources), not ⌃⌥ (the
+    /// Open the command box from any app: â‡§âŒ˜Space. Not âŒƒâ‡§Space (the talk
+    /// shortcut where macOS holds âŒƒSpace for input sources), not âŒƒâŒ¥ (the
     /// VoiceOver keys), and none of macOS's own Space shortcuts.
     public static let defaultOpen = Shortcut(keyCode: 49, modifiers: [.shift, .cmd])
 
@@ -75,7 +75,7 @@ public struct Shortcut: Codable, Equatable, Hashable, Sendable {
         return m
     }
 
-    /// "⌃Space", "⌥⌘K".
+    /// "âŒƒSpace", "âŒ¥âŒ˜K".
     public var display: String {
         modifiers.sorted().map(\.symbol).joined() + Self.keyName(keyCode)
     }
@@ -98,7 +98,7 @@ public struct Shortcut: Codable, Equatable, Hashable, Sendable {
     static let named: [UInt16: String] = [
         49: "Space", 36: "Return", 48: "Tab", 51: "Delete", 53: "Esc", 117: "Fwd Delete",
         115: "Home", 119: "End", 116: "Page Up", 121: "Page Down",
-        123: "←", 124: "→", 125: "↓", 126: "↑",
+        123: "â†", 124: "â†’", 125: "â†“", 126: "â†‘",
         122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5", 97: "F6", 98: "F7", 100: "F8",
         101: "F9", 109: "F10", 103: "F11", 111: "F12", 105: "F13", 107: "F14", 113: "F15",
         106: "F16", 64: "F17", 79: "F18", 80: "F19", 90: "F20",
@@ -118,11 +118,11 @@ public struct Shortcut: Codable, Equatable, Hashable, Sendable {
 }
 
 /// What macOS itself holds on this Mac. With more than one keyboard input
-/// source, macOS switches the source on ⌃Space (and ⌃⌥Space), which is also
-/// Freefall's talk shortcut: holding it then changes the keyboard layout
+/// source, macOS switches the source on âŒƒSpace (and âŒƒâŒ¥Space), which is also
+/// kARA AI's talk shortcut: holding it then changes the keyboard layout
 /// instead of talking. Pure: the caller reads the two preference values.
 public enum SystemShortcuts {
-    /// The talk shortcut on a Mac where macOS holds ⌃Space: hold ⌃⇧Space.
+    /// The talk shortcut on a Mac where macOS holds âŒƒSpace: hold âŒƒâ‡§Space.
     public static let fallbackTalk = Shortcut(keyCode: 49, modifiers: [.control, .shift])
 
     /// The enabled input-source shortcuts, from `AppleSymbolicHotKeys` in
@@ -161,14 +161,14 @@ public enum SystemShortcuts {
         keyboardSources > 1 && inputSourceShortcuts(symbolicHotKeys: symbolicHotKeys).contains(s)
     }
 
-    /// The talk shortcut for a user who never picked one: ⌃Space, or ⌃⇧Space
-    /// when macOS holds ⌃Space on this Mac.
+    /// The talk shortcut for a user who never picked one: âŒƒSpace, or âŒƒâ‡§Space
+    /// when macOS holds âŒƒSpace on this Mac.
     public static func defaultTalk(symbolicHotKeys: [String: Any]?, keyboardSources: Int) -> Shortcut {
         holds(Shortcut.defaultTalk, symbolicHotKeys: symbolicHotKeys, keyboardSources: keyboardSources)
             ? fallbackTalk : Shortcut.defaultTalk
     }
 
-    /// Shown in the popover on the launch where a saved ⌃Space was changed.
+    /// Shown in the popover on the launch where a saved âŒƒSpace was changed.
     public static func movedNote(from old: Shortcut = Shortcut.defaultTalk, to new: Shortcut = fallbackTalk) -> String {
         "Your talk shortcut is now \(new.display). macOS uses \(old.display) to switch the keyboard input source on this Mac. Change it in Settings > Shortcuts."
     }
@@ -256,7 +256,7 @@ public enum ShortcutRules {
         Known(combo: "shift+cmd+5", name: "Screenshot"),
         Known(combo: "shift+cmd+/", name: "Help"),
         Known(combo: "control+up", name: "Mission Control"),
-        Known(combo: "control+down", name: "App Exposé"),
+        Known(combo: "control+down", name: "App ExposÃ©"),
         Known(combo: "control+left", name: "switching Spaces"),
         Known(combo: "control+right", name: "switching Spaces"),
         Known(combo: "control+space", name: "Select the previous input source (only with more than one keyboard input source)", blocking: false),
@@ -269,7 +269,7 @@ public enum ShortcutRules {
         return t
     }()
 
-    /// Nil when `s` is fine. `other` is the other Freefall shortcut (talk vs stop).
+    /// Nil when `s` is fine. `other` is the other kARA AI shortcut (talk vs stop).
     public static func conflict(_ s: Shortcut, other: Shortcut? = nil) -> Conflict? {
         if s.keyCode == Shortcut.escapeKeyCode {
             return Conflict(message: "Esc is kept for stopping: Esc twice always stops everything.", blocking: true)
@@ -279,7 +279,7 @@ public enum ShortcutRules {
         }
         let strong = s.modifiers.subtracting([.shift])
         if strong.isEmpty && !s.isFunctionKey {
-            return Conflict(message: "Add ⌃, ⌥ or ⌘ so normal typing never triggers it.", blocking: true)
+            return Conflict(message: "Add âŒƒ, âŒ¥ or âŒ˜ so normal typing never triggers it.", blocking: true)
         }
         if let k = table[s] {
             return Conflict(message: "\(s.display) is used by macOS for \(k.name).", blocking: k.blocking)
@@ -292,10 +292,10 @@ public enum ShortcutRules {
         !(conflict(s, other: other)?.blocking ?? false)
     }
 
-    /// The same rules against every other Freefall shortcut (talk, stop, open).
+    /// The same rules against every other kARA AI shortcut (talk, stop, open).
     public static func conflict(_ s: Shortcut, others: [Shortcut]) -> Conflict? {
         if s.keyCode != Shortcut.escapeKeyCode, others.contains(s) {
-            return Conflict(message: "\(s.display) is already a Freefall shortcut. Each one needs its own keys.", blocking: true)
+            return Conflict(message: "\(s.display) is already a kARA AI shortcut. Each one needs its own keys.", blocking: true)
         }
         return conflict(s, other: nil)
     }
@@ -304,3 +304,4 @@ public enum ShortcutRules {
         !(conflict(s, others: others)?.blocking ?? false)
     }
 }
+

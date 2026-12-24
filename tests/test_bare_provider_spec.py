@@ -1,4 +1,4 @@
-"""Public #2487: FREEFALL_PROVIDER=gemini (a vendor with no model) starts the
+﻿"""Public #2487: kARA AI_PROVIDER=gemini (a vendor with no model) starts the
 brain as if all were well, and then every request ends in
 `bad_event: Invalid event or busy session` and a client timeout.
 
@@ -11,9 +11,9 @@ import json
 
 from test_firstrun import _clear_keys, _send, _session
 
-from freefall.cli import serve_notes
-from freefall.config import Config
-from freefall.providers import spec_problem
+from kARA AI.cli import serve_notes
+from kARA AI.config import Config
+from kARA AI.providers import spec_problem
 
 
 async def _next_error(ws):
@@ -52,3 +52,4 @@ def test_the_brain_says_so_when_it_starts(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-not-a-key")
     notes = serve_notes(Config(provider="gemini", decider="local", stt="off"))
     assert any("needs a model, e.g. gemini:<model>" in n and "every request will fail" in n for n in notes), notes
+

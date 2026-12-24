@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Settings > Privacy's per-app notes (#143): the names offered come from the
 /// running apps as macOS reports them, and the brain's answer is read back.
@@ -12,20 +12,20 @@ import Testing
             ("Courrier", true), ("Safari", true), ("courrier", true),  // the same app twice
             ("Finder", true), (nil, true), ("  ", true),
             ("Spotlight", false),  // an agent, not an app the user works in
-            ("Freefall", true),  // Freefall itself
-            ("Éditeur de script", true),
+            ("kARA AI", true),  // kARA AI itself
+            ("Ã‰diteur de script", true),
         ]
-        let names = AppNotes.choices(running: running, own: "Freefall")
-        #expect(names == ["Courrier", "Éditeur de script", "Finder", "Safari"])
+        let names = AppNotes.choices(running: running, own: "kARA AI")
+        #expect(names == ["Courrier", "Ã‰diteur de script", "Finder", "Safari"])
         #expect(!names.contains("Mail"))
         #expect(AppNotes.choices(running: [], own: nil).isEmpty)
     }
 
     @Test func runsTheBrainsNotesCommandWithTheChosenName() {
-        #expect(AppNotes.listArguments == ["-m", "freefall.cli", "notes", "--json", "list"])
-        #expect(AppNotes.addArguments(app: "Courrier", note: "Signe « Sam »")
-            == ["-m", "freefall.cli", "notes", "--json", "add", "--", "Courrier", "Signe « Sam »"])
-        #expect(AppNotes.removeArguments(app: "Courrier") == ["-m", "freefall.cli", "notes", "--json", "remove", "--", "Courrier"])
+        #expect(AppNotes.listArguments == ["-m", "kARA AI.cli", "notes", "--json", "list"])
+        #expect(AppNotes.addArguments(app: "Courrier", note: "Signe Â« Sam Â»")
+            == ["-m", "kARA AI.cli", "notes", "--json", "add", "--", "Courrier", "Signe Â« Sam Â»"])
+        #expect(AppNotes.removeArguments(app: "Courrier") == ["-m", "kARA AI.cli", "notes", "--json", "remove", "--", "Courrier"])
     }
 
     @Test func aNameOrNoteThatStartsWithADashIsNeverAnOption() {
@@ -62,3 +62,4 @@ import Testing
         #expect(AppNotes.parse(Data()) == nil)
     }
 }
+

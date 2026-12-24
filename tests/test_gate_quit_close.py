@@ -1,4 +1,4 @@
-"""Quitting an app and closing a window or tab always ask, even at risk 0,
+﻿"""Quitting an app and closing a window or tab always ask, even at risk 0,
 like deleting: cmd+q and cmd+w on macOS; alt+f4, ctrl+f4, ctrl+w and ctrl+q
 on Windows and Linux. Before, the gate allowed them in every acting mode
 whenever the decider scored them low."""
@@ -11,12 +11,12 @@ from brain_host import as_brain_host
 from test_gate_bypasses import FIELD, run
 from test_hold_bypass_probes import gate, in_order, wire_check
 
-from freefall.commands import parse_line
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.safety.gate import SafetyGate
-from freefall.server.dispatch import WireGate
-from freefall.server.session import Session
+from kARA AI.commands import parse_line
+from kARA AI.config import Config
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.server.dispatch import WireGate
+from kARA AI.server.session import Session
 
 MUST_CONFIRM = [
     ("macos", "cmd+q"),
@@ -174,3 +174,4 @@ def test_a_reported_ctrl_send_does_not_ask_with_confirmations_off(monkeypatch, p
     as_brain_host(monkeypatch, platform)
     verdicts, asked = wire_check(["ctrl"], ["press enter"], confirmations=False, platform=platform)
     assert verdicts[0].action == "allow" and verdicts[0].reason.startswith("sends:") and asked == []
+

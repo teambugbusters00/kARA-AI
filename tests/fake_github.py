@@ -1,4 +1,4 @@
-"""A fake GitHub releases feed on 127.0.0.1, for update tests only.
+﻿"""A fake GitHub releases feed on 127.0.0.1, for update tests only.
 
 Used by tests/test_update.py and app/scripts/e2e_update.sh. Stdlib plus
 `cryptography` (already pinned). Listens on loopback only.
@@ -23,13 +23,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from freefall.update import FEED_REPO as REPO  # the one place the feed repo is named
+from kARA AI.update import FEED_REPO as REPO  # the one place the feed repo is named
 
-MANIFEST = "freefall-update.json"
+MANIFEST = "kARA AI-update.json"
 NAMES = {
-    "macos-arm64": "Freefall-macOS.dmg",
-    "windows-x64": "Freefall-windows-x64.msi",
-    "linux-x86_64": "Freefall-linux-x86_64.AppImage",
+    "macos-arm64": "kARA AI-macOS.dmg",
+    "windows-x64": "kARA AI-windows-x64.msi",
+    "linux-x86_64": "kARA AI-linux-x86_64.AppImage",
 }
 
 
@@ -224,3 +224,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

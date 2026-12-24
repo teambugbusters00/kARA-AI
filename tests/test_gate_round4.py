@@ -1,4 +1,4 @@
-"""Fourth review of the safety gate (on #73 at 63fd16b4), each
+﻿"""Fourth review of the safety gate (on #73 at 63fd16b4), each
 reproduced with the fake planner and a fake decider scoring every action
 low. No real model is called.
 
@@ -8,12 +8,12 @@ N2 A run that ended with the mouse held let go wherever the pointer was.
 N3 after_cmd was not capped at the commands the session sent.
 Rust clients report text fields as "field": a click on one left focus unknown.
 "orders" alone asked on every Orders nav link.
-"SUBMİT" (Turkish dotted İ) stopped matching once text was casefolded.
+"SUBMÄ°T" (Turkish dotted Ä°) stopped matching once text was casefolded.
 """
 
 import pytest
 
-from freefall.decide.local import risky
+from kARA AI.decide.local import risky
 
 from test_gate_round3 import DELETE, FIELD, REPORT, SEARCH, el, lag, run
 
@@ -131,6 +131,7 @@ def test_placing_an_order_still_matches(text):
 
 
 # ------------------------------------------------ Turkish dotted I
-@pytest.mark.parametrize("text", ["SUBMİT", "DELETE", "SİGN IN", "eliminación", "हटाएं", "Löschen"])
+@pytest.mark.parametrize("text", ["SUBMÄ°T", "DELETE", "SÄ°GN IN", "eliminaciÃ³n", "à¤¹à¤Ÿà¤¾à¤à¤‚", "LÃ¶schen"])
 def test_combining_marks_do_not_hide_a_word(text):
     assert risky(text), text
+

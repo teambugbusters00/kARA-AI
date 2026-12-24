@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import json
 import os
 from contextlib import redirect_stderr, redirect_stdout
@@ -6,8 +6,8 @@ from io import BytesIO, TextIOWrapper
 
 import pytest
 
-from freefall.cli import main
-from freefall.telemetry import read_run
+from kARA AI.cli import main
+from kARA AI.telemetry import read_run
 from test_routines import app
 
 
@@ -55,13 +55,13 @@ def test_replay_ignores_directories_with_jsonl_suffix(tmp_path, capsys):
 @pytest.mark.parametrize(
     "encoding, expected",
     [
-        ("cp1252", "café " + r"\u4f60\u597d \U0001f600"),
-        ("utf-8", "café 你好 😀"),
+        ("cp1252", "cafÃ© " + r"\u4f60\u597d \U0001f600"),
+        ("utf-8", "cafÃ© ä½ å¥½ ðŸ˜€"),
     ],
 )
 def test_replay_redirected_output(tmp_path, encoding, expected):
     path = tmp_path / "run.jsonl"
-    text = "café 你好 😀"
+    text = "cafÃ© ä½ å¥½ ðŸ˜€"
     events = [
         {"type": "turn_done", "text": f'say "{text}"'},
         {"type": "timing", "turn": 1, "index": 1, "command": f'say "{text}"'},
@@ -78,10 +78,11 @@ def test_replay_redirected_output(tmp_path, encoding, expected):
 
 
 def test_replay_error_with_unencodable_path(tmp_path):
-    path = tmp_path / "你好.jsonl"
+    path = tmp_path / "ä½ å¥½.jsonl"
     path.write_bytes(b"invalid\n")
     buf = BytesIO()
     with TextIOWrapper(buf, encoding="cp1252", write_through=True) as err, redirect_stderr(err):
         assert main(["replay", str(path)]) == 1
         message = buf.getvalue().decode("cp1252")
     assert r"\u4f60\u597d.jsonl" in message and "line 1" in message
+

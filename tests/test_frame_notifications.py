@@ -1,4 +1,4 @@
-"""Frame delivery from both the server loop and the CLI capture thread."""
+﻿"""Frame delivery from both the server loop and the CLI capture thread."""
 
 import asyncio
 import threading
@@ -6,8 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from freefall.capture.ring import FrameRing
-from freefall.types import Frame
+from kARA AI.capture.ring import FrameRing
+from kARA AI.types import Frame
 
 
 def test_default_wait_wakes_on_push_without_a_poll_timer(monkeypatch):
@@ -117,3 +117,4 @@ def test_notify_wakes_a_reader_whose_frame_changed_in_place(monkeypatch):
 
     monkeypatch.setattr(asyncio, "sleep", no_poll)
     asyncio.run(run())
+

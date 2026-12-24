@@ -1,17 +1,17 @@
-"""One-shot CLI requests share a database, not a task's notes."""
+﻿"""One-shot CLI requests share a database, not a task's notes."""
 
 from contextlib import closing
 
-from freefall import cli
-from freefall.providers.fake import FakeProvider
-from freefall.tasks import TaskStore
+from kARA AI import cli
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.tasks import TaskStore
 from test_voice_local import _fake_capture
 
 
 def run_request(monkeypatch, tmp_path, title, script, *, max_turns=3):
     _fake_capture(monkeypatch)
     planner = script if isinstance(script, FakeProvider) else FakeProvider(script=script)
-    monkeypatch.setattr("freefall.providers.get_provider", lambda *_: planner)
+    monkeypatch.setattr("kARA AI.providers.get_provider", lambda *_: planner)
     cfg = cli.Config(
         provider="fake:scripted",
         decider="fake",
@@ -55,7 +55,7 @@ def test_another_cli_process_cannot_redirect_a_pending_note(monkeypatch, tmp_pat
 
 
 def test_a_job_that_runs_during_startup_does_not_duplicate_the_request(monkeypatch, tmp_path):
-    from freefall.brain import Brain
+    from kARA AI.brain import Brain
 
     run = Brain.run
 
@@ -100,3 +100,4 @@ def test_newly_active_task_gets_its_own_note(monkeypatch, tmp_path):
     with closing(TaskStore(tmp_path / "tasks.sqlite")) as store:
         assert store.active().title == "follow up"
         assert store.notes(1) == [] and store.notes(2) == ["review later"]
+

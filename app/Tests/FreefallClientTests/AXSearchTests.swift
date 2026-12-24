@@ -1,13 +1,13 @@
-import AppKit
+﻿import AppKit
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 @Suite struct AXSearchTests {
     @Test func targetSetButNotFoundReadsNoApp() {
         // Whatever app is frontmost, a missing target never falls back to it.
-        let missing = "freefall-no-such-app-\(UUID().uuidString)"
+        let missing = "kARA AI-no-such-app-\(UUID().uuidString)"
         #expect(AXSearch.app(target: missing) == nil)
         let m = Mapping(shotW: 1280, shotH: 831, display: DisplayGeometry(id: 1, x: 0, y: 0, widthPt: 1512, heightPt: 982, scale: 2))
         let (name, els) = AXSearch.elements(of: AXSearch.app(target: missing), mapping: m)
@@ -73,3 +73,4 @@ import Testing
         #expect(!AXSearch.isSecure(role: "AXTextField", subrole: ""))
     }
 }
+

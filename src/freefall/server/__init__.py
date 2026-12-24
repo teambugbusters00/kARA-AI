@@ -1,8 +1,8 @@
-"""WebSocket sessions and an owner-only local control channel.
+﻿"""WebSocket sessions and an owner-only local control channel.
 
-POSIX uses a unix socket in ~/.freefall (0700). Windows has no asyncio unix
+POSIX uses a unix socket in ~/.kARA AI (0700). Windows has no asyncio unix
 server, so there the control channel is a loopback TCP port; its port and a
-random per-run token go to ~/.freefall/control-<port>.json, protected by the
+random per-run token go to ~/.kARA AI/control-<port>.json, protected by the
 user profile's ACLs, and every request must carry that token.
 """
 
@@ -30,7 +30,7 @@ from .session import Session
 
 
 def socket_path(port):
-    directory = Path.home() / ".freefall"
+    directory = Path.home() / ".kARA AI"
     if sys.platform == "win32":
         directory.mkdir(parents=True, exist_ok=True)
         return directory / f"control-{port}.json"
@@ -42,21 +42,21 @@ def socket_path(port):
         directory.chmod(0o700)
         info = directory.stat()
     if info.st_uid != os.getuid() or info.st_mode & 0o077:
-        raise PermissionError("~/.freefall must be private (0700)")
+        raise PermissionError("~/.kARA AI must be private (0700)")
     return directory / f"control-{port}.sock"
 
 
 # The app that starts this brain puts a fresh random token here (public
 # #958). Read once and removed from the environment, so programs the brain
 # starts never inherit it; never logged, never written anywhere.
-OWNER_TOKEN_ENV = "FREEFALL_OWNER_TOKEN"
+OWNER_TOKEN_ENV = "kARA AI_OWNER_TOKEN"
 
 # The token itself never crosses the socket. The app sends a fresh nonce and
 # HMAC(token, APP_ROLE + nonce); the brain answers HMAC(token, BRAIN_ROLE +
 # nonce) in session.created. Each side proves it holds the token, and the
 # two labels keep one side's proof from being replayed as the other's.
-OWNER_APP_ROLE = b"freefall owner app\n"
-OWNER_BRAIN_ROLE = b"freefall owner brain\n"
+OWNER_APP_ROLE = b"kARA AI owner app\n"
+OWNER_BRAIN_ROLE = b"kARA AI owner brain\n"
 
 
 def take_owner_token() -> str | None:
@@ -285,7 +285,7 @@ class _ProbeFilter(logging.Filter):
 
 
 def ws_logger() -> logging.Logger:
-    log = logging.getLogger("freefall.server.ws")
+    log = logging.getLogger("kARA AI.server.ws")
     if not any(isinstance(f, _ProbeFilter) for f in log.filters):
         log.addFilter(_ProbeFilter())
     return log
@@ -305,3 +305,4 @@ async def serve(host, port, cfg):
             finally:
                 # Before the control server closes: it would wait for them.
                 await hub.cancel_control()
+

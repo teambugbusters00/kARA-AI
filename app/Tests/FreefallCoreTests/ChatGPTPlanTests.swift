@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 @Suite struct ChatGPTPlanTests {
     @Test func providerIsKeyFreeNotScriptedAndNotTheDefault() {
@@ -75,10 +75,10 @@ import Testing
     }
 
     @Test func loginStatusGetsATrimmedEnvironment() {
-        let env = ["HOME": "/h", "USER": "u", "PATH": ".:/evil", "OPENAI_API_KEY": "sk-x", "FREEFALL_APP_KEYS": "OPENAI_API_KEY",
+        let env = ["HOME": "/h", "USER": "u", "PATH": ".:/evil", "OPENAI_API_KEY": "sk-x", "kARA AI_APP_KEYS": "OPENAI_API_KEY",
                    "LC_ALL": "C", "HTTPS_PROXY": "http://p"]
         let out = ChatGPTPlan.childEnvironment(env, codex: "/h/.local/bin/codex", home: "/h", isSafeFolder: { $0 != "/h/.bun/bin" })
-        #expect(out["OPENAI_API_KEY"] == nil && out["FREEFALL_APP_KEYS"] == nil)
+        #expect(out["OPENAI_API_KEY"] == nil && out["kARA AI_APP_KEYS"] == nil)
         #expect(out["LC_ALL"] == "C" && out["HTTPS_PROXY"] == "http://p" && out["HOME"] == "/h")
         let path = (out["PATH"] ?? "").split(separator: ":").map(String.init)
         #expect(path.first == "/h/.local/bin" && path.allSatisfy { $0.hasPrefix("/") })
@@ -97,3 +97,4 @@ import Testing
         #expect(ChatGPTPlan.explainer.contains("never reads your Codex sign-in"))
     }
 }
+

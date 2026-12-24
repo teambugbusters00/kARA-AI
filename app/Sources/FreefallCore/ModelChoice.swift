@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// Pure logic for "is the selected model able to do real work, and if not,
 /// what do we tell the user and what do we offer". The Demo model plans and
@@ -43,7 +43,7 @@ public enum ModelChoice {
         let why = p.scripted ? demoNotice : "\(p.name) needs a key before it can work."
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "Use my ChatGPT plan",
-                         note: why + " You are signed in to ChatGPT in the Codex CLI, so Freefall can use that plan with no API key.")
+                         note: why + " You are signed in to ChatGPT in the Codex CLI, so kARA AI can use that plan with no API key.")
         }
         if let ready = BrainLaunch.providers.first(where: { q in q.keyAccount.map(keySaved) ?? false }) {
             return Offer(provider: ready.name, title: "Use \(ready.name)",
@@ -73,7 +73,7 @@ public enum ModelChoice {
     }
 
     /// Ollama model names that take images. Kept in step with
-    /// `VISION_HINTS` in src/freefall/first_model.py.
+    /// `VISION_HINTS` in src/kARA AI/first_model.py.
     static let visionHints = ["qwen3-vl", "qwen2.5vl", "qwen3.5", "holo", "llava", "llama3.2-vision", "minicpm-v",
                               "moondream", "gemma3", "granite3.2-vision", "mistral-small3", "-vl", "vision"]
 
@@ -140,3 +140,4 @@ public enum ModelChoice {
         return previous
     }
 }
+

@@ -1,4 +1,4 @@
-"""A Live act call over the line limit is refused whole: it never runs a prefix
+﻿"""A Live act call over the line limit is refused whole: it never runs a prefix
 and then reports success. Contributed by jiangjiangshishi123 (public #1118)."""
 
 import asyncio
@@ -8,11 +8,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.live.agent import ACT_LINE_LIMIT, TOOLS, LiveAgent
-from freefall.live.base import LiveEvent
-from freefall.live.fake import FakeLiveBackend
+from kARA AI.capture.ring import FrameRing
+from kARA AI.clock import SessionClock
+from kARA AI.live.agent import ACT_LINE_LIMIT, TOOLS, LiveAgent
+from kARA AI.live.base import LiveEvent
+from kARA AI.live.fake import FakeLiveBackend
 
 
 def recording_agent():
@@ -100,3 +100,4 @@ def test_waiting_for_a_reply_does_not_extend_the_checked_batch():
     act.side_effect = acknowledge
     reply = asyncio.run(agent.tool_act(lines))
     assert reply["ok"] and len(reply["done"]) == act.await_count == ACT_LINE_LIMIT
+

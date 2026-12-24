@@ -1,7 +1,7 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 
-/// Freefall's own windows as the drive-mode click check sees them. AppKit
+/// kARA AI's own windows as the drive-mode click check sees them. AppKit
 /// state lives on the main thread, but commands run on the input queue, and
 /// `ClientSession.halt` waits on that queue from main, so the check cannot
 /// ask main. The overlay publishes here instead and the check reads a copy.
@@ -53,3 +53,4 @@ public enum OwnWindows {
         return (drawWindows, drawVisible)
     }
 }
+

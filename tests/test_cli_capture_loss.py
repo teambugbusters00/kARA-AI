@@ -1,4 +1,4 @@
-"""Drive the standalone planner with generated frames and a recording backend."""
+﻿"""Drive the standalone planner with generated frames and a recording backend."""
 
 import asyncio
 import threading
@@ -7,14 +7,14 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from freefall import cli, providers
-from freefall.act import backend
-from freefall.act.quartz import DryRunBackend
-from freefall.capture import backends, displays
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.telemetry import read_run
-from freefall.types import DisplayGeometry
+from kARA AI import cli, providers
+from kARA AI.act import backend
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.capture import backends, displays
+from kARA AI.config import Config
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.telemetry import read_run
+from kARA AI.types import DisplayGeometry
 
 
 @pytest.mark.parametrize("when", ["startup", "between turns", "during turn"])
@@ -78,3 +78,4 @@ def test_capture_loss(monkeypatch, tmp_path, capsys, when):
         assert [(e.kind, e.key) for e in recorder.posted] == [("key_down", "shift"), ("key_up", "shift")]
         log = read_run(next(tmp_path.glob("*.jsonl")))
         assert [e["status"] for e in log if e["type"] == "run_done"] == ["stopped"]
+

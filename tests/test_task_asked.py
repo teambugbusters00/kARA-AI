@@ -1,12 +1,12 @@
-"""#94: a run that ends by asking the user is not reported as a failure."""
+﻿"""#94: a run that ends by asking the user is not reported as a failure."""
 
 import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.server.session import Session
+from kARA AI.brain import RunResult
+from kARA AI.config import Config
+from kARA AI.server.session import Session
 
 
 def test_asked_is_noted_not_an_error():
@@ -28,3 +28,4 @@ def test_asked_is_noted_not_an_error():
             await session.close()
 
     asyncio.run(run())
+

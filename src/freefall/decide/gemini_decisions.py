@@ -1,4 +1,4 @@
-"""Google Gemini Decision models on the Decisions API (`gemini-decision[:<model>]`).
+﻿"""Google Gemini Decision models on the Decisions API (`gemini-decision[:<model>]`).
 
 One POST /v1beta/decisions per shared observation, as documented at
 https://aistudio.google.com/docs/decisions-api:
@@ -17,7 +17,7 @@ expected level), `probabilities` per level index and `confidence`. Only input
 tokens are billed; output tokens are always 0.
 
 Frames and text go to Google: the app names Google in its disclosure when the
-decider is this backend (FreefallCore/Disclosure.swift, `deciderVendor`).
+decider is this backend (kARA AICore/Disclosure.swift, `deciderVendor`).
 
 A reply that answered with nothing usable (an error status, a blocked input,
 an incomplete or wrong answer set, an out-of-range value) raises
@@ -188,3 +188,4 @@ def create(model, config):
     if model.removeprefix("models/") not in MODELS:
         raise ValueError(f"gemini-decision needs one of {', '.join(MODELS)}")
     return GeminiDecider(model, api_key=config.api_key("gemini"), base_url=config.base_url("gemini"))
+

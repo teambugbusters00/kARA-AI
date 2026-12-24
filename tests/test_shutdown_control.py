@@ -1,4 +1,4 @@
-"""Brain shutdown never waits for a control request in flight (public #974,
+﻿"""Brain shutdown never waits for a control request in flight (public #974,
 from the intent of public PR #1006).
 
 An MCP control request that waits on the app (an `observe` before the first
@@ -21,8 +21,8 @@ from pathlib import Path
 
 import pytest
 
-import freefall.server as server
-from freefall.config import Config
+import kARA AI.server as server
+from kARA AI.config import Config
 
 from ws_test_server import socket_dir
 
@@ -103,3 +103,4 @@ def test_cancel_control_with_nothing_in_flight_returns_at_once():
             await hub.cancel_control()
 
     asyncio.run(run())
+

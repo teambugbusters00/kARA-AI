@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// "Sign in with ChatGPT" runs `codex login` from the app
 /// instead of telling the user to open Terminal.
@@ -47,3 +47,4 @@ import Testing
             .contains("did not report a ChatGPT sign-in") == true)
     }
 }
+

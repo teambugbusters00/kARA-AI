@@ -1,6 +1,6 @@
-import FreefallClient
+﻿import kARA AIClient
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 @Test func connectedRestingLabelWithClosedMicShowsIdleTemplate() {
     let activity = MenuBarActivity(label: BuddyState(label: "Listening"), microphoneOpen: false)
@@ -30,3 +30,4 @@ func tasksKeepTheirStatusWithTheMicClosed(label: BuddyState) {
     #expect(!closed.isActive)
     #expect(open.isActive)
 }
+

@@ -1,4 +1,4 @@
-"""Sends, repeated batches and drawings in the planner loop (public #95).
+﻿"""Sends, repeated batches and drawings in the planner loop (public #95).
 
 Live, in Drive mode: a WhatsApp task typed and sent the same message in three
 turns after the model said done; a drawing task drew the same circle three
@@ -9,17 +9,17 @@ import asyncio
 import brain_host
 import pytest
 
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.brain import Brain, BrainConfig
-from freefall.brain.loop import is_search_field
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate, Verdict
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import DisplayGeometry, Frame
+from kARA AI.act.executor import Executor
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.brain import Brain, BrainConfig
+from kARA AI.brain.loop import is_search_field
+from kARA AI.capture.ring import FrameRing
+from kARA AI.clock import SessionClock
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate, Verdict
+from kARA AI.safety.killswitch import KillSwitch
+from kARA AI.types import DisplayGeometry, Frame
 
 DISPLAY = DisplayGeometry(0, 0.0, 0.0, 1280.0, 831.0, 2.0)
 
@@ -31,7 +31,7 @@ def _mac_brain(monkeypatch):
     brain_host.as_brain_host(monkeypatch, "macos")
 
 
-WHATSAPP = "Open WhatsApp, look for Sam, and send him a message that this has been sent from Freefall."
+WHATSAPP = "Open WhatsApp, look for Sam, and send him a message that this has been sent from kARA AI."
 
 
 def _brain(script, answers=(), confirmations=False, step_done=0.1, **cfg):
@@ -74,7 +74,7 @@ def _returns(backend):
 def _whatsapp_turn(n: int) -> str:
     # As in the live run: each turn clicks a slightly different row, so the
     # batches differ and the repeat guard alone does not catch them.
-    text = ["This has been sent from Freefall.", "this has been sent from Freefall", "this has been sent"][n]
+    text = ["This has been sent from kARA AI.", "this has been sent from kARA AI", "this has been sent"][n]
     return f'click 281 {182 + 60 * n}\ntype "{text}"\npress return\ndone "Message sent to Sam"\n'
 
 
@@ -229,8 +229,8 @@ def test_a_pixel_click_on_send_without_an_element_table_is_a_send():
         "let Sam know it works",
         "ask Sam if it works",
         "ping Sam about it",
-        "envoyer à Sam que ça marche",
-        "dis à Sam que ça marche",
+        "envoyer Ã  Sam que Ã§a marche",
+        "dis Ã  Sam que Ã§a marche",
         "enviar a Sam que funciona",
     ],
 )
@@ -405,8 +405,8 @@ BOX_DONE = 'box 10 10 80 20 "Gmail"\ndone "Boxed it."\n'
 @pytest.mark.parametrize(
     "task",
     [
-        "où est l'icône Gmail ?",
-        "¿dónde está el botón de exportar?",
+        "oÃ¹ est l'icÃ´ne Gmail ?",
+        "Â¿dÃ³nde estÃ¡ el botÃ³n de exportar?",
         "wo ist das Gmail-Symbol?",
         "help me find the export button",
         "which icon is Gmail?",
@@ -416,13 +416,13 @@ BOX_DONE = 'box 10 10 80 20 "Gmail"\ndone "Boxed it."\n'
         "outline the chart",
         "mark the Save button",
         "montre-moi le bouton Exporter",
-        "muéstrame el botón de exportar",
+        "muÃ©strame el botÃ³n de exportar",
         "zeig mir den Export-Knopf",
         "trouve le bouton Exporter",
-        "encuentra el botón de exportar",
+        "encuentra el botÃ³n de exportar",
         "finde den Export-Knopf",
-        "quelle icône est Gmail ?",
-        "¿cuál es el icono de Gmail?",
+        "quelle icÃ´ne est Gmail ?",
+        "Â¿cuÃ¡l es el icono de Gmail?",
         "welches Symbol ist Gmail?",
     ],
 )
@@ -436,10 +436,10 @@ def test_a_drawing_then_done_does_a_show_task(task):
     "task",
     [
         "trouve le bouton Passer et clique dessus",
-        "encuentra el botón y pulsa en él",
+        "encuentra el botÃ³n y pulsa en Ã©l",
         "finde den Knopf und klicke ihn",
         "which button skips the ad? press it",
-        "marca todo como leído",
+        "marca todo como leÃ­do",
         "mark it as done",
         "check the box next to Remember me",
     ],
@@ -516,3 +516,4 @@ def test_a_payment_that_sends_again_keeps_the_payment_reason_first():
     assert len(asked) == 2 and asked[0][1].startswith("always asks: payment"), asked
     assert asked[1][1].startswith("always asks: payment") and "sends again" in asked[1][1], asked
     assert "not sent again" in (ks.reason or ""), ks.reason
+

@@ -1,4 +1,5 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://walidboulanouar.github.io/freefall/sitemap.xml
+Sitemap: https://walidboulanouar.github.io/kARA AI/sitemap.xml
+

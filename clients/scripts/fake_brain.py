@@ -1,4 +1,4 @@
-"""The real brain with the scripted fake model, for client tests.
+﻿"""The real brain with the scripted fake model, for client tests.
 
 Listens on a free loopback port, prints `PORT <n>`, and serves until stdin
 closes. No model, no key, no network beyond 127.0.0.1; the task store is in
@@ -13,13 +13,13 @@ import sys
 
 from websockets.asyncio.server import serve
 
-from freefall.config import Config
-from freefall.server import Hub, take_owner_token
+from kARA AI.config import Config
+from kARA AI.server import Hub, take_owner_token
 
 
 async def main(args) -> None:
     cfg = Config(provider=args.provider, decider="fake", stt="fake:search", data_dir=args.data_dir)
-    # FREEFALL_OWNER_TOKEN, as `serve` reads it: tests of the owner proof set it.
+    # kARA AI_OWNER_TOKEN, as `serve` reads it: tests of the owner proof set it.
     hub = Hub(cfg, owner_token=take_owner_token())
     async with serve(hub.websocket, "127.0.0.1", 0, max_size=8 << 20, origins=[None]) as server:
         port = server.sockets[0].getsockname()[1]
@@ -32,3 +32,4 @@ if __name__ == "__main__":
     ap.add_argument("--provider", default="fake:demo")
     ap.add_argument("--data-dir", required=True)
     asyncio.run(main(ap.parse_args()))
+

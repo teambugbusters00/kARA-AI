@@ -1,4 +1,4 @@
-//! UI Automation on the bound target only: ElementFromHandleBuildCache on each
+﻿//! UI Automation on the bound target only: ElementFromHandleBuildCache on each
 //! of the target's top-level windows with one cache request (control view,
 //! subtree), then `uia::to_ax`. Field values are read afterwards for plain
 //! text fields only; a password field, and anything under one, is never read.
@@ -13,9 +13,9 @@
 //! none of those patterns). One action is chosen in `uia::plan_act`; never a
 //! password field.
 
-use freefall_client_core::backend::{Accessibility, AxAction};
-use freefall_client_core::privacy::{AxNode, TargetBinding};
-use freefall_client_core::protocol::AxElement;
+use kARA AI_client_core::backend::{Accessibility, AxAction};
+use kARA AI_client_core::privacy::{AxNode, TargetBinding};
+use kARA AI_client_core::protocol::AxElement;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
 use windows::Win32::UI::Accessibility::{
     CUIAutomation, IUIAutomation, IUIAutomationCacheRequest, IUIAutomationElement, IUIAutomationExpandCollapsePattern,
@@ -296,3 +296,4 @@ impl Accessibility for WinAx {
         Ok(act.via())
     }
 }
+

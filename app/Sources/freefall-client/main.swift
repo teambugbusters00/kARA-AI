@@ -1,22 +1,22 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 
-// freefall-client: headless Freefall client. Same stack as the app, no menu-bar UI.
+// kARA AI-client: headless kARA AI client. Same stack as the app, no menu-bar UI.
 //
-//   freefall-client connect [--brain URL] [--mode background|dry-run|drive|guide] [--target-app NAME] [--capture screen|app]
+//   kARA AI-client connect [--brain URL] [--mode background|dry-run|drive|guide] [--target-app NAME] [--capture screen|app]
 //               [--confirmations on|off] [--fps 4] [--text "task"] [--overlay] [--drive-consent] [--once SECONDS]
 //               [--tts system|openai|off]
 //               [--live [--live-provider gemini-live:gemini-4-live] [--speak]]
-//   freefall-client act [--mode ...] [--target-app NAME] LINE...      run lines locally (no brain)
-//   freefall-client ax --app NAME [--depth N]                         print the AX tree
-//   freefall-client locate --app NAME --id IDENT [--in-app-frame] [--rect]   element center (or x y w h) in frame pixels
-//   freefall-client read --app NAME --id IDENT                        element value or title
-//   freefall-client elements --app NAME [--mode ...] [LINE...]        the element table; run `press #N` lines on it
-//   freefall-client overlay-demo [--seconds N] [--state all|...]      show the overlay states
-//   freefall-client draw-shots --fixture PNG [--fixture-dark PNG] --out DIR   render every drawing offscreen
-//   freefall-client doctor                                            permissions and displays
-//   freefall-client update check|install|brain|rollback --app APP [--profile DIR] [--python PY]   built-in updates, no UI
+//   kARA AI-client act [--mode ...] [--target-app NAME] LINE...      run lines locally (no brain)
+//   kARA AI-client ax --app NAME [--depth N]                         print the AX tree
+//   kARA AI-client locate --app NAME --id IDENT [--in-app-frame] [--rect]   element center (or x y w h) in frame pixels
+//   kARA AI-client read --app NAME --id IDENT                        element value or title
+//   kARA AI-client elements --app NAME [--mode ...] [LINE...]        the element table; run `press #N` lines on it
+//   kARA AI-client overlay-demo [--seconds N] [--state all|...]      show the overlay states
+//   kARA AI-client draw-shots --fixture PNG [--fixture-dark PNG] --out DIR   render every drawing offscreen
+//   kARA AI-client doctor                                            permissions and displays
+//   kARA AI-client update check|install|brain|rollback --app APP [--profile DIR] [--python PY]   built-in updates, no UI
 
 struct Args {
     var positional: [String] = []
@@ -57,7 +57,7 @@ struct Args {
 }
 
 let usage = """
-usage: freefall-client <command> [options]
+usage: kARA AI-client <command> [options]
   connect       stream to a brain and execute its commands
   act           run command lines locally, no brain
   ax            print an app's accessibility tree
@@ -101,7 +101,7 @@ case "act":
     if mode == .drive { fail("act refuses drive mode; use the app with explicit consent") }
     Probe.act(lines: args.positional, mode: mode, app: args.app, preferAX: !args.flags.contains("no-ax"))
 case "hit":
-    // freefall-client hit --app NAME X Y (frame pixels): what AX sees at a point.
+    // kARA AI-client hit --app NAME X Y (frame pixels): what AX sees at a point.
     guard let app = args.app, args.positional.count == 2, let x = Double(args.positional[0]), let y = Double(args.positional[1]) else {
         fail("hit needs --app NAME X Y")
     }
@@ -114,7 +114,7 @@ case "hit":
         print("refined:  \(n.description) actions=\(n.actions) focusSettable=\(n.isSettable(kAXFocusedAttribute))")
     }
 case "elements":
-    // freefall-client elements --app NAME [--mode dry-run|background] ['press #2' ...]
+    // kARA AI-client elements --app NAME [--mode dry-run|background] ['press #2' ...]
     guard let app = args.app else { fail("elements needs --app") }
     let mode = args.mode()
     if mode == .drive { fail("elements refuses drive mode") }
@@ -135,3 +135,4 @@ default:
     print(usage)
     exit(2)
 }
+

@@ -1,4 +1,4 @@
-"""Qwen3.5 and Holo3.1 point on a 0-1000 grid, not in pixels (public #1509).
+﻿"""Qwen3.5 and Holo3.1 point on a 0-1000 grid, not in pixels (public #1509).
 
 Served through Ollama, LM Studio, vLLM or any OpenAI-compatible server, these
 models used to fall to the pixel default, so `click 500 500` on a 1920x1080
@@ -8,9 +8,9 @@ the model id to the pixels the client receives.
 
 import pytest
 
-from freefall.commands import NORM1000, PIXELS, Command, coordinate_space, parse_all
-from freefall.config import Config
-from freefall.providers import get_provider
+from kARA AI.commands import NORM1000, PIXELS, Command, coordinate_space, parse_all
+from kARA AI.config import Config
+from kARA AI.providers import get_provider
 
 W, H = 1920, 1080
 
@@ -58,3 +58,4 @@ def test_pixel_models_are_unchanged(spec):
 def test_config_override_still_wins():
     provider = get_provider("ollama:qwen3.5:4b", Config())
     assert coordinate_space(provider, "pixels") == PIXELS
+

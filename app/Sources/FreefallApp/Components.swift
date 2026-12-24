@@ -1,5 +1,5 @@
-import FreefallClient
-import FreefallCore
+﻿import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 typealias P = Theme.Palette
@@ -191,3 +191,4 @@ func formatDuration(_ s: Double) -> String {
     if s < 3600 { return String(format: "%.0f min", s / 60) }
     return String(format: "%.0f h", s / 3600)
 }
+

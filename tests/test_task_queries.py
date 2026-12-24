@@ -1,8 +1,8 @@
-"""Task reads should skip unrelated history."""
+﻿"""Task reads should skip unrelated history."""
 
 from contextlib import closing
 
-from freefall.tasks import TaskStore
+from kARA AI.tasks import TaskStore
 
 
 def test_session_notes_skip_unrelated_tasks():
@@ -43,3 +43,4 @@ def test_summary_fetches_only_unfinished_tasks_in_id_order(tmp_path):
         fetched.clear()
         assert store.summary() == "none"
         assert not fetched
+

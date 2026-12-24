@@ -1,6 +1,6 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 /// A fresh install starts on the benchmark's best model for the first
@@ -112,3 +112,4 @@ struct ModelPicksNote: View {
         }
     }
 }
+

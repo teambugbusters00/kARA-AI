@@ -1,10 +1,10 @@
-"""Scripted live backend for tests and offline benches (no network).
+﻿"""Scripted live backend for tests and offline benches (no network).
 
 It behaves like a realtime model from the outside: it listens to the audio
 it is sent (energy VAD), and when an utterance ends (`silence_ms` of quiet
 after speech) it waits `think_s` and calls the next scripted tool. Everything
 around it is real: audio path, frame pacing, tools, AX resolver, safety gate,
-client execution. Use it to measure Freefall's own overhead; model latency
+client execution. Use it to measure kARA AI's own overhead; model latency
 must come from a real backend.
 
 Spec: `fake:fixture` (the FixtureApp request: search for Jev, then open the
@@ -105,3 +105,4 @@ class FakeLiveBackend:
 
 def create(model: str, config, silence_ms: int = 300, **kw) -> FakeLiveBackend:
     return FakeLiveBackend(model or "fixture", silence_ms=silence_ms, **kw)
+

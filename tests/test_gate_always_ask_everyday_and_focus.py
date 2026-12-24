@@ -1,4 +1,4 @@
-"""The always-ask rule (credentials, signatures and payments always ask):
+﻿"""The always-ask rule (credentials, signatures and payments always ask):
 everyday lines do not ask, Tab inside a typed line asks, and so do failed
 reads.
 
@@ -25,10 +25,10 @@ from pathlib import Path
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
+from kARA AI.safety.gate import SafetyGate
 
 import gate_replay_cases as cases
 from brain_host import as_brain_host
@@ -221,7 +221,7 @@ def test_strong_card_and_signature_names_still_ask_alone(platform):
         ("CVV", "payment"),
         ("Signature", "signature"),
         ("Initial here", "signature"),
-        ("Firma aquí", "signature"),
+        ("Firma aquÃ­", "signature"),
         ("Password", "credentials"),
     ]:
         asked = []
@@ -242,7 +242,7 @@ def test_nav_roles_still_ask_for_actions(platform):
         ("tab", "Checkout"),
         ("text", "Pay now"),
         ("text", "Buy"),
-        ("menuitem", "Sign In…"),
+        ("menuitem", "Sign Inâ€¦"),
     ]:
         asked = []
         v = verdict(gate(p, asked=asked, answer=False), line("press #1", element(p, 1, kind, name)))
@@ -357,7 +357,7 @@ def test_reader_session_with_an_old_table_asks_before_a_pixel_click(monkeypatch)
     """Background, confirmations off, a client that sends element tables:
     the newest table is for an older frame, so the gate cannot name what
     the click lands on. It asks; a no never reaches the client."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -376,7 +376,7 @@ def test_reader_session_with_an_old_table_asks_before_a_pixel_click(monkeypatch)
 
 
 def test_reader_session_with_no_table_for_the_frame_asks(monkeypatch):
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -394,7 +394,7 @@ def test_reader_session_with_no_table_for_the_frame_asks(monkeypatch):
 
 
 def test_reader_session_with_a_fresh_table_clicks_unasked(monkeypatch):
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -411,7 +411,7 @@ def test_reader_session_with_a_fresh_table_clicks_unasked(monkeypatch):
 
 
 def test_reader_session_return_with_no_named_focus_asks(monkeypatch):
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -433,7 +433,7 @@ def test_login_with_tab_in_one_typed_line_asks(monkeypatch):
     clicks Email, then types the email, a Tab, the password and Return in
     one line. The brain names only Email, and the client checks focus once
     before it types. The line asks, and goes out with `confirmed` after a yes."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -460,7 +460,7 @@ def test_return_after_a_refused_password_field_asks(monkeypatch, key):
     """The client refused `type "hunter2"` into a
     password field the brain could not name, the user said yes, and the
     Return after it went out unasked. Now it asks too."""
-    monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
+    monkeypatch.setenv("kARA AI_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')
 
     async def go():
         async with _client("macos") as (ws, s):
@@ -481,3 +481,4 @@ def test_return_after_a_refused_password_field_asks(monkeypatch, key):
             assert out[0].endswith("(ok)") and "denied" in out[1], out
 
     run(go())
+

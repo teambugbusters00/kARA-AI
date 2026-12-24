@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-import FreefallCore
+@testable import kARA AIClient
+import kARA AICore
 
 /// No screen capture or system permission prompt. Only exercise the failure callback.
 @MainActor
@@ -18,7 +18,7 @@ import FreefallCore
         var logs: [String] = []
         session.events.error = { errors.append($0) }
         session.events.log = { logs.append($0) }
-        let refused = NSError(domain: "Freefall", code: 2, userInfo: [NSLocalizedDescriptionKey: "PrivateTestTarget"])
+        let refused = NSError(domain: "kARA AI", code: 2, userInfo: [NSLocalizedDescriptionKey: "PrivateTestTarget"])
         session.captureStartFailed(source, error: refused, permitted: false)
         session.captureStartFailed(source, error: refused, permitted: false)
         #expect(!session.capturing)
@@ -38,7 +38,7 @@ import FreefallCore
         session.capturer = source
         var errors: [String] = []
         session.events.error = { errors.append($0.message) }
-        session.captureStartFailed(source, error: NSError(domain: "Freefall", code: 2), permitted: true)
+        session.captureStartFailed(source, error: NSError(domain: "kARA AI", code: 2), permitted: true)
         session.captureStartFailed(source, error: NSError(domain: "Different", code: 2), permitted: true)
         #expect(errors == ["Choose an app to share", "Screen capture failed. Try reconnecting."])
         #expect(session.configCapture().mode == .app && session.configCapture().targetApp == nil)
@@ -60,3 +60,4 @@ import FreefallCore
         #expect(session.capturing && errors.isEmpty)
     }
 }
+

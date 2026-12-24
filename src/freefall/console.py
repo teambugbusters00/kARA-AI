@@ -1,4 +1,4 @@
-"""How wide text is on a terminal.
+﻿"""How wide text is on a terminal.
 
 `len()` counts code points; a terminal counts columns. A CJK character or an
 emoji takes two, a combining mark none, so anything padded with `len()` goes
@@ -7,7 +7,7 @@ the timing table the numbers then sit under the wrong heading, which reads as
 the wrong number.
 
 A zero-width joiner sequence (a family emoji, a flag) counts its parts here
-rather than as the one glyph a terminal draws. Nothing Freefall prints is
+rather than as the one glyph a terminal draws. Nothing kARA AI prints is
 built from those.
 """
 
@@ -54,3 +54,4 @@ def pad(text: str, width: int, align: str = "<") -> str:
         left = fill // 2
         return " " * left + text + " " * (fill - left)
     return text + " " * fill
+

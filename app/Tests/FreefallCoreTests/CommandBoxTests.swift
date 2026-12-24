@@ -1,7 +1,7 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 // A 14-inch MacBook Pro screen (points): the notch spans x 680...832 at the top.
 private let screen = CGRect(x: 0, y: 0, width: 1512, height: 982)
@@ -119,12 +119,12 @@ private func floating(_ size: CGSize, on visible: CGRect) -> CGRect {
 
 @Test func openShortcutDefaultsToShiftCommandSpaceAndKeepsAnExplicitNone() throws {
     #expect(CompanionSettings().open == Shortcut.defaultOpen)
-    #expect(Shortcut.defaultOpen.display == "⇧⌘Space")
+    #expect(Shortcut.defaultOpen.display == "â‡§âŒ˜Space")
     #expect(ShortcutRules.conflict(Shortcut.defaultOpen) == nil)
-    // Never the talk shortcut on any Mac: ⌃Space, or ⌃⇧Space where macOS holds ⌃Space.
+    // Never the talk shortcut on any Mac: âŒƒSpace, or âŒƒâ‡§Space where macOS holds âŒƒSpace.
     #expect(Shortcut.defaultOpen != Shortcut.defaultTalk)
     #expect(Shortcut.defaultOpen != Shortcut(keyCode: 49, modifiers: [.control, .shift]))
-    // Not a VoiceOver command (⌃⌥ is the VoiceOver modifier) or an input-source default (⌃Space, ⌃⌥Space).
+    // Not a VoiceOver command (âŒƒâŒ¥ is the VoiceOver modifier) or an input-source default (âŒƒSpace, âŒƒâŒ¥Space).
     #expect(!Shortcut.defaultOpen.modifiers.isSuperset(of: [.control, .option]))
     #expect(ShortcutRules.allowed(Shortcut.defaultOpen, others: [Shortcut.defaultTalk]))
     // Settings saved before the shortcut existed get it.
@@ -173,10 +173,11 @@ private func floating(_ size: CGSize, on visible: CGRect) -> CGRect {
         .contains("Settings > Shortcuts") == true)
 }
 
-@Test func everyFreefallShortcutNeedsItsOwnKeys() {
+@Test func everykARA AIShortcutNeedsItsOwnKeys() {
     let c = ShortcutRules.conflict(Shortcut.defaultTalk, others: [Shortcut.defaultTalk])
     #expect(c?.blocking == true)
-    #expect(c?.message.contains("already a Freefall shortcut") == true)
+    #expect(c?.message.contains("already a kARA AI shortcut") == true)
     #expect(!ShortcutRules.allowed(Shortcut(keyCode: 53, modifiers: [.control]), others: []))  // Esc
     #expect(!ShortcutRules.allowed(Shortcut("cmd+space")!, others: []))  // Spotlight
 }
+

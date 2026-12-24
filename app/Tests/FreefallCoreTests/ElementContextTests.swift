@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// What the client tells the brain's safety gate about an element besides
 /// its name (tests/test_gate_bypasses.py replays the brain side).
@@ -17,8 +17,8 @@ import Testing
     }
 
     @Test func dialogTextIsTitleThenTextsOnOneCappedLine() {
-        let t = ElementContext.dialogText(title: "", texts: ["Delete “Report 12”?", "This  cannot\nbe undone.", "Delete “Report 12”?"])
-        #expect(t == "Delete “Report 12”? This cannot be undone.")
+        let t = ElementContext.dialogText(title: "", texts: ["Delete â€œReport 12â€?", "This  cannot\nbe undone.", "Delete â€œReport 12â€?"])
+        #expect(t == "Delete â€œReport 12â€? This cannot be undone.")
         #expect(ElementContext.dialogText(title: "Warning", texts: [String(repeating: "x", count: 500)]).count == ElementContext.dialogLimit)
     }
 
@@ -40,11 +40,12 @@ import Testing
 
     @Test func clientStateCarriesTheFocusAndItsDialog() throws {
         let s = ClientState(held: [], frontmostApp: nil, pointerX: 1, pointerY: 2, axFocus: (role: "AXButton", title: "OK"),
-                            focusContext: "Delete “Report 12”? This cannot be undone.")
+                            focusContext: "Delete â€œReport 12â€? This cannot be undone.")
         let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(s)) as? [String: Any]
         let focus = json?["ax_focus"] as? [String: String]
-        #expect(focus == ["role": "AXButton", "title": "OK", "context": "Delete “Report 12”? This cannot be undone."])
+        #expect(focus == ["role": "AXButton", "title": "OK", "context": "Delete â€œReport 12â€? This cannot be undone."])
         let bare = ClientState(held: [], frontmostApp: nil, pointerX: 1, pointerY: 2, axFocus: (role: "AXButton", title: "OK"), focusContext: " ")
         #expect(bare.ax_focus?.context == nil)
     }
 }
+

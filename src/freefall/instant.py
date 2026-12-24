@@ -1,4 +1,4 @@
-"""Instant commands: a small English grammar matched before any model call.
+﻿"""Instant commands: a small English grammar matched before any model call.
 
     open <app or folder>       -> open "<name>"
     scroll up|down [N]         -> scroll X Y 0 DY   (N notches of 3 lines, default 3)
@@ -7,7 +7,7 @@
     next tab | previous tab    -> press control+tab | press control+shift+tab
     zoom in | zoom out         -> press cmd+= | press cmd+-   (ctrl on Windows and Linux)
     find | open the find bar | go back | go forward | reload | new tab | undo
-    (and Spanish: buscar en esta página, atrás, adelante, recargar, nueva pestaña, deshacer)
+    (and Spanish: buscar en esta pÃ¡gina, atrÃ¡s, adelante, recargar, nueva pestaÃ±a, deshacer)
                                -> press cmd+f | cmd+[ | cmd+] | cmd+r | cmd+t | cmd+z
                                   (ctrl+f, alt+left, alt+right, ctrl+r, ctrl+t, ctrl+z off macOS)
                                   all but undo only in a known browser (is_browser)
@@ -53,7 +53,7 @@ _TASKY = re.compile(
 )
 _ARTICLE = re.compile(r"^(a|an|the|my|some|this|that|new)\b", re.I)
 _OPEN_NAME = re.compile(r"^[\w .'&+~/-]+$")
-_POLITE = re.compile(r"^(?:please\s+|hey\s+freefall[,\s]+|freefall[,\s]+|can you\s+|could you\s+)+", re.I)
+_POLITE = re.compile(r"^(?:please\s+|hey\s+kARA AI[,\s]+|kARA AI[,\s]+|can you\s+|could you\s+)+", re.I)
 # For trailing words (also app, folder and key below), match only the last
 # separator and strip the rest. On a miss, \s+ retries at every space in a run.
 _PLEASE_SUFFIX = re.compile(r"\splease[.!]*$", re.I)
@@ -80,15 +80,15 @@ _SHORTCUT_PHRASES = {
     "find": (
         r"find|find\s+(?:on|in)\s+(?:this\s+|the\s+)?page|(?:open|show)\s+(?:the\s+)?find(?:\s+bar)?"
         r"|search\s+(?:on\s+)?(?:this|the)\s+page"
-        r"|abr[ea]\s+(?:la\s+)?barra\s+de\s+b[uú]squeda|buscar\s+en\s+(?:la|esta)\s+p[aá]gina"
+        r"|abr[ea]\s+(?:la\s+)?barra\s+de\s+b[uÃº]squeda|buscar\s+en\s+(?:la|esta)\s+p[aÃ¡]gina"
     ),
-    "back": r"(?:go\s+)?back|go\s+back\s+a\s+page|(?:ir\s+)?atr[aá]s|vuelve\s+atr[aá]s|volver(?:\s+atr[aá]s)?|regresar",
+    "back": r"(?:go\s+)?back|go\s+back\s+a\s+page|(?:ir\s+)?atr[aÃ¡]s|vuelve\s+atr[aÃ¡]s|volver(?:\s+atr[aÃ¡]s)?|regresar",
     "forward": r"go\s+forward|(?:ir\s+)?adelante|avanzar",  # a bare "forward" could mean an email
     "reload": (
         r"(?:reload|refresh)(?:\s+(?:the|this)\s+page)?"
-        r"|(?:recarga|recargar|actualiza|actualizar)(?:\s+(?:la|esta)\s+p[aá]gina)?"
+        r"|(?:recarga|recargar|actualiza|actualizar)(?:\s+(?:la|esta)\s+p[aÃ¡]gina)?"
     ),
-    "new_tab": r"(?:open\s+)?(?:a\s+)?new\s+tab|(?:abr[ea]\s+)?(?:una\s+)?nueva\s+pesta[nñ]a",
+    "new_tab": r"(?:open\s+)?(?:a\s+)?new\s+tab|(?:abr[ea]\s+)?(?:una\s+)?nueva\s+pesta[nÃ±]a",
     "undo": r"undo(?:\s+(?:that|it|this))?|deshac(?:er|e)(?:\s+eso)?",
 }
 _SHORTCUT = re.compile("^(?:" + "|".join(f"(?P<{name}>{rx})" for name, rx in _SHORTCUT_PHRASES.items()) + ")$", re.I)
@@ -180,9 +180,9 @@ class Intent:
 
 def _quoted(s: str) -> str | None:
     s = s.strip()
-    if len(s) >= 2 and s[0] == s[-1] and s[0] in "\"'“":
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in "\"'â€œ":
         return s[1:-1]
-    if len(s) >= 2 and s[0] == "“" and s[-1] == "”":
+    if len(s) >= 2 and s[0] == "â€œ" and s[-1] == "â€":
         return s[1:-1]
     return None
 
@@ -235,7 +235,7 @@ def match(
                     link = retry
             if link:
                 return Intent("open", text=link)
-    s = request.replace("’", "'").rstrip(" .!").strip()
+    s = request.replace("â€™", "'").rstrip(" .!").strip()
     if not s:
         return None
     low = s.lower()
@@ -249,11 +249,11 @@ def match(
     rest = (verb_match.group(2) or "").strip()
 
     # Quoted words are text to act on, never a shortcut ("search 'undo'").
-    if not any(q in s for q in "\"'“”‘«»"):
+    if not any(q in s for q in "\"'â€œâ€â€˜Â«Â»"):
         # Dictation and some keyboards send decomposed accents ("atra" plus a
         # combining acute), which the phrases below never match. Normalise
         # only this copy: the text that gets typed must stay as it was sent.
-        m = _SHORTCUT.match(unicodedata.normalize("NFC", low).lstrip("¡¿").strip())
+        m = _SHORTCUT.match(unicodedata.normalize("NFC", low).lstrip("Â¡Â¿").strip())
         if m and m.lastgroup:
             if m.lastgroup in BROWSER_ONLY and not is_browser(app):
                 # Not here, and not as anything else either: "open the find
@@ -406,8 +406,8 @@ def plan(intent: Intent, width: int, height: int, pointer: tuple[int, int] | Non
     if k == "click":
         if pointer is None:
             raise InstantError(
-                "Point at what to click, then hold the talk keys and say “click”: "
-                "the pointer is not over the screen Freefall sees."
+                "Point at what to click, then hold the talk keys and say â€œclickâ€: "
+                "the pointer is not over the screen kARA AI sees."
             )
         if intent.count == 2:
             return [f"double {x} {y}"]
@@ -442,3 +442,4 @@ def pointer_in_frame(gx: float, gy: float, frame, displays: dict) -> tuple[int, 
     if not (0 <= lx < w_pt and 0 <= ly < h_pt):
         return None
     return int(lx * frame.width / w_pt), int(ly * frame.height / h_pt)
+

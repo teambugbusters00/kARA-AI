@@ -1,8 +1,8 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallApp
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIApp
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Public #1250: a brain started by hand with a hosted planner and an OpenAI
 /// key in its shell uses OpenAI for the safety check and speech-to-text. The
@@ -86,3 +86,4 @@ struct BrainReportedRecipientsTests {
         #expect(here.status == .connected && here.session === s)
     }
 }
+

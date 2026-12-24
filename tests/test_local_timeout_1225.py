@@ -1,4 +1,4 @@
-"""public #1225: a model on this computer gets time to read a screenshot, and
+﻿"""public #1225: a model on this computer gets time to read a screenshot, and
 a timeout says what helps.
 
 On a modest GPU a local vision model can need over a minute before its first
@@ -18,11 +18,11 @@ from brain_host import as_brain_host
 from test_background_recovery import planner
 from test_server import client, send, until
 
-from freefall.config import Config
-from freefall.providers import _http
-from freefall.providers._http import DEFAULT_TIMEOUT, LOCAL_TIMEOUT, timeout_for
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import slow_local_hint, timed_out, with_hint
+from kARA AI.config import Config
+from kARA AI.providers import _http
+from kARA AI.providers._http import DEFAULT_TIMEOUT, LOCAL_TIMEOUT, timeout_for
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.session import slow_local_hint, timed_out, with_hint
 
 
 @pytest.mark.parametrize(
@@ -77,7 +77,7 @@ def test_a_local_model_read_timeout_tells_the_linux_client_what_helps(monkeypatc
             yield ""  # an async generator
 
     planner(monkeypatch, [["done"]], [])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Slow())
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: Slow())
 
     async def run():
         async with client("dry-run", platform="linux") as (ws, s):
@@ -88,3 +88,4 @@ def test_a_local_model_read_timeout_tells_the_linux_client_what_helps(monkeypatc
     error = asyncio.run(run())
     assert "Timeout" in error["message"] or "time" in error["message"]
     assert "--max-width 1280" in error["message"]
+

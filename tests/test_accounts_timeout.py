@@ -1,4 +1,4 @@
-"""A status probe that runs past its deadline is stopped, also where os.killpg does not exist (Windows)."""
+﻿"""A status probe that runs past its deadline is stopped, also where os.killpg does not exist (Windows)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 
-from freefall import accounts
+from kARA AI import accounts
 
 
 def _sleeper(tmp_path, timeout=0.1):
@@ -50,3 +50,4 @@ def test_run_status_kills_the_process_when_killpg_is_missing(monkeypatch):
     monkeypatch.delattr(accounts.os, "killpg", raising=False)
     assert accounts.run_status(["probe"], {}, ".") is None
     assert killed == [True]
+

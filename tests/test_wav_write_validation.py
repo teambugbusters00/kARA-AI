@@ -1,6 +1,6 @@
-import pytest
+﻿import pytest
 
-from freefall.audio.sources import write_wav
+from kARA AI.audio.sources import write_wav
 
 
 @pytest.mark.parametrize(("pcm", "rate"), [(b"\x00", 16000), (b"\x00\x00", 0)])
@@ -11,3 +11,4 @@ def test_invalid_pcm_does_not_replace_an_existing_wav(tmp_path, pcm, rate):
     with pytest.raises(ValueError):
         write_wav(path, pcm, rate)
     assert path.read_bytes() == original
+

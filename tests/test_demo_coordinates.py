@@ -1,13 +1,13 @@
-"""The first-run demo must fit the downscaled screenshot."""
+﻿"""The first-run demo must fit the downscaled screenshot."""
 
 import asyncio
 
 import pytest
 
-from freefall.capture.gate import fit_size
-from freefall.commands import Command, parse_all
-from freefall.providers.fake import DEMO_SCRIPT, FakeProvider, create
-from freefall.types import Frame
+from kARA AI.capture.gate import fit_size
+from kARA AI.commands import Command, parse_all
+from kARA AI.providers.fake import DEMO_SCRIPT, FakeProvider, create
+from kARA AI.types import Frame
 
 
 def reply(provider, *images):
@@ -30,7 +30,7 @@ def reply(provider, *images):
     ],
 )
 def test_demo_fits_latest_frame(monkeypatch, display, target):
-    monkeypatch.delenv("FREEFALL_FAKE_SCRIPT_FILE", raising=False)
+    monkeypatch.delenv("kARA AI_FAKE_SCRIPT_FILE", raising=False)
     provider = create("demo", None)
     w, h = fit_size(*display, 1280)
     normal = Frame(b"", 1280, 720, 0)
@@ -49,3 +49,4 @@ def test_custom_script_keeps_its_coordinates():
     frame = Frame(b"", 1280, 360, 0)
     assert reply(FakeProvider("demo", script=script), frame) == script
     assert reply(FakeProvider("bench", script=DEMO_SCRIPT), frame) == DEMO_SCRIPT
+

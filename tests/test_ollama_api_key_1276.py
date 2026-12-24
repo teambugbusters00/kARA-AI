@@ -1,4 +1,4 @@
-"""public #1276: OLLAMA_API_KEY reaches the `ollama` vendor.
+﻿"""public #1276: OLLAMA_API_KEY reaches the `ollama` vendor.
 
 The OpenAI-compatible provider sends `Authorization: Bearer <key>` when it
 has a key, but `ollama` had no key variable of its own, so an Ollama server
@@ -11,9 +11,9 @@ and test_redact.py.
 
 import pytest
 
-from freefall import providers
-from freefall.config import Config
-from freefall.redact import redact
+from kARA AI import providers
+from kARA AI.config import Config
+from kARA AI.redact import redact
 
 KEYS = ("OLLAMA_API_KEY", "OPENAI_COMPATIBLE_API_KEY")
 
@@ -53,8 +53,9 @@ def test_ollamas_key_goes_to_ollama_only(env):
 
 
 def test_ollama_still_needs_no_key_and_errors_hide_it(env):
-    from freefall.cli import _key_vendor
+    from kARA AI.cli import _key_vendor
 
     assert _key_vendor("ollama:qwen2.5vl:7b") is None  # never "No key for ollama"
     env.setenv("OLLAMA_API_KEY", "ollama-test-key-not-real")
     assert "ollama-test-key-not-real" not in redact("401 from gateway, key ollama-test-key-not-real refused")
+

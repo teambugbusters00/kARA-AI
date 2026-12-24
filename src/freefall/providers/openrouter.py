@@ -1,4 +1,4 @@
-"""OpenRouter: one key, most models. Any model id OpenRouter lists works,
+﻿"""OpenRouter: one key, most models. Any model id OpenRouter lists works,
 e.g. openrouter:google/gemini-3.1-flash-lite or openrouter:qwen/qwen2.5-vl-72b-instruct.
 
 Reasoning is off by default for latency. Some models cannot turn it off
@@ -39,7 +39,7 @@ class OpenRouterProvider(OpenAICompatibleProvider):
         if not self._key:
             raise ProviderError("no OpenRouter API key (set OPENROUTER_API_KEY)")
         h = super().headers()
-        h["x-title"] = "Freefall"
+        h["x-title"] = "kARA AI"
         return h
 
     def payload(self, messages: list[Message], images: Sequence[Frame], max_tokens: int) -> dict:
@@ -85,3 +85,4 @@ async def list_models(base_url: str = "https://openrouter.ai/api/v1") -> list[di
 
 def create(model: str, config) -> OpenRouterProvider:
     return OpenRouterProvider(model, config.api_key("openrouter"), config.base_url("openrouter"))
+

@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// What the companion says when something goes wrong, in two sizes: a plain
 /// line that fits the 40-character overlay label, and the full reason for the
@@ -17,7 +17,7 @@ public struct CompanionNotice: Equatable, Sendable {
         self.full = full
     }
 
-    /// `text` on one line within `limit` characters: whole words, then "…".
+    /// `text` on one line within `limit` characters: whole words, then "â€¦".
     public static func fit(_ text: String, limit: Int = limit) -> String {
         let one = text.split(whereSeparator: \.isNewline).joined(separator: " ")
             .split(separator: " ", omittingEmptySubsequences: true).joined(separator: " ")
@@ -30,7 +30,7 @@ public struct CompanionNotice: Equatable, Sendable {
         }
         if out.isEmpty { out = String(one.prefix(limit - 1)) }  // one long word
         while let last = out.last, ",;:-".contains(last) { out.removeLast() }
-        return out + "…"
+        return out + "â€¦"
     }
 
     // MARK: - Errors from the brain (`error` events)
@@ -104,26 +104,26 @@ public struct CompanionNotice: Equatable, Sendable {
 
     // MARK: - The connection to the brain
 
-    /// Lost the connection; Freefall is trying again by itself.
+    /// Lost the connection; kARA AI is trying again by itself.
     public static func reconnecting(reason: String, attempt: Int, of total: Int) -> CompanionNotice {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         return CompanionNotice(
             short: "Lost the brain. Reconnecting",
-            full: "Freefall lost its connection to the brain" + (why.isEmpty ? "" : " (\(why))")
+            full: "kARA AI lost its connection to the brain" + (why.isEmpty ? "" : " (\(why))")
                 + ". It is reconnecting by itself (try \(attempt) of \(total)). Nothing runs until it is back.")
     }
 
     /// Back after a lost connection.
     public static let reconnected = CompanionNotice(
         short: "Back online",
-        full: "Freefall is connected to the brain again. A task that was running when the connection dropped was stopped; ask again to run it.")
+        full: "kARA AI is connected to the brain again. A task that was running when the connection dropped was stopped; ask again to run it.")
 
     /// Every try failed: the user decides what next.
     public static func gaveUp(reason: String, tries: Int) -> CompanionNotice {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         return CompanionNotice(
             short: "Can't reach the brain",
-            full: "Freefall could not reach the brain after \(tries) tries" + (why.isEmpty ? "" : " (\(why))")
+            full: "kARA AI could not reach the brain after \(tries) tries" + (why.isEmpty ? "" : " (\(why))")
                 + ". Check Settings > Brain, or ask again to try once more.")
     }
 
@@ -152,7 +152,7 @@ public struct CompanionNotice: Equatable, Sendable {
         }
         return CompanionNotice(
             short: "The brain keeps voice local: Live is off",
-            full: "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/freefall/config.toml. "
+            full: "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/kARA AI/config.toml. "
                 + "If you just changed Settings > Voice, try again in a moment.")
     }
 }
@@ -171,3 +171,4 @@ public struct ReconnectPolicy: Equatable, Sendable {
         attempt >= 1 && attempt <= delays.count ? delays[attempt - 1] : nil
     }
 }
+

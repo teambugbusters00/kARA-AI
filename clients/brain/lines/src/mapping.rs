@@ -1,5 +1,5 @@
-//! Screenshot pixels to global display points and back. Port of
-//! `freefall/act/mapping.py`; `tests/parity.rs` checks it against
+﻿//! Screenshot pixels to global display points and back. Port of
+//! `kARA AI/act/mapping.py`; `tests/parity.rs` checks it against
 //! Python on every mapping the suite used.
 //!
 //! The model sees a downscaled screenshot of one display (W x H pixels).
@@ -104,3 +104,4 @@ mod tests {
         assert_eq!(m.to_shot(10.0, 0.5), None);
     }
 }
+

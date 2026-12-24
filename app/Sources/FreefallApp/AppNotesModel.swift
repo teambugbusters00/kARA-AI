@@ -1,6 +1,6 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 
 /// Settings > Privacy's per-app notes: runs the brain's `notes --json` with its
 /// own Python (the bundled one first), off the main thread, and keeps what it
@@ -11,7 +11,7 @@ final class AppNotesModel: ObservableObject {
     @Published private(set) var working = false
     /// The running apps' names, as macOS reports them (localized).
     @Published private(set) var choices: [String] = []
-    private let work = DispatchQueue(label: "ai.freefall.app-notes")
+    private let work = DispatchQueue(label: "ai.kARA AI.app-notes")
     private let appPath: String
 
     init(appPath: String = Bundle.main.bundleURL.path) {
@@ -59,3 +59,4 @@ final class AppNotesModel: ObservableObject {
         }
     }
 }
+

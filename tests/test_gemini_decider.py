@@ -1,4 +1,4 @@
-"""Gemini Decision models on Google's Decisions API (`--decider gemini-decision`).
+﻿"""Gemini Decision models on Google's Decisions API (`--decider gemini-decision`).
 
 Request and reply shapes follow https://aistudio.google.com/docs/decisions-api
 (POST /v1beta/decisions). No real provider call in
@@ -17,12 +17,12 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.config import Config
-from freefall.decide import get_decider
-from freefall.decide.base import MalformedDecision, Question, risk
-from freefall.decide.gemini_decisions import MODEL, GeminiDecider, option_ids
-from freefall.safety import egress
-from freefall.types import Frame
+from kARA AI.config import Config
+from kARA AI.decide import get_decider
+from kARA AI.decide.base import MalformedDecision, Question, risk
+from kARA AI.decide.gemini_decisions import MODEL, GeminiDecider, option_ids
+from kARA AI.safety import egress
+from kARA AI.types import Frame
 
 SECRET = "AIza" + "gemini" * 5  # built at runtime: not a real key
 QUESTIONS = [
@@ -53,7 +53,7 @@ def server(reply, seen=None):
         return reply(request) if callable(reply) else reply
 
     client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
-    with patch("freefall.decide.gemini_decisions.client", return_value=client):
+    with patch("kARA AI.decide.gemini_decisions.client", return_value=client):
         yield
 
 
@@ -185,7 +185,7 @@ def test_registry_and_models():
 
 
 def test_doctor_and_egress_see_the_gemini_key():
-    from freefall.cli import _key_vendor
+    from kARA AI.cli import _key_vendor
 
     assert _key_vendor("gemini:gemini-decision-2") == "gemini"
     assert _key_vendor("gemini-decision") == "gemini"
@@ -209,3 +209,4 @@ def test_option_ids_are_unique():
     ids = option_ids(["option 2", " x ", "ok"])
     assert list(ids.values()) == ["option 2", " x ", "ok"]
     assert len(set(ids)) == 3
+

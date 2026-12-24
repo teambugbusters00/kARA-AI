@@ -1,12 +1,12 @@
-"""A model that needs an API key says so up front, as the `missing_key` error."""
+﻿"""A model that needs an API key says so up front, as the `missing_key` error."""
 
 import asyncio
 
 import pytest
 from test_firstrun import _session
 
-from freefall.config import Config
-from freefall.server.dispatch import MissingKey
+from kARA AI.config import Config
+from kARA AI.server.dispatch import MissingKey
 
 
 def test_missing_key_is_raised_before_any_work(monkeypatch):
@@ -30,3 +30,4 @@ def test_a_keyless_provider_is_not_blocked(monkeypatch):
             s.require_key("fake:demo")  # no key needed: must not raise
 
     asyncio.run(run())
+

@@ -1,10 +1,10 @@
-import Darwin
+﻿import Darwin
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
-/// Starting the local brain the way Freefall.app does. The live tests need the
+/// Starting the local brain the way kARA AI.app does. The live tests need the
 /// repo's .venv (`make app` or `scripts/install.sh --brain`) and are skipped
 /// without it. They bind 127.0.0.1 only and use the scripted demo model or a
 /// synthetic key with no network call.
@@ -16,7 +16,7 @@ import Testing
     static let syntheticKey = "sk-or-v1-synthetic-\(UUID().uuidString)"
 
     func scratchLog(_ name: String) -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("freefall-test-\(name)-\(UUID().uuidString).log")
+        FileManager.default.temporaryDirectory.appendingPathComponent("kARA AI-test-\(name)-\(UUID().uuidString).log")
     }
 
     func freePort() -> Int {
@@ -82,7 +82,7 @@ import Testing
     @Test func notInstalledSaysWhatToRun() {
         let b = BrainProcess()
         b.install = BrainLaunch.Install(python: "/nonexistent/python", root: "/nonexistent")
-        b.bundlePath = "/nonexistent/app/build/Freefall.app"
+        b.bundlePath = "/nonexistent/app/build/kARA AI.app"
         b.logURL = scratchLog("missing")
         #expect(b.start(host: "127.0.0.1", port: freePort(), providerSpec: "fake:demo", keys: [:])
             == .failed(BrainLaunch.notInstalledMessage))
@@ -92,7 +92,7 @@ import Testing
     @Test func brainThatExitsIsExplained() {
         let b = BrainProcess()
         b.install = BrainLaunch.Install(python: "/usr/bin/false")
-        b.bundlePath = "/nonexistent/app/build/Freefall.app"
+        b.bundlePath = "/nonexistent/app/build/kARA AI.app"
         b.logURL = scratchLog("exits")
         b.startTimeout = 5
         guard case .failed(let why) = b.start(host: "127.0.0.1", port: freePort(), providerSpec: "fake:demo", keys: [:]) else {
@@ -105,7 +105,7 @@ import Testing
 
     @Test func userRunBrainGetsNoKeys() {
         let b = BrainProcess()
-        b.isFreefallBrain = { _, _ in true }  // a Freefall brain someone else started
+        b.iskARA AIBrain = { _, _ in true }  // a kARA AI brain someone else started
         b.logURL = scratchLog("foreign")
         let port = freePort()
         let fd = foreignListener(port: port)
@@ -121,7 +121,7 @@ import Testing
         #expect(!asked && b.process == nil)
     }
 
-    // MARK: Only a real Freefall brain on the port
+    // MARK: Only a real kARA AI brain on the port
 
     /// A port whose next one is free too, for the moved-brain tests.
     func freePortPair() -> Int {
@@ -144,7 +144,7 @@ import Testing
         #expect(why.contains("Port 8765 and the next 10") && why.contains("lsof -nP -iTCP:8765") && why.contains("Settings > Brain"))
     }
 
-    @Test func aPlainListenerOrNothingIsNotAFreefallBrain() {
+    @Test func aPlainListenerOrNothingIsNotAkARA AIBrain() {
         let port = freePort()
         #expect(!BrainProcess.probe(host: "127.0.0.1", port: port), "nothing listens")
         let fd = foreignListener(port: port)
@@ -158,12 +158,12 @@ import Testing
         let b = BrainProcess()
         b.logURL = scratchLog("taken")
         b.install = BrainLaunch.Install(python: "/nonexistent/python", root: "/nonexistent")
-        b.bundlePath = "/nonexistent/app/build/Freefall.app"
-        b.isFreefallBrain = { _, _ in false }
+        b.bundlePath = "/nonexistent/app/build/kARA AI.app"
+        b.iskARA AIBrain = { _, _ in false }
         let port = freePortPair()
         let fd = foreignListener(port: port)
         defer { close(fd) }
-        // Not a Freefall brain: never .alreadyRunning; ours is started next to
+        // Not a kARA AI brain: never .alreadyRunning; ours is started next to
         // it (here the brain is not installed, so the start says so).
         #expect(ensure(b, port: port, spec: "fake:demo", keys: { [:] }) == .failed(BrainLaunch.notInstalledMessage))
         #expect(b.lastCommand == nil)
@@ -219,7 +219,7 @@ import Testing
         b.stop()
     }
 
-    @Test(.enabled(if: BrainProcessTests.hasVenv)) func aFreefallBrainSomeoneElseStartedIsRecognisedAndGetsNoKeys() {
+    @Test(.enabled(if: BrainProcessTests.hasVenv)) func akARA AIBrainSomeoneElseStartedIsRecognisedAndGetsNoKeys() {
         let theirs = repoBrain("theirs")
         let port = freePort()
         #expect(theirs.start(host: "127.0.0.1", port: port, providerSpec: "fake:demo", keys: [:]) == .started)
@@ -257,7 +257,7 @@ import Testing
         let pid = try #require(b.process?.processIdentifier)
         // The brain found the key in its environment and says so by name.
         let log = b.logTail()
-        #expect(log.contains("uses OPENROUTER_API_KEY, from Freefall.app (Keychain)"), "log: \(log)")
+        #expect(log.contains("uses OPENROUTER_API_KEY, from kARA AI.app (Keychain)"), "log: \(log)")
         // Never in the log, never in ps-visible arguments.
         #expect(!log.contains(Self.syntheticKey))
         let argv = arguments(of: pid)
@@ -351,13 +351,13 @@ import Testing
 }
 
 /// Real Keychain round trip on a throwaway service. Opt in with
-/// FREEFALL_KEYCHAIN_TESTS=1 (it writes to the login Keychain, then deletes).
+/// kARA AI_KEYCHAIN_TESTS=1 (it writes to the login Keychain, then deletes).
 @Suite(.serialized) struct KeychainStoreTests {
-    static var enabled: Bool { ProcessInfo.processInfo.environment["FREEFALL_KEYCHAIN_TESTS"] == "1" }
+    static var enabled: Bool { ProcessInfo.processInfo.environment["kARA AI_KEYCHAIN_TESTS"] == "1" }
 
     @Test(.enabled(if: KeychainStoreTests.enabled)) func roundTripOnATestService() {
         let saved = KeychainStore.service
-        KeychainStore.service = "ai.freefall.test.\(UUID().uuidString)"
+        KeychainStore.service = "ai.kARA AI.test.\(UUID().uuidString)"
         defer { KeychainStore.service = saved }
         let account = "OPENROUTER_API_KEY"
         #expect(!KeychainStore.has(account: account))
@@ -373,3 +373,4 @@ import Testing
         #expect(KeychainStore.keys(for: ["A", "B", "C"], read: read) == ["A": "x"])
     }
 }
+

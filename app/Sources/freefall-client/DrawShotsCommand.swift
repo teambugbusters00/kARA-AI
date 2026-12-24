@@ -1,9 +1,9 @@
-import AppKit
-import FreefallClient
-import FreefallCore
+﻿import AppKit
+import kARA AIClient
+import kARA AICore
 import SwiftUI
 
-/// `freefall-client draw-shots --fixture PATH [--fixture-dark PATH] --out DIR`
+/// `kARA AI-client draw-shots --fixture PATH [--fixture-dark PATH] --out DIR`
 ///
 /// Screenshots of every drawing over FixtureApp, rendered offscreen with
 /// ImageRenderer: the background is FixtureApp's own render
@@ -125,3 +125,4 @@ enum DrawShotsCommand {
         }
     }
 }
+

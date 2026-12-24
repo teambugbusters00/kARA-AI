@@ -1,4 +1,4 @@
-"""The website states the current release facts: Freefall runs on Mac, Windows and Linux.
+﻿"""The website states the current release facts: kARA AI runs on Mac, Windows and Linux.
 
 AI answers quote these pages, so a page that still reads "macOS only" or names an old
 release as the newest gets repeated as fact.
@@ -18,26 +18,26 @@ REPO_URL = r"(?:\{\{REPO_URL\}\}|https://github\.com/[\w.-]+/[\w.-]+)"
 # The vendor app's name in page paths, split so the public export's renames leave it as is.
 VENDOR = "sky" + "dive"
 
-# Pages that compare Freefall with other products: their first paragraph answers
-# what Freefall is and where it runs.
+# Pages that compare kARA AI with other products: their first paragraph answers
+# what kARA AI is and where it runs.
 ANSWER_FIRST = [
     f"best-openai-{VENDOR}-alternatives/index.html",
-    "freefall-vs-opensky/index.html",
-    f"freefall-vs-openai-{VENDOR}/index.html",
+    "kARA AI-vs-opensky/index.html",
+    f"kARA AI-vs-openai-{VENDOR}/index.html",
     f"openai-{VENDOR}-alternative-windows/index.html",
     f"openai-{VENDOR}-alternative-linux/index.html",
 ]
 
-# Phrases from before v0.3.0 that would tell a reader Freefall is Mac-only or out of date.
+# Phrases from before v0.3.0 that would tell a reader kARA AI is Mac-only or out of date.
 STALE = [
-    "Freefall runs on macOS today",
-    "Freefall runs on macOS 14 or later, and Windows",
+    "kARA AI runs on macOS today",
+    "kARA AI runs on macOS 14 or later, and Windows",
     "in preview from v0.2.0",
     "v0.2.0 adds",
     "1,200+",
     "190+ forks",
-    "Freefall is built from source today",
-    # Star and fork counts from 17 Dec 2026: Freefall, Opensky, DeskDive.
+    "kARA AI is built from source today",
+    # Star and fork counts from 17 Dec 2026: kARA AI, Opensky, DeskDive.
     "24,000+",
     "4,300+ forks",
     "4,400+ stars",
@@ -88,7 +88,7 @@ def test_comparison_pages_answer_first_with_all_three_platforms():
         text = (SITE / rel).read_text(encoding="utf-8")
         after_h1 = text.split("</h1>", 1)[1]
         first = re.search(r"<p[^>]*>(.*?)</p>", after_h1, re.S).group(1)
-        assert "Freefall" in first, rel
+        assert "kARA AI" in first, rel
         assert "Mac, Windows and Linux" in first, rel
 
 
@@ -97,12 +97,12 @@ def test_platform_pages_name_the_downloads_first_and_give_install_steps():
     for rel in (
         f"openai-{VENDOR}-alternative-windows/index.html",
         f"openai-{VENDOR}-alternative-linux/index.html",
-        "freefall-vs-opensky/index.html",
+        "kARA AI-vs-opensky/index.html",
     ):
         text = (SITE / rel).read_text(encoding="utf-8")
         first = re.search(r"<p[^>]*>(.*?)</p>", text.split("</h1>", 1)[1], re.S).group(1)
-        assert "Freefall-windows-x64.msi" in first, rel
-        assert "Freefall-linux-x86_64.AppImage" in first, rel
+        assert "kARA AI-windows-x64.msi" in first, rel
+        assert "kARA AI-linux-x86_64.AppImage" in first, rel
         assert 'id="install"' in text, rel
 
 
@@ -114,7 +114,8 @@ def test_home_page_has_a_dated_whats_new_linking_the_release():
     assert re.search(REPO_URL + r"/releases/tag/v0\.3\.0", section)
 
 
-def test_llms_txt_says_freefall_is_not_macos_only():
+def test_llms_txt_says_kARA AI_is_not_macos_only():
     text = (SITE / "llms.txt").read_text(encoding="utf-8")
     assert "Mac, Windows and Linux" in text.split("\n\n", 2)[1]
     assert "not macOS only" in text
+

@@ -1,4 +1,4 @@
-"""Every spec name maps to the vendor whose key it reads.
+﻿"""Every spec name maps to the vendor whose key it reads.
 
 A spec name with no alias in cli._key_vendor looks up a key under its own name
 (say "openai-responses"), finds none, and the app refuses it with "No key"
@@ -10,12 +10,12 @@ import asyncio
 import pytest
 from test_firstrun import ALL_OK, _clear_keys, _session
 
-from freefall.cli import _key_vendor, _vendor_has_key, doctor_fixes, serve_notes
-from freefall.config import DEFAULT_KEY_ENVS, Config
-from freefall.decide import DECIDERS
-from freefall.live import LIVE_VENDORS
-from freefall.providers import VENDORS
-from freefall.server.dispatch import MissingKey
+from kARA AI.cli import _key_vendor, _vendor_has_key, doctor_fixes, serve_notes
+from kARA AI.config import DEFAULT_KEY_ENVS, Config
+from kARA AI.decide import DECIDERS
+from kARA AI.live import LIVE_VENDORS
+from kARA AI.providers import VENDORS
+from kARA AI.server.dispatch import MissingKey
 
 # STT vendors make_stt accepts (audio/stt.py). groq has no default key env:
 # its endpoint and key both come from config (base_urls, key_envs).
@@ -66,4 +66,5 @@ def test_doctor_compares_the_key_vendor_with_the_app_provider(monkeypatch):
     assert all("only for a brain you start in this terminal" not in f for f in fixes)
     # A different key in the app still gets the note.
     fixes = doctor_fixes(ALL_OK, set(), {"ollama"}, cfg, app=("OpenRouter", False))
-    assert fixes[0].endswith("This is only for a brain you start in this terminal: Freefall.app uses OpenRouter.")
+    assert fixes[0].endswith("This is only for a brain you start in this terminal: kARA AI.app uses OpenRouter.")
+

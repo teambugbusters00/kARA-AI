@@ -1,4 +1,4 @@
-//! X11 backends (Linux only): the window list, full-screen capture from the
+﻿//! X11 backends (Linux only): the window list, full-screen capture from the
 //! root window, Private-mode capture from the target's own window pixmaps
 //! (Composite), XTest input for drive mode and the XInput2 monitor.
 //!
@@ -11,10 +11,10 @@ use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::Sender;
 use std::time::Instant;
 
-use freefall_client_core::backend::{Capture, Frame, Input};
-use freefall_client_core::plan::PlannedEvent;
-use freefall_client_core::privacy::{CapturePlan, ProcessProbe, TargetBinding, WindowInfo, black_out};
-use freefall_client_core::protocol::{DisplayInfo, Mode};
+use kARA AI_client_core::backend::{Capture, Frame, Input};
+use kARA AI_client_core::plan::PlannedEvent;
+use kARA AI_client_core::privacy::{CapturePlan, ProcessProbe, TargetBinding, WindowInfo, black_out};
+use kARA AI_client_core::protocol::{DisplayInfo, Mode};
 use x11rb::connection::{Connection, RequestConnection};
 use x11rb::protocol::Event;
 use x11rb::protocol::composite::{self, ConnectionExt as _};
@@ -807,7 +807,7 @@ pub fn start_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
         .check()
         .map_err(e)?;
     std::thread::Builder::new()
-        .name("freefall-xi2-monitor".into())
+        .name("kARA AI-xi2-monitor".into())
         .spawn(move || {
             let start = Instant::now();
             loop {
@@ -833,3 +833,4 @@ pub fn start_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
         .map_err(|err| format!("monitor thread: {err}"))?;
     Ok(())
 }
+

@@ -1,4 +1,4 @@
-"""The CLI planner stops when an action fails or the user declines it.
+﻿"""The CLI planner stops when an action fails or the user declines it.
 
 Ports public #296 (Theskr142). A declined or failed line inside `point`
 already stops the run (#92); this covers every mutating line. The app's
@@ -13,11 +13,11 @@ import time
 
 import pytest
 
-from freefall.act import windows
-from freefall.brain import loop
-from freefall.brain.loop import RETURN_KEYCODES
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
+from kARA AI.act import windows
+from kARA AI.brain import loop
+from kARA AI.brain.loop import RETURN_KEYCODES
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
 
 from coarse_clock import as_windows_clock
 from test_brain import make
@@ -27,8 +27,8 @@ def run_with_the_cli_monitor(brain, task, setup=None):
     """brain.run with the CLI's input monitor wiring (cli.watch_user_input):
     monitor events reach brain.interrupt on the loop, and a type line stops
     only on a takeover the brain did not ignore. Fake input only."""
-    from freefall.act.interrupt import UserInputMonitor
-    from freefall.cli import watch_user_input
+    from kARA AI.act.interrupt import UserInputMonitor
+    from kARA AI.cli import watch_user_input
 
     monitor = UserInputMonitor(brain.killswitch)
 
@@ -64,7 +64,7 @@ def test_user_takeover_during_typing_stops_the_line_and_queued_enter():
 
 
 def test_esc_twice_during_typing_still_stops_the_run_with_its_own_reason():
-    from freefall.act.interrupt import ESC_KEYCODE
+    from kARA AI.act.interrupt import ESC_KEYCODE
 
     script = 'type "' + "x" * 45 + '"\npress return\ndone "filled"\n'
     brain, provider, backend, _ = make(script, dry_run=False, app_response_timeout_s=0.01)
@@ -198,7 +198,7 @@ def test_failed_cli_open_cannot_type_in_the_previous_app():
     assert backend.posted == []
     assert result.status == "stopped" and "open" in result.summary
     assert [t.command for t in result.timings] == ['open "Example"']
-    assert "needs the Freefall app client" in result.timings[0].extra["error"]
+    assert "needs the kARA AI app client" in result.timings[0].extra["error"]
 
 
 def test_declined_step_does_not_run_following_keys_or_retry():
@@ -364,3 +364,4 @@ def test_takeover_while_the_gate_decides_skips_the_typing_line():
     asyncio.run(brain.run("fill the form"))
     assert backend.posted == []
     assert any(line.endswith("(skipped: interrupted)") and line.startswith("type") for line in brain.confirmed)
+

@@ -1,4 +1,4 @@
-"""A streamed plan never runs the same action twice: repeated and reordered
+﻿"""A streamed plan never runs the same action twice: repeated and reordered
 chunks, a reply that starts over (reconnect, retried turn), a tool call
 delivered again (Codex, Live) each run a line once."""
 
@@ -6,10 +6,10 @@ import asyncio
 
 import pytest
 
-from freefall.brain.stream_guard import StreamGuard
-from freefall.live.base import LiveEvent
-from freefall.providers.base import Delta
-from freefall.providers.fake import FakeProvider, unreliable
+from kARA AI.brain.stream_guard import StreamGuard
+from kARA AI.live.base import LiveEvent
+from kARA AI.providers.base import Delta
+from kARA AI.providers.fake import FakeProvider, unreliable
 from test_brain import _clicks, _live
 
 PLAN = 'click 100 200\ntype "cats"\nclick 300 400\npress return\ndone "searched"\n'
@@ -139,7 +139,7 @@ def test_lines_after_a_lost_chunk_never_run():
 
 
 def test_a_live_tool_call_delivered_again_runs_once():
-    from freefall.live.agent import LiveAgent
+    from kARA AI.live.agent import LiveAgent
 
     ran, replies = [], []
 
@@ -198,7 +198,7 @@ def _codex(turn):
 def _call(rid, call, lines):
     from test_chatgpt_provider import note
 
-    return {"id": rid, **note("item/tool/call", callId=call, tool="freefall_commands", arguments={"lines": lines})}
+    return {"id": rid, **note("item/tool/call", callId=call, tool="kARA AI_commands", arguments={"lines": lines})}
 
 
 def test_a_codex_tool_call_delivered_again_runs_once():
@@ -287,3 +287,4 @@ def test_chat_text_from_a_failed_codex_attempt_is_dropped():
 
     text, _ = _codex(turn)
     assert text == 'click 1 1\ndone "ok"\n'
+

@@ -1,4 +1,4 @@
-"""Drawing with the mouse: never a signature, and a stroke limit in code.
+﻿"""Drawing with the mouse: never a signature, and a stroke limit in code.
 
 Follow-up to #252. Drawing a signature signs for the user, so the prompt no
 longer offers a signature box as a place to draw and says a signature is never
@@ -13,13 +13,13 @@ import re
 
 import pytest
 
-from freefall.brain.prompt import DRAW_IN_APP, system_prompt
-from freefall.commands import MAX_STROKE_POINTS, MAX_STROKES_PER_TURN
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import Session
-from freefall.types import Frame
-from freefall.decide.fake import FakeDecider
+from kARA AI.brain.prompt import DRAW_IN_APP, system_prompt
+from kARA AI.commands import MAX_STROKE_POINTS, MAX_STROKES_PER_TURN
+from kARA AI.config import Config
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.server.session import Session
+from kARA AI.types import Frame
+from kARA AI.decide.fake import FakeDecider
 from test_brain import _live as _brain_live
 from test_brain import _screen_moves_after_each_action
 
@@ -211,3 +211,4 @@ def test_in_the_app_a_skipped_stroke_gets_no_command_id_and_does_not_stop_the_ta
     result, sent, brain = asyncio.run(run())
     assert len([line for line in sent if line.startswith("drag")]) == MAX_STROKES_PER_TURN
     assert result.status == "done" and not brain.killswitch.stopped
+

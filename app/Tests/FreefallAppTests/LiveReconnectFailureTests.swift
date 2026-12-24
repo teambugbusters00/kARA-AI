@@ -1,8 +1,8 @@
-import Foundation
-import FreefallClient
-import FreefallCore
+﻿import Foundation
+import kARA AIClient
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// Follow-up to the #435 port: a mode change reconnects Live, and if the
 /// brain then fails to start, Live must turn off and close the mic instead of
@@ -41,3 +41,4 @@ import Testing
     state.connect()
     #expect(state.status == .unreachable("The brain could not start.") && !state.live)
 }
+

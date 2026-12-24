@@ -1,4 +1,4 @@
-"""A reply cut at the output token limit never runs its half-written last
+﻿"""A reply cut at the output token limit never runs its half-written last
 line (public #1483): `click 640 300` cut to `click 640 3` is a valid command
 the model never meant. The finished lines before the cut still run."""
 
@@ -6,8 +6,8 @@ import asyncio
 
 import pytest
 
-from freefall.providers import get_provider
-from freefall.providers.fake import FakeProvider
+from kARA AI.providers import get_provider
+from kARA AI.providers.fake import FakeProvider
 from test_brain import _clicks, _live
 import test_providers
 from test_providers import cfg_with, collect, sse
@@ -109,3 +109,4 @@ def _fill(value, stop):
     if isinstance(value, list):
         return [_fill(v, stop) for v in value]
     return stop if value == "{stop}" else value
+

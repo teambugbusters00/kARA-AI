@@ -1,4 +1,4 @@
-"""The default model: the benchmark's best for the first provider that works.
+﻿"""The default model: the benchmark's best for the first provider that works.
 
 Defaults come from model_picks.json (written by scripts/bench_report.py from
 the planner benchmark): per provider the best overall, best value and best
@@ -11,7 +11,7 @@ its own: it stays on that default and asks for its key, because a client
 without a consent step (the Windows and Linux ones) could otherwise send the
 screen to a company the user never chose. `pick` is the app's rule, kept here
 in step with `ModelChoice.firstWorking`
-(app/Sources/FreefallCore/ModelChoice.swift), which runs it before its
+(app/Sources/kARA AICore/ModelChoice.swift), which runs it before its
 consent step:
 
 1. Providers with a key whose best overall pick passed every safety check,
@@ -151,3 +151,4 @@ def pick(
     if vision := vision_model(ollama_models()):
         return f"ollama:{vision}"
     return DEMO_SPEC
+

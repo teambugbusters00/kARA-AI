@@ -1,5 +1,5 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 
 /// Exact names published by the application, including those for locales
 /// other than the current user's. No substring or frontmost-app fallback.
@@ -62,3 +62,4 @@ enum ApplicationNames {
         return .app(path: url.path)
     }
 }
+

@@ -1,5 +1,5 @@
-"""Live mode: one always-on realtime session (voice + screen) that acts
-through Freefall line commands. See the Live mode section of the README."""
+﻿"""Live mode: one always-on realtime session (voice + screen) that acts
+through kARA AI line commands. See the Live mode section of the README."""
 
 from __future__ import annotations
 
@@ -65,3 +65,4 @@ def fallbacks(spec: str | None) -> tuple[str, ...]:
     """Specs to try, in order, after `spec` fails to connect."""
     vendor, model = split_spec(spec or DEFAULT_LIVE)
     return FALLBACKS.get((LIVE_VENDORS.get(vendor, ""), model), ())
+

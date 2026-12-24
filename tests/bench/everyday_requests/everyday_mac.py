@@ -1,6 +1,6 @@
-"""A small simulated Mac for the everyday-requests bench.
+﻿"""A small simulated Mac for the everyday-requests bench.
 
-It stands where the Freefall app's client would: it takes the brain's
+It stands where the kARA AI app's client would: it takes the brain's
 `computer.commands`, changes its own state the way the Mac client would
 (Background: `open` launches without coming to the front, and keys go to the
 app last opened or clicked; Drive: `open` brings the app forward), answers
@@ -178,3 +178,4 @@ class FakeMac:
             return True, None, observed
         # say, done, note, wait, answer: nothing on screen changes here.
         return True, None, {"via": "noop"}
+

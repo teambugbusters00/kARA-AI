@@ -1,4 +1,4 @@
-//! Differential test for phase 2b: element tables, the element store,
+﻿//! Differential test for phase 2b: element tables, the element store,
 //! input event plans, the screenshot mapping and the draw budget, against
 //! the Python brain's answers in `tests/fixtures/lines_cases.json` (`act`).
 //!
@@ -11,11 +11,11 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use freefall_lines::draw::DrawBudget;
-use freefall_lines::elements::{ElementStore, ElementTable, clean_text, element_role, parse_table};
-use freefall_lines::events::{HeldState, OsEvent, PlanError, plan_events, release_all};
-use freefall_lines::keys::{KEY_NAMES, MODIFIER_FLAGS, key_code};
-use freefall_lines::mapping::Mapping;
+use kARA AI_lines::draw::DrawBudget;
+use kARA AI_lines::elements::{ElementStore, ElementTable, clean_text, element_role, parse_table};
+use kARA AI_lines::events::{HeldState, OsEvent, PlanError, plan_events, release_all};
+use kARA AI_lines::keys::{KEY_NAMES, MODIFIER_FLAGS, key_code};
+use kARA AI_lines::mapping::Mapping;
 use serde_json::{Map, Value, json};
 
 fn act() -> Value {
@@ -396,3 +396,4 @@ fn key_codes_and_flags_match_python() {
         assert_eq!(flags[*k].as_u64(), Some(*f), "{k}");
     }
 }
+

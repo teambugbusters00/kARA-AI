@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 @Suite struct ParserTests {
     func cmd(_ s: String, w: Int? = nil, h: Int? = nil) -> Command? { CommandParser.parse(s, width: w, height: h)?.command }
@@ -46,7 +46,7 @@ import Testing
         #expect(cmd("1. click 10 20") == .click(x: 10, y: 20, button: .left, count: 1))
         #expect(cmd("`click 10 20`") == .click(x: 10, y: 20, button: .left, count: 1))
         #expect(cmd("click(10, 20)") == .click(x: 10, y: 20, button: .left, count: 1))
-        #expect(cmd("type “smart quotes”") == .type(text: "smart quotes"))
+        #expect(cmd("type â€œsmart quotesâ€") == .type(text: "smart quotes"))
         #expect(cmd("doubleclick 3 4") == .double(x: 3, y: 4))
         #expect(cmd("rightclick 3 4") == .click(x: 3, y: 4, button: .right, count: 1))
         #expect(cmd("hotkey cmd+c") == .press(keys: ["cmd", "c"]))
@@ -91,7 +91,7 @@ import Testing
 
     @Test func keys() {
         #expect(Keys.normalize("Ctrl") == "control")
-        #expect(Keys.normalize("⌘") == "cmd")
+        #expect(Keys.normalize("âŒ˜") == "cmd")
         #expect(Keys.normalize("nope") == nil)
         #expect(Keys.parseCombo("+") == nil)
         #expect(Keys.parseCombo("plus") == ["+"])
@@ -101,3 +101,4 @@ import Testing
         #expect(Keys.codes["return"] == 36)
     }
 }
+

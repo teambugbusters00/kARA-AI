@@ -1,8 +1,8 @@
-import FreefallClient
-import FreefallCore
+﻿import kARA AIClient
+import kARA AICore
 import SwiftUI
 
-/// The one plain screen shown once before any frame is sent: what Freefall
+/// The one plain screen shown once before any frame is sent: what kARA AI
 /// sends, and to whom, with a way to switch to Private mode.
 struct ShareConsent: View {
     @ObservedObject var state: AppState
@@ -61,7 +61,7 @@ struct DisclosureView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 DropMark(size: 28)
-                Text("Before Freefall starts").font(T.title).foregroundStyle(P.ink)
+                Text("Before kARA AI starts").font(T.title).foregroundStyle(P.ink)
             }
             .padding(.bottom, 14)
             ShareConsent(state: state, accepted: done)
@@ -72,3 +72,4 @@ struct DisclosureView: View {
         .background(P.surface)
     }
 }
+

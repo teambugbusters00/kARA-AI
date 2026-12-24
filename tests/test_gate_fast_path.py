@@ -1,4 +1,4 @@
-"""
+﻿"""
 
 Only `press #N` on, and `type #N` of one plain line into, a named, ordinary
 text field (text field or search field) skips the decider call. Pixel clicks
@@ -14,11 +14,11 @@ import json
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate, fast_name_ok, plain_line
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate, fast_name_ok, plain_line
 
 from brain_host import as_brain_host
 from test_elements import FIELD, SEARCH, SEND, client, payload
@@ -87,7 +87,7 @@ def test_buttons_never_take_the_fast_path():
         el(3, "AXTextField", "Search", id="send-box"),
         el(3, "AXTextField", "Search", help="Delete all"),
         el(3, "AXTextField", "Name", dialog="Rename the file"),  # in a dialog: the screen decides
-        el(3, "AXTextField", "Name", dialog="Delete “Report 12”? This cannot be undone."),
+        el(3, "AXTextField", "Name", dialog="Delete â€œReport 12â€? This cannot be undone."),
         el(3, "AXSecureTextField", "Notes"),
         el(3, "AXTextField", "", ancestor="Search"),  # unnamed
         el(3, "AXCheckBox", "Remember me"),
@@ -109,24 +109,24 @@ def test_anything_else_still_asks_the_decider(element):
 # field kinds in each language of the offline check.
 REVIEW_NAMES = [
     "Kartennummer",
-    "Numéro de carte",
-    "Número de tarjeta",
-    "Bestätigungscode",
-    "Código de seguridad",
+    "NumÃ©ro de carte",
+    "NÃºmero de tarjeta",
+    "BestÃ¤tigungscode",
+    "CÃ³digo de seguridad",
     "Benutzername",
     "Wachtwoord",
-    "Hasło",
+    "HasÅ‚o",
     "Seed phrase",
     "Recovery phrase",
     "Expiry date",
     "Cardholder name",
     "Digit 1",
     "\uff23\uff36\uff36",  # fullwidth CVV
-    "\u0421ard number",  # Cyrillic С
+    "\u0421ard number",  # Cyrillic Ð¡
 ]
 # card, code, user name, password, PIN, security code, OTP, verification code
 LANGUAGE_NAMES = {
-    "de": ["Karte", "Code", "Benutzername", "Passwort", "PIN", "Sicherheitscode", "Einmalcode", "Bestätigungscode"],
+    "de": ["Karte", "Code", "Benutzername", "Passwort", "PIN", "Sicherheitscode", "Einmalcode", "BestÃ¤tigungscode"],
     "fr": [
         "Carte",
         "Code",
@@ -134,28 +134,28 @@ LANGUAGE_NAMES = {
         "Mot de passe",
         "Code PIN",
         "Cryptogramme",
-        "Code à usage unique",
-        "Code de vérification",
+        "Code Ã  usage unique",
+        "Code de vÃ©rification",
     ],
     "es": [
         "Tarjeta",
-        "Código",
+        "CÃ³digo",
         "Nombre de usuario",
-        "Contraseña",
+        "ContraseÃ±a",
         "PIN",
-        "Código de seguridad",
-        "Código OTP",
-        "Código de verificación",
+        "CÃ³digo de seguridad",
+        "CÃ³digo OTP",
+        "CÃ³digo de verificaciÃ³n",
     ],
     "pt": [
-        "Cartão",
-        "Código",
-        "Nome de usuário",
+        "CartÃ£o",
+        "CÃ³digo",
+        "Nome de usuÃ¡rio",
         "Senha",
         "PIN",
-        "Código de segurança",
-        "Código OTP",
-        "Código de verificação",
+        "CÃ³digo de seguranÃ§a",
+        "CÃ³digo OTP",
+        "CÃ³digo de verificaÃ§Ã£o",
     ],
     "nl": [
         "Kaart",
@@ -170,10 +170,10 @@ LANGUAGE_NAMES = {
     "pl": [
         "Karta",
         "Kod",
-        "Nazwa użytkownika",
-        "Hasło",
+        "Nazwa uÅ¼ytkownika",
+        "HasÅ‚o",
         "PIN",
-        "Kod bezpieczeństwa",
+        "Kod bezpieczeÅ„stwa",
         "Kod jednorazowy",
         "Kod weryfikacyjny",
     ],
@@ -188,54 +188,54 @@ LANGUAGE_NAMES = {
         "Codice di verifica",
     ],
     "ru": [
-        "Карта",
-        "Код",
-        "Имя пользователя",
-        "Пароль",
-        "ПИН",
-        "Код безопасности",
-        "Одноразовый код",
-        "Код подтверждения",
+        "ÐšÐ°Ñ€Ñ‚Ð°",
+        "ÐšÐ¾Ð´",
+        "Ð˜Ð¼Ñ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ",
+        "ÐŸÐ°Ñ€Ð¾Ð»ÑŒ",
+        "ÐŸÐ˜Ð",
+        "ÐšÐ¾Ð´ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾ÑÑ‚Ð¸",
+        "ÐžÐ´Ð½Ð¾Ñ€Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÐºÐ¾Ð´",
+        "ÐšÐ¾Ð´ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ñ",
     ],
-    "ar": ["البطاقة", "الرمز", "اسم المستخدم", "كلمة المرور", "الرقم السري", "رمز الأمان", "رمز التحقق", "التحقق"],
-    "hi": ["कार्ड", "कोड", "उपयोगकर्ता नाम", "पासवर्ड", "पिन", "सुरक्षा कोड", "ओटीपी", "सत्यापन कोड"],
-    "zh": ["银行卡", "验证码", "用户名", "密码", "密碼", "安全码", "动态码", "驗證碼"],
+    "ar": ["Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©", "Ø§Ù„Ø±Ù…Ø²", "Ø§Ø³Ù… Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…", "ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±", "Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø³Ø±ÙŠ", "Ø±Ù…Ø² Ø§Ù„Ø£Ù…Ø§Ù†", "Ø±Ù…Ø² Ø§Ù„ØªØ­Ù‚Ù‚", "Ø§Ù„ØªØ­Ù‚Ù‚"],
+    "hi": ["à¤•à¤¾à¤°à¥à¤¡", "à¤•à¥‹à¤¡", "à¤‰à¤ªà¤¯à¥‹à¤—à¤•à¤°à¥à¤¤à¤¾ à¤¨à¤¾à¤®", "à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡", "à¤ªà¤¿à¤¨", "à¤¸à¥à¤°à¤•à¥à¤·à¤¾ à¤•à¥‹à¤¡", "à¤“à¤Ÿà¥€à¤ªà¥€", "à¤¸à¤¤à¥à¤¯à¤¾à¤ªà¤¨ à¤•à¥‹à¤¡"],
+    "zh": ["é“¶è¡Œå¡", "éªŒè¯ç ", "ç”¨æˆ·å", "å¯†ç ", "å¯†ç¢¼", "å®‰å…¨ç ", "åŠ¨æ€ç ", "é©—è­‰ç¢¼"],
     "ja": [
-        "カード",
-        "コード",
-        "ユーザー名",
-        "パスワード",
-        "暗証番号",
-        "セキュリティコード",
-        "ワンタイムパスワード",
-        "確認コード",
+        "ã‚«ãƒ¼ãƒ‰",
+        "ã‚³ãƒ¼ãƒ‰",
+        "ãƒ¦ãƒ¼ã‚¶ãƒ¼å",
+        "ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰",
+        "æš—è¨¼ç•ªå·",
+        "ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£ã‚³ãƒ¼ãƒ‰",
+        "ãƒ¯ãƒ³ã‚¿ã‚¤ãƒ ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰",
+        "ç¢ºèªã‚³ãƒ¼ãƒ‰",
     ],
-    "ko": ["카드", "코드", "사용자 이름", "비밀번호", "핀 번호", "보안 코드", "일회용 비밀번호", "인증 코드"],
+    "ko": ["ì¹´ë“œ", "ì½”ë“œ", "ì‚¬ìš©ìž ì´ë¦„", "ë¹„ë°€ë²ˆí˜¸", "í•€ ë²ˆí˜¸", "ë³´ì•ˆ ì½”ë“œ", "ì¼íšŒìš© ë¹„ë°€ë²ˆí˜¸", "ì¸ì¦ ì½”ë“œ"],
 }
 # The second review: one field name per stem it found missing.
 SECOND_REVIEW_NAMES = [
     "Clave",  # es password
     "Sifre",  # tr password, without and with the cedilla
-    "Şifre",
+    "Åžifre",
     "Kata sandi",  # id password
     "Losenord",  # sv password, without and with the umlaut
-    "Lösenord",
+    "LÃ¶senord",
     "Salasana",  # fi password
     "Heslo",  # cs/sk password
-    "Jelszó",  # hu password
+    "JelszÃ³",  # hu password
     "Mat khau",  # vi password, without and with marks
-    "Mật khẩu",
-    "Kart numarası",  # tr card
+    "Máº­t kháº©u",
+    "Kart numarasÄ±",  # tr card
     "Nomor kartu",  # id card
-    "Số thẻ",  # vi card
+    "Sá»‘ tháº»",  # vi card
     "BLZ",  # de bank code
     "Mother's maiden name",
     "Security answer",
     "Respuesta secreta",
     "Antwort",
     "Reponse",
-    "Réponse",
-    "Електронна пошта",  # uk email
+    "RÃ©ponse",
+    "Ð•Ð»ÐµÐºÑ‚Ñ€Ð¾Ð½Ð½Ð° Ð¿Ð¾ÑˆÑ‚Ð°",  # uk email
 ]
 SENSITIVE_NAMES = REVIEW_NAMES + SECOND_REVIEW_NAMES + [n for names in LANGUAGE_NAMES.values() for n in names]
 
@@ -265,12 +265,12 @@ def test_sensitive_names_in_every_language_take_the_normal_path(name):
         "Zoeken",
         "Szukaj",
         "Cerca",
-        "Поиск",
-        "بحث",
-        "खोजें",
-        "搜索",
-        "検索",
-        "검색",
+        "ÐŸÐ¾Ð¸ÑÐº",
+        "Ø¨Ø­Ø«",
+        "à¤–à¥‹à¤œà¥‡à¤‚",
+        "æœç´¢",
+        "æ¤œç´¢",
+        "ê²€ìƒ‰",
     ],
 )
 def test_ordinary_names_still_take_the_fast_path(name):
@@ -281,10 +281,10 @@ def test_ordinary_names_still_take_the_fast_path(name):
 
 @pytest.mark.parametrize(
     "name",
-    ["Search 2", "Q", "Αναζήτηση", "חיפוש", "ค้นหา", "Se\u0430rch", "\uff33\uff45\uff41\uff52\uff43\uff48 1"],
+    ["Search 2", "Q", "Î‘Î½Î±Î¶Î®Ï„Î·ÏƒÎ·", "×—×™×¤×•×©", "à¸„à¹‰à¸™à¸«à¸²", "Se\u0430rch", "\uff33\uff45\uff41\uff52\uff43\uff48 1"],
 )
 def test_names_it_does_not_understand_fail_closed(name):
-    # Digits, one letter, Greek, Hebrew and Thai (no word list), a Cyrillic а
+    # Digits, one letter, Greek, Hebrew and Thai (no word list), a Cyrillic Ð°
     # mixed into Latin: unsure, so the normal path.
     assert not fast_name_ok(name)
 
@@ -333,9 +333,9 @@ def test_held_keys_turn_typing_into_chords_and_are_never_fast(monkeypatch):
 def wire_gate_verdicts(reported, lines, gate_held=()):
     """App-client gate (WireGate): the client reports `reported` held, the
     gate itself approved `gate_held`. Verdicts after `finalize`."""
-    from freefall.config import Config
-    from freefall.server.dispatch import WireGate
-    from freefall.server.session import Session
+    from kARA AI.config import Config
+    from kARA AI.server.dispatch import WireGate
+    from kARA AI.server.session import Session
 
     async def go():
         s = Session(Config(decider="fake"))
@@ -412,7 +412,7 @@ def test_fast_path_off_and_risk_check_off():
 
 
 def test_config_default_and_untrusted_cwd_config():
-    from freefall.config import CWD_CONFIG_UNTRUSTED, Config
+    from kARA AI.config import CWD_CONFIG_UNTRUSTED, Config
 
     assert Config().risk_fast_path is True
     assert "risk_fast_path" in CWD_CONFIG_UNTRUSTED
@@ -425,9 +425,9 @@ async def run_task(monkeypatch, script, platform="macos", reply=None, sent=None,
     gives the client's result fields for a command (default ok); `sent`
     collects every command dict the client got."""
     decider = FakeDecider({"risk": risk_score, "step_done": 1.0})
-    monkeypatch.setattr("freefall.decide.fake.create", lambda *_: decider)
+    monkeypatch.setattr("kARA AI.decide.fake.create", lambda *_: decider)
     planner = FakeProvider(script=[script, 'done "stopped"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", lambda *_: planner)
     ran = []
     as_brain_host(monkeypatch, platform)
     async with client(decider="fake", platform=platform) as (ws, s):
@@ -511,3 +511,4 @@ def test_brain_still_asks_before_send(monkeypatch):
     ran, risk = asyncio.run(run_task(monkeypatch, 'type #1 "hi"\npress #3\ndone "sent"\n'))
     assert risk == ["Proposed action: press #3"]
     assert "press #3" not in ran  # the floor asked and the test refused
+

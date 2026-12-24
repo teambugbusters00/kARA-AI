@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// "Copy a report": what a person can paste into an issue so a "does not
 /// work" report arrives with evidence. It never holds a key, the text of a
@@ -76,7 +76,7 @@ public enum DiagnosticReport {
     public static func text(_ f: Facts, logs: [(name: String, text: String)], secrets: [String],
                             home: String = NSHomeDirectory()) -> String {
         func clean(_ s: String) -> String { scrub(s, secrets: secrets, home: home) }
-        var out = ["Freefall report (no keys, no request text, no screen content)", ""]
+        var out = ["kARA AI report (no keys, no request text, no screen content)", ""]
         out.append("App: \(f.appVersion)")
         out.append("macOS: \(f.macOS)")
         out.append("Mac: \(f.macModel)")
@@ -151,7 +151,7 @@ public enum DiagnosticReport {
             let kept = first.trimmingCharacters(in: .whitespaces)
             return kept.isEmpty ? head : "\(head): \(kept)"
         }
-        let prefixes = ["brain listening", "freefall ", "provider ", "push to talk:", "refused ", "Could not ",
+        let prefixes = ["brain listening", "kARA AI ", "provider ", "push to talk:", "refused ", "Could not ",
                         "WARNING", "ERROR", "error:", "warning:"]
         if prefixes.contains(where: { line.hasPrefix($0) }) { return line }
         if line.firstMatch(of: #/^[A-Za-z_][\w.]*(Error|Exception|Warning|Exit|Interrupt)\b/#) != nil { return line }
@@ -166,7 +166,7 @@ public enum DiagnosticReport {
         if !home.isEmpty, home != "/" { t = t.replacingOccurrences(of: home, with: "~") }
         let isFrame = t.trimmingCharacters(in: .whitespaces).hasPrefix("File \"")
         if !isFrame { t = blankQuotes(t) }
-        return t.count > lineLimit ? String(t.prefix(lineLimit - 1)) + "…" : t
+        return t.count > lineLimit ? String(t.prefix(lineLimit - 1)) + "â€¦" : t
     }
 
     /// Quoted text blanked, escaped quotes included (`"a \"b\" c"` is one
@@ -174,9 +174,9 @@ public enum DiagnosticReport {
     /// cut-off typed line never leaks its tail.
     static func blankQuotes(_ line: String) -> String {
         var t = line
-        t = t.replacingOccurrences(of: #""(?:[^"\\]|\\.?)*(?:"|$)"#, with: "\"…\"", options: .regularExpression)
-        t = t.replacingOccurrences(of: #"“[^”]*(?:”|$)"#, with: "“…”", options: .regularExpression)
-        t = t.replacingOccurrences(of: #"(^|[\s(\[=:])'(?:[^'\\]|\\.?)*(?:'|$)"#, with: "$1'…'",
+        t = t.replacingOccurrences(of: #""(?:[^"\\]|\\.?)*(?:"|$)"#, with: "\"â€¦\"", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"â€œ[^â€]*(?:â€|$)"#, with: "â€œâ€¦â€", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"(^|[\s(\[=:])'(?:[^'\\]|\\.?)*(?:'|$)"#, with: "$1'â€¦'",
                                    options: .regularExpression)
         return t
     }
@@ -184,3 +184,4 @@ public enum DiagnosticReport {
     static func onOff(_ b: Bool) -> String { b ? "on" : "off" }
     static func yesNo(_ b: Bool) -> String { b ? "yes" : "no" }
 }
+

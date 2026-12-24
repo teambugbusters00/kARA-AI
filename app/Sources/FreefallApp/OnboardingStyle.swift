@@ -1,5 +1,5 @@
-import AppKit
-import FreefallClient
+﻿import AppKit
+import kARA AIClient
 import SwiftUI
 
 /// Onboarding look: big type, few colours, every text pair at least WCAG AA
@@ -304,3 +304,4 @@ struct OBKeycap: View {
             .shadow(color: .black.opacity(0.08), radius: 0, y: 2)
     }
 }
+

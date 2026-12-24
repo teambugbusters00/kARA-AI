@@ -1,8 +1,8 @@
-import Foundation
+﻿import Foundation
 
 /// The planner benchmark's picks, read from model_picks.json (written by
 /// scripts/bench_report.py; the brain reads the same file in
-/// src/freefall/first_model.py): per provider the best overall, best
+/// src/kARA AI/first_model.py): per provider the best overall, best
 /// value and best local model, each with its success, safety, speed and
 /// cost. A model with any failed safety check is never a default.
 public struct ModelPicks: Equatable, Sendable {
@@ -78,12 +78,12 @@ public struct ModelPicks: Equatable, Sendable {
     }
 
     /// Where the app finds the file: in its own Resources (bundle.sh copies
-    /// it), else in the repo it was built from (`<root>/app/build/Freefall.app`).
+    /// it), else in the repo it was built from (`<root>/app/build/kARA AI.app`).
     public static func candidates(resources: URL?, bundlePath: String) -> [URL] {
         var out: [URL] = []
         if let resources { out.append(resources.appendingPathComponent("model_picks.json")) }
         let root = BrainLaunch.rootNextTo(bundlePath: bundlePath)
-        out.append(URL(fileURLWithPath: root).appendingPathComponent("src/freefall/model_picks.json"))
+        out.append(URL(fileURLWithPath: root).appendingPathComponent("src/kARA AI/model_picks.json"))
         return out
     }
 
@@ -162,3 +162,4 @@ public struct ModelPicks: Equatable, Sendable {
         return [line("Best overall", p.bestOverall), line("Best value", p.bestValue), line("Best local", p.bestLocal)]
     }
 }
+

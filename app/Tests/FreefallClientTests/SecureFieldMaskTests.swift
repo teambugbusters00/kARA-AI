@@ -1,11 +1,11 @@
-import ApplicationServices
+﻿import ApplicationServices
 import CoreGraphics
 import CoreImage
 import CoreVideo
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// Password fields are blacked out before a frame is encoded; when the
 /// focused one cannot be checked or hidden, the frame is held.
@@ -329,3 +329,4 @@ import Testing
         #expect(answered == .secure(Self.secureField))
     }
 }
+

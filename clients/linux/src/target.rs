@@ -1,4 +1,4 @@
-//! `--private NAME` to one app instance (pid plus /proc start time).
+﻿//! `--private NAME` to one app instance (pid plus /proc start time).
 //!
 //! Candidates are the processes that own a top-level window (X11) or an
 //! AT-SPI application (both sessions). NAME matches the process name
@@ -8,7 +8,7 @@
 
 use std::time::{Duration, Instant};
 
-use freefall_client_core::privacy::TargetBinding;
+use kARA AI_client_core::privacy::TargetBinding;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Candidate {
@@ -206,3 +206,4 @@ mod tests {
         }
     }
 }
+

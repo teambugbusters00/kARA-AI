@@ -1,10 +1,10 @@
-"""Keep the planner's zooms and accessibility hints tied to the same region."""
+﻿"""Keep the planner's zooms and accessibility hints tied to the same region."""
 
 import asyncio
 
 import pytest
 
-from freefall.types import DisplayGeometry, Frame
+from kARA AI.types import DisplayGeometry, Frame
 
 from test_guide import guide_brain
 from brain_host import as_brain_host
@@ -62,3 +62,4 @@ def test_outside_inspect_does_not_report_an_unrelated_edge_control():
     call = brain.provider.calls[1]
     assert call["images"] == 1
     assert "outside the screenshot" in call["messages"][1].content
+

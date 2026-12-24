@@ -1,4 +1,4 @@
-"""Browser shortcuts (find bar, back, forward, reload, new tab) run locally
+﻿"""Browser shortcuts (find bar, back, forward, reload, new tab) run locally
 only when a known browser is the app input goes to: the target app, else the
 app the client reports in front. Elsewhere the same keys do something else
 (cmd+r is Run in Xcode and Reply in Mail, cmd+[ outdents in code editors), so
@@ -12,9 +12,9 @@ import pytest
 from brain_host import as_brain_host
 from test_instant import NoNetwork, ack, client, send, until
 
-from freefall import instant
+from kARA AI import instant
 
-BROWSER_PHRASES = ["Open the find bar.", "find", "go back", "go forward", "reload", "refresh", "new tab", "atrás"]
+BROWSER_PHRASES = ["Open the find bar.", "find", "go back", "go forward", "reload", "refresh", "new tab", "atrÃ¡s"]
 NOT_BROWSERS = [
     "Tor",
     "Tor Browser Launcher",
@@ -101,7 +101,7 @@ def test_reload_with_xcode_mail_or_an_editor_in_front_presses_nothing(monkeypatc
         models.append(args[:1])
         raise ValueError("test: the phrase reached the model")
 
-    monkeypatch.setattr("freefall.server.session.get_provider", to_the_model)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", to_the_model)
     # The session's planner spec (openai:) must pass the missing-key check to
     # reach the stand-in above; nothing is sent.
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
@@ -148,7 +148,7 @@ def test_the_target_app_decides_over_the_frontmost_report(monkeypatch, target, f
         models.append(args[:1])
         raise ValueError("test: the phrase reached the model")
 
-    monkeypatch.setattr("freefall.server.session.get_provider", to_the_model)
+    monkeypatch.setattr("kARA AI.server.session.get_provider", to_the_model)
     # The session's planner spec (openai:) must pass the missing-key check to
     # reach the stand-in above; nothing is sent.
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
@@ -167,3 +167,4 @@ def test_the_target_app_decides_over_the_frontmost_report(monkeypatch, target, f
     asyncio.run(run())
     assert seen == [target]
     assert bool(models) is not instant_reload
+

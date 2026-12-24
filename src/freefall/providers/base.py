@@ -1,4 +1,4 @@
-"""Provider contract shared by every model adapter.
+﻿"""Provider contract shared by every model adapter.
 
 A provider streams plain text. The brain parses complete command lines out of
 that text while the model is still writing, so adapters must yield text
@@ -7,7 +7,7 @@ deltas as soon as they arrive and never buffer the whole reply.
 Adapter conventions (all providers, including the OpenAI ones):
 
 - Module exposes `create(model: str, config) -> Provider`. `config` is an
-  `freefall.config.Config`; use `config.api_key(vendor)` and
+  `kARA AI.config.Config`; use `config.api_key(vendor)` and
   `config.base_url(vendor)` instead of reading env vars directly.
 - Set `self.timing` (a `StreamTiming`) at the start of every `stream()` call so
   the brain can split transport time from inference time. Optional: the brain
@@ -60,7 +60,7 @@ class Delta(str):
 
 class ProviderError(RuntimeError):
     """Raised for HTTP or protocol errors. The message is scrubbed of
-    configured keys and token shapes (`freefall.redact`) as a backstop;
+    configured keys and token shapes (`kARA AI.redact`) as a backstop;
     adapters should still never put a key in it."""
 
     def __init__(self, *args: object, status: int | None = None, retry_after: float | None = None) -> None:
@@ -202,3 +202,4 @@ class Provider(Protocol):
     ) -> AsyncIterator[str]:
         """Yield text deltas. Implemented as `async def ... yield`."""
         ...
+

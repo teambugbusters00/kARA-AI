@@ -1,4 +1,4 @@
-"""Provider registry: "vendor:model" -> Provider instance (lazy imports)."""
+﻿"""Provider registry: "vendor:model" -> Provider instance (lazy imports)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from .base import Frame, Message, Provider, ProviderError, StreamTiming, ToolSpe
 
 __all__ = ["get_provider", "VENDORS", "Provider", "Message", "Frame", "ToolSpec", "StreamTiming", "ProviderError"]
 
-# vendor alias -> module name inside freefall.providers
+# vendor alias -> module name inside kARA AI.providers
 VENDORS: dict[str, str] = {
     "openai": "openai_responses",
     "openai-responses": "openai_responses",
@@ -77,3 +77,4 @@ def get_provider(spec: str, config: Config | None = None) -> Provider:
         raise ConfigError(f"provider {vendor!r} is not available in this build ({exc.name})") from exc
     extra = {"vendor": vendor} if mod_name == "openai_compatible" else {}
     return instantiate(module, "Provider", model, config, **extra)
+

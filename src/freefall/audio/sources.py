@@ -1,4 +1,4 @@
-"""Audio sources yielding mono PCM16 chunks: WAV files (real-time paced or
+﻿"""Audio sources yielding mono PCM16 chunks: WAV files (real-time paced or
 fast) and the live microphone (optional `voice` extra)."""
 
 from __future__ import annotations
@@ -96,11 +96,11 @@ async def wav_chunks(
 
 
 async def mic_chunks(rate: int = 16000, chunk_ms: int = CHUNK_MS) -> AsyncIterator[tuple[bytes, int]]:
-    """Live microphone via sounddevice (pip install 'freefall[voice]')."""
+    """Live microphone via sounddevice (pip install 'kARA AI[voice]')."""
     try:
         import sounddevice as sd
     except ImportError as exc:  # pragma: no cover - optional
-        raise RuntimeError("live mic needs the voice extra: pip install 'freefall[voice]'") from exc
+        raise RuntimeError("live mic needs the voice extra: pip install 'kARA AI[voice]'") from exc
     loop = asyncio.get_running_loop()
     q: asyncio.Queue[bytes] = asyncio.Queue()
 
@@ -111,3 +111,4 @@ async def mic_chunks(rate: int = 16000, chunk_ms: int = CHUNK_MS) -> AsyncIterat
     with sd.RawInputStream(samplerate=rate, channels=1, dtype="int16", blocksize=blocksize, callback=cb):
         while True:
             yield await q.get(), rate
+

@@ -1,4 +1,4 @@
-"""A failed bench client start must not leak the log file or the child."""
+﻿"""A failed bench client start must not leak the log file or the child."""
 
 import asyncio
 import sys
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from freefall.bench_live import Bench
-from freefall.config import Config
+from kARA AI.bench_live import Bench
+from kARA AI.config import Config
 
 
 class _Hub:
@@ -16,13 +16,13 @@ class _Hub:
 
 def test_client_up_closes_the_log_and_reaps_the_child_when_it_never_connects(tmp_path, monkeypatch):
     if sys.platform == "win32":
-        fake = tmp_path / "freefall.cmd"
+        fake = tmp_path / "kARA AI.cmd"
         fake.write_text("@exit /b 3\r\n", encoding="utf-8")
     else:
-        fake = tmp_path / "freefall"
+        fake = tmp_path / "kARA AI"
         fake.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8")
         fake.chmod(0o755)
-    bench = Bench(Config(), freefall=fake, fixture=tmp_path, out_dir=tmp_path)
+    bench = Bench(Config(), kARA AI=fake, fixture=tmp_path, out_dir=tmp_path)
     bench.hub = _Hub()
 
     opened = []
@@ -56,3 +56,4 @@ def test_client_up_closes_the_log_and_reaps_the_child_when_it_never_connects(tmp
     asyncio.run(scenario())
     assert opened and all(fh.closed for fh in opened)
     assert procs and procs[0].returncode is not None
+

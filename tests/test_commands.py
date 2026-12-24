@@ -1,4 +1,4 @@
-from freefall.commands import Command, LineParser, Rejected, parse_all, parse_line
+﻿from kARA AI.commands import Command, LineParser, Rejected, parse_all, parse_line
 
 
 def cmd(line, **kw):
@@ -49,7 +49,7 @@ def test_lenient_forms():
     assert cmd("1. click(10, 20)").args["y"] == 20
     assert cmd("`press cmd+l`").args["keys"] == ["cmd", "l"]
     assert cmd("click 10.6 20.2").args == {"x": 11, "y": 20, "button": "left", "count": 1}
-    assert cmd("type “smart quotes”").args["text"] == "smart quotes"
+    assert cmd("type â€œsmart quotesâ€").args["text"] == "smart quotes"
     assert cmd('type "line\\nbreak \\"q\\""').args["text"] == 'line\nbreak "q"'
     assert cmd("press cmd + l").args["keys"] == ["cmd", "l"]
     assert cmd("hotkey cmd+t").verb == "press"
@@ -90,3 +90,4 @@ def test_code_fences_and_flush():
     out = parse_all(text)
     assert [c.verb for c in out] == ["click", "press", "done"]
     assert [c.index for c in out] == [0, 1, 2]
+

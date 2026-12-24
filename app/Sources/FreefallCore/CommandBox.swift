@@ -1,12 +1,12 @@
-import CoreGraphics
+﻿import CoreGraphics
 import Foundation
 
 /// Where the command box (the popover with the ask field) opens.
 ///
 /// On a MacBook with a camera notch and a full menu bar, macOS can put the
-/// Freefall icon behind the notch or drop it, and then the popover has
+/// kARA AI icon behind the notch or drop it, and then the popover has
 /// nothing to hang from. The command box then opens as a floating window
-/// instead. It also opens from the global shortcut and when Freefall is
+/// instead. It also opens from the global shortcut and when kARA AI is
 /// opened again from the Dock, Finder or Spotlight.
 public enum CommandBox {
     public enum Presentation: Equatable, Sendable { case popover, floating }
@@ -102,3 +102,4 @@ public enum CommandBox {
         return (on ?? screens.first)?.visible
     }
 }
+

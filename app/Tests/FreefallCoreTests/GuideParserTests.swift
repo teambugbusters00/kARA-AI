@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 /// Guide lines (point, ink): the mirror of tests/test_guide.py's grammar tests.
 @Suite struct GuideParserTests {
@@ -80,3 +80,4 @@ import Testing
         #expect(SessionCreate(displays: [], mode: .guide, inputBackend: "none").modes == ["dry-run", "guide"])
     }
 }
+

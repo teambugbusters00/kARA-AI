@@ -1,11 +1,11 @@
-"""`freefall bench live`: Live mode vs the planner loop on FixtureApp.
+﻿"""`kARA AI bench live`: Live mode vs the planner loop on FixtureApp.
 
 Each run: fresh FixtureApp (opened in the background, never activated), the
-headless `freefall` client in background mode limited to FixtureApp, an
+headless `kARA AI` client in background mode limited to FixtureApp, an
 in-process brain, and a scripted spoken request from a WAV generated with
 macOS `say` (no microphone). The WAV goes through the same binary audio path a
 client mic uses. Completion is verified independently by reading FixtureApp's
-labels over AX with `freefall read`.
+labels over AX with `kARA AI read`.
 
 Clocks (all on the brain's session clock):
   speech start / end   first and last voiced 20 ms frame of the WAV as sent
@@ -155,9 +155,9 @@ def decision_cost(counter: dict) -> float:
 
 # ------------------------------------------------------------------ bench
 class Bench:
-    def __init__(self, cfg: Config, *, freefall: Path, fixture: Path, out_dir: Path, log=print):
+    def __init__(self, cfg: Config, *, kARA AI: Path, fixture: Path, out_dir: Path, log=print):
         self.cfg = cfg
-        self.freefall = freefall
+        self.kARA AI = kARA AI
         self.fixture = fixture
         self.out_dir = out_dir
         self.log = log
@@ -167,7 +167,7 @@ class Bench:
 
     async def read_label(self, ident: str) -> str:
         p = await asyncio.create_subprocess_exec(
-            str(self.freefall),
+            str(self.kARA AI),
             "read",
             "--app",
             "FixtureApp",
@@ -182,10 +182,10 @@ class Bench:
     async def calibrate(self) -> list[str]:
         """Scripts for the offline planner (`fake:fixture`): the fake model
         cannot see, so its two turns use FixtureApp's real AX positions,
-        measured once by searching locally (freefall act, background mode)."""
+        measured once by searching locally (kARA AI act, background mode)."""
 
         async def locate(ident: str, *, in_app_frame: bool = False) -> str:
-            args = [str(self.freefall), "locate", "--app", "FixtureApp", "--id", ident]
+            args = [str(self.kARA AI), "locate", "--app", "FixtureApp", "--id", ident]
             if in_app_frame:
                 args.append("--in-app-frame")
             p = await asyncio.create_subprocess_exec(
@@ -203,7 +203,7 @@ class Bench:
         # Local act uses display pixels. The brain receives a crop of FixtureApp.
         display_field = await locate("search-field")
         p = await asyncio.create_subprocess_exec(
-            str(self.freefall),
+            str(self.kARA AI),
             "act",
             "--mode",
             "background",
@@ -246,7 +246,7 @@ class Bench:
 
     def client_args(self, client: str = "headless") -> list[str]:
         args = [
-            str(self.freefall),
+            str(self.kARA AI),
             "connect",
             "--brain",
             f"ws://127.0.0.1:{self.port}",
@@ -296,7 +296,7 @@ class Bench:
             raise RuntimeError(
                 "FixtureApp is not on screen (another Space?): the client captures nothing, so the bench cannot run"
             )
-        raise RuntimeError(f"freefall did not connect or send frames (see {log_path})")
+        raise RuntimeError(f"kARA AI did not connect or send frames (see {log_path})")
 
     async def stream_audio(self, s, pcm: bytes, rate: int, *, tail_s: float, stop: asyncio.Event) -> None:
         """Send the WAV in 40 ms chunks at real-time pace, then silence."""
@@ -328,7 +328,7 @@ class Bench:
         timeout_s: float,
         client: str = "headless",
     ) -> RunResult:
-        import freefall.server.session as session_mod
+        import kARA AI.server.session as session_mod
 
         from .telemetry import Telemetry, read_run
 
@@ -344,7 +344,7 @@ class Bench:
         self.cfg.provider = planner
         await self.fixture_up()
         tag = mode if client == "headless" else f"{mode}-{client}"
-        proc, s, fh = await self.client_up(self.out_dir / f"freefall-{tag}-{i}.log", client)
+        proc, s, fh = await self.client_up(self.out_dir / f"kARA AI-{tag}-{i}.log", client)
         tele = None
         guard = None
         watchdog = None
@@ -460,7 +460,7 @@ class Bench:
                 (self.out_dir / f"guard-{tag}-{i}.json").write_text(json.dumps(guard.log), encoding="utf-8")
             await s.stop(False)
             if proc.returncode is not None:
-                r.notes.append(f"freefall exited early with code {proc.returncode}")
+                r.notes.append(f"kARA AI exited early with code {proc.returncode}")
             try:
                 proc.terminate()
                 async with asyncio.timeout(5):
@@ -497,7 +497,7 @@ async def assert_private(s):
     """Install the per-frame guard before any model sees a frame: from now on
     every frame showing anything outside FixtureApp's window rects is dropped
     at ingest, and the frames already in the ring must pass too. Returns the
-    guard (its counts go in the run result). See freefall/privacy.py."""
+    guard (its counts go in the run result). See kARA AI/privacy.py."""
     from .privacy import FrameGuard
 
     els = await s.ax_query() or []
@@ -632,31 +632,31 @@ def _fmt(v, nd=0):
 
 async def bench_live(args, cfg: Config) -> int:
     root = Path(__file__).resolve().parents[2]
-    freefall = Path(args.freefall or root / "app/build/freefall-client")
+    kARA AI = Path(args.kARA AI or root / "app/build/kARA AI-client")
     fixture = Path(args.fixture or root / "app/build/FixtureApp.app")
-    for p in (freefall, fixture):
+    for p in (kARA AI, fixture):
         if not p.exists():
-            print(f"missing {p}: build with `FREEFALL_CONFIG=debug app/scripts/bundle.sh`")
+            print(f"missing {p}: build with `kARA AI_CONFIG=debug app/scripts/bundle.sh`")
             return 2
     clients = [c.strip() for c in getattr(args, "clients", "headless").split(",") if c.strip()]
     if unknown := [c for c in clients if c not in CLIENTS]:
         print(f"unknown client {unknown[0]!r} for --clients ({', '.join(CLIENTS)})")
         return 2
-    out_dir = Path(args.out_dir or tempfile.mkdtemp(prefix="freefall-bench-"))
+    out_dir = Path(args.out_dir or tempfile.mkdtemp(prefix="kARA AI-bench-"))
     out_dir.mkdir(parents=True, exist_ok=True)
     wav = Path(args.wav) if args.wav else make_wav(REQUEST, out_dir / "request.wav")
     pcm, rate = read_wav(wav)
     span = voiced_span(pcm, rate)
     print(f"request: {wav} ({len(pcm) / 2 / rate:.2f} s, voiced {span[0]:.2f}-{span[1]:.2f} s)")
     # Offline: fake models, fake STT, local decider, no grounder. Nothing
-    # leaves the machine; this measures Freefall's own pipeline.
+    # leaves the machine; this measures kARA AI's own pipeline.
     if args.live_provider.startswith("fake"):
         cfg.grounder = ""
     if args.planner.startswith("fake"):
         cfg.stt = "fake:" + REQUEST_TEXT
     if args.live_provider.startswith("fake") and args.planner.startswith("fake") and not args.decider:
         cfg.decider = "local"
-    bench = Bench(cfg, freefall=freefall, fixture=fixture, out_dir=out_dir)
+    bench = Bench(cfg, kARA AI=kARA AI, fixture=fixture, out_dir=out_dir)
     bench.planner_scripts = await bench.calibrate() if args.planner.startswith("fake:fixture") else []
     await bench.start_brain()
     results: list[RunResult] = []
@@ -710,3 +710,4 @@ async def bench_live(args, cfg: Config) -> int:
         print(f"\nFRAME GUARD TRIPPED: {tripped}. The bench stopped; nothing after that frame reached a model.")
         return 3
     return 0 if all(r.ok for r in results) else 1
+

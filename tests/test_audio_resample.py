@@ -1,10 +1,10 @@
-"""Sample-for-sample checks for the integer and half-sample resampling paths."""
+﻿"""Sample-for-sample checks for the integer and half-sample resampling paths."""
 
 import array
 
 import pytest
 
-from freefall.audio.sources import resample
+from kARA AI.audio.sources import resample
 
 
 @pytest.mark.parametrize(
@@ -28,3 +28,4 @@ def test_downsample_pcm16_prefixes(src, dst, expected):
 def test_downsample_rejects_incomplete_pcm16(src):
     with pytest.raises(ValueError):
         resample(b"\x01\x00\x02", src, 16_000)
+

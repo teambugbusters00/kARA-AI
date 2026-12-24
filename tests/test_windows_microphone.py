@@ -1,4 +1,4 @@
-"""Windows doctor probes the input format used by --voice without opening the mic."""
+﻿"""Windows doctor probes the input format used by --voice without opening the mic."""
 
 import sys
 import threading
@@ -8,8 +8,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from freefall import cli
-from freefall.cli import _perm_checks_windows
+from kARA AI import cli
+from kARA AI.cli import _perm_checks_windows
 
 
 def microphone():
@@ -37,7 +37,7 @@ def test_missing_voice_extra_has_install_instructions(monkeypatch):
     monkeypatch.setitem(sys.modules, "sounddevice", None)
     _, status, hint = microphone()
     assert status == "not checked"
-    assert "freefall[voice]" in hint
+    assert "kARA AI[voice]" in hint
 
 
 class _BrokenImport:
@@ -90,3 +90,4 @@ def test_a_query_that_answers_in_time_is_not_cut_short(monkeypatch):
     monkeypatch.setitem(sys.modules, "sounddevice", SimpleNamespace(check_input_settings=lambda **_: time.sleep(0.05)))
     monkeypatch.setattr(cli, "_MIC_QUERY_TIMEOUT_S", 5.0)
     assert microphone()[1] == "ok"
+

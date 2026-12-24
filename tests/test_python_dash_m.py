@@ -1,4 +1,4 @@
-import os
+﻿import os
 import subprocess
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 def run_module(tmp_path, *args):
     env = {**os.environ, "PYTHONPATH": str(SRC)}
     return subprocess.run(
-        [sys.executable, "-m", "freefall", *args],
+        [sys.executable, "-m", "kARA AI", *args],
         cwd=tmp_path,
         env=env,
         capture_output=True,
@@ -32,3 +32,4 @@ def test_python_dash_m_passes_the_exit_code_through(tmp_path):
     result = run_module(tmp_path, "replay", str(runs))
     assert result.returncode == 1, result.stderr
     assert "no runs in" in result.stdout
+

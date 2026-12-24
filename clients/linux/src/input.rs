@@ -1,4 +1,4 @@
-//! Planned events to Linux input operations, and the background-mode rule.
+﻿//! Planned events to Linux input operations, and the background-mode rule.
 //!
 //! Background mode never touches the pointer or the keyboard: on Linux it
 //! acts only through AT-SPI on the bound target's elements (`press #N`,
@@ -6,11 +6,11 @@
 //! posts system input through XTest (X11) or the RemoteDesktop portal
 //! (Wayland); both use the operations below.
 
-use freefall_client_core::backend::Input;
-use freefall_client_core::lines::Button;
-use freefall_client_core::plan::PlannedEvent;
-use freefall_client_core::privacy::TargetBinding;
-use freefall_client_core::protocol::Mode;
+use kARA AI_client_core::backend::Input;
+use kARA AI_client_core::lines::Button;
+use kARA AI_client_core::plan::PlannedEvent;
+use kARA AI_client_core::privacy::TargetBinding;
+use kARA AI_client_core::protocol::Mode;
 
 use crate::keysyms;
 
@@ -109,8 +109,8 @@ mod tests {
     fn scroll_commands_keep_the_page_direction() {
         // Public #322: `scroll X Y DX DY` is in screenshot pixels, DY > 0
         // down. 120 px (the brain's NOTCH_PX) are one click.
-        use freefall_client_core::lines::parse;
-        use freefall_client_core::plan::{Mapping, plan};
+        use kARA AI_client_core::lines::parse;
+        use kARA AI_client_core::plan::{Mapping, plan};
 
         let map = Mapping {
             region: [0.0, 0.0, 128.0, 96.0],
@@ -147,7 +147,7 @@ mod tests {
             PlannedEvent::Scroll { dx: 0, dy: -6 },
             PlannedEvent::KeyDown { key: "ctrl".into() },
             PlannedEvent::KeyUp { key: "ctrl".into() },
-            PlannedEvent::Unicode { text: "é\n".into() },
+            PlannedEvent::Unicode { text: "Ã©\n".into() },
             PlannedEvent::Sleep { ms: 5 },
         ];
         let o = ops(&ev).unwrap();
@@ -193,3 +193,4 @@ mod tests {
         assert!(i.post(&[], Mode::Guide, None).is_err());
     }
 }
+

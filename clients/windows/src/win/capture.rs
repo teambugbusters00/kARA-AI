@@ -1,4 +1,4 @@
-//! Windows.Graphics.Capture. Full screen (the default): one capture item for
+﻿//! Windows.Graphics.Capture. Full screen (the default): one capture item for
 //! the chosen monitor. Private mode (opt-in): one item per top-level window of
 //! the bound app instance, composited on black; no window means no frame,
 //! and a failed window capture means no frame (never a fallback to the
@@ -11,9 +11,9 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use freefall_client_core::backend::{Capture, Frame};
-use freefall_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo, black_out};
-use freefall_client_core::protocol::DisplayInfo;
+use kARA AI_client_core::backend::{Capture, Frame};
+use kARA AI_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo, black_out};
+use kARA AI_client_core::protocol::DisplayInfo;
 use windows::Graphics::Capture::{Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession};
 use windows::Graphics::DirectX::Direct3D11::IDirect3DDevice;
 use windows::Graphics::DirectX::DirectXPixelFormat;
@@ -453,3 +453,4 @@ impl Capture for WinCapture {
         probe::password_manager_windows()
     }
 }
+

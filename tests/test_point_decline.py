@@ -1,4 +1,4 @@
-"""A line inside a `point` instruction that the user declines, or that
+﻿"""A line inside a `point` instruction that the user declines, or that
 fails, stops the CLI run: the lines after the point never run.
 
 Reported by Adel Dahani (Platform); the first test is their repro. point is
@@ -10,10 +10,10 @@ import asyncio
 
 import pytest
 
-from freefall.act.executor import ExecResult
-from freefall.config import Config
-from freefall.decide import get_decider
-from freefall.point.dexter import PointResult
+from kARA AI.act.executor import ExecResult
+from kARA AI.config import Config
+from kARA AI.decide import get_decider
+from kARA AI.point.dexter import PointResult
 
 from test_brain import make
 
@@ -122,3 +122,4 @@ def test_an_approved_point_line_lets_the_run_go_on():
     assert asked == ['type "delete all my files"']
     assert result.status != "stopped"
     assert "mouse_down" in [e.kind for e in backend.posted]
+

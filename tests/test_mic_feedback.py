@@ -1,4 +1,4 @@
-"""A microphone stays open after an utterance, even when recognition fails."""
+﻿"""A microphone stays open after an utterance, even when recognition fails."""
 
 import asyncio
 from types import SimpleNamespace
@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import audio, cli
-from freefall.config import Config
-from freefall.decide import Answer
+from kARA AI import audio, cli
+from kARA AI.config import Config
+from kARA AI.decide import Answer
 
 SPEECH = "private speech"
 
@@ -72,3 +72,4 @@ def test_mic_reports_failure_before_retry_and_keeps_listening(monkeypatch, trans
         assert closed.is_set()
 
     asyncio.run(asyncio.wait_for(run(), 3))
+

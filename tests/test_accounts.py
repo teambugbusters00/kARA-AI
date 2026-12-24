@@ -1,4 +1,4 @@
-"""Agent CLIs signed in on this computer, with fake CLIs in a throwaway home.
+﻿"""Agent CLIs signed in on this computer, with fake CLIs in a throwaway home.
 
 No real codex, claude or agy runs: PATH is empty and the fakes sit in the home's
 ~/.local/bin, which is searched first. Each fake is a tiny shell script."""
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from freefall import accounts
-from freefall.cli import agent_accounts_check
+from kARA AI import accounts
+from kARA AI.cli import agent_accounts_check
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="shell-script fakes and POSIX ownership checks")
 
@@ -126,3 +126,4 @@ def test_doctor_lines_come_from_detect_only():
     assert lines[0] == "ChatGPT (codex): signed in; use provider chatgpt: (no API key)"
     assert lines[1] == "Claude (claude): not found"
     assert lines[2] == "Antigravity (agy): not found"
+

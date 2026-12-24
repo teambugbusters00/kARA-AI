@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 private let noConsent = OnboardingFlow.Facts(consentCovered: false)
 private let consent = OnboardingFlow.Facts(consentCovered: true)
@@ -184,3 +184,4 @@ private func apply(_ f: inout OnboardingFlow, _ m: Move, _ facts: OnboardingFlow
         #expect(zip(g, rows).allSatisfy { $0 == ($1 == .done) })
     }
 }
+

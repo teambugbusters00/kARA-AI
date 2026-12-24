@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 @Suite struct LiveProtocolTests {
     func envelope(_ json: String) throws -> Envelope { try Envelope.decode(json) }
@@ -98,3 +98,4 @@ import Testing
         #expect(try wire(LiveStart(speak: false)).contains(#""speak":false"#))
     }
 }
+

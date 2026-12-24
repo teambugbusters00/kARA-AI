@@ -1,9 +1,9 @@
-"""Push to talk always has a path that works.
+﻿"""Push to talk always has a path that works.
 
 The brain's order: the configured speech-to-text, then a speech model
 downloaded on this computer. When neither can transcribe, the error carries
 `speech_fallback`, and the Mac app transcribes its own copy with Apple's
-on-device speech (app/Sources/FreefallClient/OnDeviceSpeech.swift). Nothing is
+on-device speech (app/Sources/kARA AIClient/OnDeviceSpeech.swift). Nothing is
 sent anywhere on the fallback path, and a failure after the speech was
 recognized never asks for it.
 """
@@ -13,12 +13,12 @@ import asyncio
 import pytest
 from test_ptt_overlay_fits import VOICED, _listen, _Raises, _Says
 
-from freefall.audio import local_speech
-from freefall.audio.local_speech import LocalSpeechError
-from freefall.audio.stt import AudioTooLong, MissingSTTKey, SpeechOff
-from freefall.config import Config
-from freefall.server import session as session_mod
-from freefall.server.session import Session
+from kARA AI.audio import local_speech
+from kARA AI.audio.local_speech import LocalSpeechError
+from kARA AI.audio.stt import AudioTooLong, MissingSTTKey, SpeechOff
+from kARA AI.config import Config
+from kARA AI.server import session as session_mod
+from kARA AI.server.session import Session
 
 
 def _route(monkeypatch, configured, local=None, downloaded="parakeet:v3"):
@@ -193,7 +193,7 @@ def test_a_spoken_transcript_from_the_app_starts_a_user_task_and_keeps_the_relea
     assert pointer == (40, 60)  # from input.audio.end, not cleared by the text
 
 
-@pytest.mark.parametrize("word", ["stop", "Stop.", "arrête"])
+@pytest.mark.parametrize("word", ["stop", "Stop.", "arrÃªte"])
 def test_a_spoken_stop_word_from_the_app_stops_like_the_brains_own(word):
     started, stopped, _, _ = _receive({"text": word, "spoken": True})
     assert stopped == [True] and not started
@@ -221,3 +221,4 @@ def test_typed_text_is_unchanged_by_the_spoken_path():
 def test_a_bad_spoken_flag_is_refused(data):
     with pytest.raises(ValueError):
         _receive(data)
+

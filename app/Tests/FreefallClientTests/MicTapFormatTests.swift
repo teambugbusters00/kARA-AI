@@ -1,6 +1,6 @@
-import AVFoundation
+﻿import AVFoundation
 import Testing
-@testable import FreefallClient
+@testable import kARA AIClient
 
 /// Public #1207: a 48 kHz USB mic with a 44.1 kHz output device. The tap was
 /// installed with the node's output format (44.1 kHz), the hardware ran at
@@ -39,3 +39,4 @@ import Testing
         #expect(AudioLevel.rms(samples) > 0.1)
     }
 }
+

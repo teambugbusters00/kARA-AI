@@ -1,4 +1,4 @@
-"""Exercise the MSI staging step without a toolchain or downloads."""
+﻿"""Exercise the MSI staging step without a toolchain or downloads."""
 
 import os
 import shutil
@@ -24,7 +24,7 @@ def test_msi_uses_literal_checkout_paths(tmp_path, checkout):
     shutil.copyfile(REPO / SCRIPT, script)
     (root / CHECK_MSI).parent.mkdir(parents=True)
     shutil.copyfile(REPO / CHECK_MSI, root / CHECK_MSI)
-    exe = root / "clients/target/release/freefall-windows.exe"
+    exe = root / "clients/target/release/kARA AI-windows.exe"
     exe.parent.mkdir(parents=True)
     client = pe(["KERNEL32.dll"])  # a client the import check passes
     exe.write_bytes(client)
@@ -37,8 +37,8 @@ def test_msi_uses_literal_checkout_paths(tmp_path, checkout):
     $ErrorActionPreference = 'Stop'
     function cargo {
         $global:LASTEXITCODE = 0
-        $exe = Join-Path $env:CHECKOUT 'clients\target\release\freefall-windows.exe'
-        @{ reason = 'compiler-artifact'; target = @{ name = 'freefall-windows' }; executable = $exe } |
+        $exe = Join-Path $env:CHECKOUT 'clients\target\release\kARA AI-windows.exe'
+        @{ reason = 'compiler-artifact'; target = @{ name = 'kARA AI-windows' }; executable = $exe } |
             ConvertTo-Json -Compress
     }
     function Invoke-WebRequest { throw 'stopped before download' }
@@ -60,3 +60,4 @@ def test_msi_uses_literal_checkout_paths(tmp_path, checkout):
     )
     assert not stale.exists()
     assert (stage / "bin" / exe.name).read_bytes() == client
+

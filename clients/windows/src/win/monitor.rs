@@ -1,4 +1,4 @@
-//! The user-input monitor: WH_KEYBOARD_LL and WH_MOUSE_LL on a thread of its
+﻿//! The user-input monitor: WH_KEYBOARD_LL and WH_MOUSE_LL on a thread of its
 //! own with a message loop. Every event is passed on (CallNextHookEx); a copy
 //! goes to the session through a channel, via [`crate::hooks`]. Esc twice
 //! stops everything; other user input while the agent works takes over.
@@ -8,7 +8,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use freefall_client_core::safety::UserEvent;
+use kARA AI_client_core::safety::UserEvent;
 use windows::Win32::Foundation::{HINSTANCE, LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::GetCurrentThreadId;
@@ -91,7 +91,7 @@ impl Monitor {
         now();
         let (ready_tx, ready_rx) = channel::<Result<u32, String>>();
         std::thread::Builder::new()
-            .name("freefall-input-monitor".into())
+            .name("kARA AI-input-monitor".into())
             .spawn(move || {
                 // SAFETY: hooks are installed and removed on this thread, which
                 // runs the message loop they need.
@@ -163,3 +163,4 @@ impl Drop for Monitor {
         }
     }
 }
+

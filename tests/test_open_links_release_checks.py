@@ -1,4 +1,4 @@
-"""Release-lead checks for `open` links (#134, public #543).
+﻿"""Release-lead checks for `open` links (#134, public #543).
 
 Only http, https and mailto may be opened. file, javascript, data, custom
 app schemes and anything that would start a program are refused before a
@@ -10,10 +10,10 @@ import asyncio
 
 import pytest
 
-from freefall import instant
-from freefall.commands import Command, Rejected, parse_line, quote
-from freefall.safety.gate import SafetyGate
-from freefall.types import Frame
+from kARA AI import instant
+from kARA AI.commands import Command, Rejected, parse_line, quote
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.types import Frame
 from brain_host import as_brain_host
 
 
@@ -121,3 +121,4 @@ def test_sending_the_draft_still_asks(platform, line, monkeypatch):
     verdict = asyncio.run(gate.check(parse_line(line), frame(), "Task: email Sam the notes"))
     assert verdict.action == "confirm", verdict
     assert "send" in verdict.reason
+

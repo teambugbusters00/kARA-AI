@@ -1,5 +1,5 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 
 /// One WebSocket to the brain (`/v1/session`). Text frames are JSON
 /// envelopes, binary frames are media. Callbacks arrive on the main queue.
@@ -85,3 +85,4 @@ public final class BrainConnection: NSObject, URLSessionWebSocketDelegate {
         closed("closed (\(closeCode.rawValue))\(r.isEmpty ? "" : ": " + r)")
     }
 }
+

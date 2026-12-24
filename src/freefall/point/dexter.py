@@ -1,9 +1,9 @@
-"""DexterPointer: a fast pointer lane backed by a dexter-server.
+﻿"""DexterPointer: a fast pointer lane backed by a dexter-server.
 
 The planner hands over one short instruction (`Click the "Apply" button`).
 This client streams the target app's frames and a virtual cursor to a
 dexter-server (local MLX on a Mac, or a GPU box) at the server's control rate,
-asks for a step every few frames, and turns each step into Freefall command
+asks for a step every few frames, and turns each step into kARA AI command
 lines that the caller dispatches through the safety gate and the client.
 
 Privacy: frames come only from the session ring, which the client fills with
@@ -85,7 +85,7 @@ def check_url(url: str) -> str:
         raise PointerError("dexter url is not a valid URL") from None
     # First, so no later error can print a URL that carries a key.
     if has_userinfo or "@" in url.split("/ws", 1)[0]:
-        raise PointerError("dexter url must not carry a user or password; set FREEFALL_DEXTER_KEY instead")
+        raise PointerError("dexter url must not carry a user or password; set kARA AI_DEXTER_KEY instead")
     if parts.scheme not in ("ws", "wss") or not parts.hostname:
         raise PointerError(f"dexter url must be ws:// or wss://host:port/ws (got scheme {parts.scheme or 'none'!r})")
     if parts.path != "/ws" or parts.query or parts.fragment:
@@ -182,7 +182,7 @@ class DexterPointer:
         max_seconds: float = 20.0,
         guard: Callable[[bytes], None] | None = None,
         draw_cursor: bool = True,
-        package_version: str = "freefall",
+        package_version: str = "kARA AI",
         connect: Callable | None = None,
         max_presses: int = 2,
         max_scrolls: int = 10,
@@ -486,3 +486,4 @@ class DexterPointer:
 
 def _cursor_px(state, capture: Rect) -> tuple[int, int]:
     return to_px(state[0], state[1], capture)
+

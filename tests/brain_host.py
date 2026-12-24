@@ -1,4 +1,4 @@
-"""Run the brain's host-dependent parts as on one OS, whatever OS runs the tests.
+﻿"""Run the brain's host-dependent parts as on one OS, whatever OS runs the tests.
 
 A client only talks to a brain on its own machine (loopback), so a macOS
 client's gate always reads key names like a Mac brain and a Windows client's
@@ -23,9 +23,9 @@ HOST: str | None = None
 
 def as_brain_host(monkeypatch, platform: str) -> None:
     """Make the brain read key names and its own OS as on `platform`."""
-    import freefall.act.keys as keys
-    import freefall.brain.prompt as prompt
-    import freefall.platforms as platforms
+    import kARA AI.act.keys as keys
+    import kARA AI.brain.prompt as prompt
+    import kARA AI.platforms as platforms
 
     name = SYS_PLATFORM[platform]
     monkeypatch.setattr(sys.modules[__name__], "HOST", platform)
@@ -38,13 +38,14 @@ def as_brain_host(monkeypatch, platform: str) -> None:
 def pinned() -> bool:
     """Does the brain read key names like a chosen OS rather than the one
     running the test (as_brain_host, or a test's own sys for act/keys.py)?"""
-    import freefall.act.keys as keys
+    import kARA AI.act.keys as keys
 
     return keys.sys is not sys
 
 
 def reads_windows_keys() -> bool:
     """Does the brain read key names like a Windows brain right now?"""
-    import freefall.act.keys as keys
+    import kARA AI.act.keys as keys
 
     return keys.sys.platform == "win32"
+

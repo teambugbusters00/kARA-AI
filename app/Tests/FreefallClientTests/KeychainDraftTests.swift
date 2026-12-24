@@ -1,4 +1,4 @@
-import FreefallClient
+﻿import kARA AIClient
 import Testing
 
 @Test func failedKeyReplacementKeepsTheDraftForRetry() {
@@ -31,3 +31,4 @@ import Testing
         return true
     })
 }
+

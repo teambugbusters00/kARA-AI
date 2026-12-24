@@ -1,6 +1,6 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 @Suite struct ElementTableTests {
     func cmd(_ s: String) -> Command? { CommandParser.parse(s)?.command }
@@ -93,6 +93,7 @@ import Testing
                              elements: [AXElementInfo(role: "AXButton", title: "Search", x: 1, y: 2, w: 3, h: 4, n: 1)])
         let json = try Envelope(type: EventType.axElements, ts: 0, data: JSONValue.from(msg)).encoded()
         #expect(json.contains(#""n":1"#) && json.contains(#""frame_seq":9"#) && !json.contains("enabled") && !json.contains("unchanged"))
-        #expect(Freefall.capabilities.contains("ax.elements"))
+        #expect(kARA AI.capabilities.contains("ax.elements"))
     }
 }
+

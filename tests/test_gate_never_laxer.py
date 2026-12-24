@@ -1,4 +1,4 @@
-"""The deny check is never laxer than main's reading of $'...' before #340
+﻿"""The deny check is never laxer than main's reading of $'...' before #340
 (review). normalize_for_deny keeps that reading (ansi_c_strings_v1)
 first among its readings; this checks the joined result still denies every
 text the old pipeline (normalize_for_deny_v1) denies, over the parity
@@ -9,7 +9,7 @@ same check on the Rust gate.
 import json
 from pathlib import Path
 
-from freefall.safety.gate import (
+from kARA AI.safety.gate import (
     DENY_TEXT,
     normalize_for_deny,
     normalize_for_deny_v1,
@@ -95,3 +95,4 @@ def test_the_windows_check_is_never_laxer_than_mains_except_reviewed():
         if windows_deny_v1(t) and not windows_deny(t) and not windows_asks(t) and not prose_start(t)
     ]
     assert not laxer, laxer[:20]
+

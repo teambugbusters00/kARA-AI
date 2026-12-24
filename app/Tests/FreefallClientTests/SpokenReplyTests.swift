@@ -1,11 +1,11 @@
-import AVFoundation
+﻿import AVFoundation
 import Foundation
 import Testing
-@testable import FreefallClient
+@testable import kARA AIClient
 
 /// Spoken replies: the on-device voice renders real audio for a `say` line.
 /// Rendered to buffers with AVSpeechSynthesizer.write, never played.
-/// FREEFALL_REPLY_WAV=<path> also writes the audio to a WAV there, so a
+/// kARA AI_REPLY_WAV=<path> also writes the audio to a WAV there, so a
 /// speech-to-text check can compare it with the reply text (README: Voice that stays on your Mac).
 @Suite struct SpokenReplyTests {
     static let reply = "I typed hello"
@@ -49,7 +49,7 @@ import Testing
         #expect(speech.utterance("   ") == nil)  // a blank line is never spoken
         let u = try #require(speech.utterance("  \(Self.reply)\n"))
         #expect(u.speechString == Self.reply)
-        let out = ProcessInfo.processInfo.environment["FREEFALL_REPLY_WAV"]
+        let out = ProcessInfo.processInfo.environment["kARA AI_REPLY_WAV"]
         let r = await Self.render(u, to: out)
         #expect(r.rate > 0)
         let seconds = Double(r.frames) / r.rate
@@ -59,3 +59,4 @@ import Testing
         #expect(r.peak > 0.05, "peak \(r.peak): the audio is not silent")
     }
 }
+

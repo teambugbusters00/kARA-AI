@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 /// Mutating calls, for #expect (which cannot call one on a value).
 private func begin(_ s: inout SpeechInstall, _ id: String) -> Bool { s.begin(id) }
@@ -75,3 +75,4 @@ private func ended(_ s: inout SpeechInstall) -> String? { s.ended() }
         #expect(LocalSpeechModel.all.filter(\.isDefault).count == 1)
     }
 }
+

@@ -1,4 +1,4 @@
-"""Only build partial speech snapshots the voice pipeline can use."""
+﻿"""Only build partial speech snapshots the voice pipeline can use."""
 
 import asyncio
 import time
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from freefall.audio import EnergyVAD, VoicePipeline, voice
+from kARA AI.audio import EnergyVAD, VoicePipeline, voice
 
 RATE = 16_000
 SPEECH = b"\x00\x20" * 1600
@@ -61,3 +61,4 @@ def test_pipeline_requests_snapshots_only_when_a_partial_can_start(monkeypatch, 
     assert requests == [*partials, final]
     assert finals == ["speech"]
     assert snapshots == [len(pcm) for pcm in partials]
+

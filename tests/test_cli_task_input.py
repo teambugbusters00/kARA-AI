@@ -1,10 +1,10 @@
-"""Validate the request before starting a CLI session, including in dry-run mode."""
+﻿"""Validate the request before starting a CLI session, including in dry-run mode."""
 
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from freefall import cli
+from kARA AI import cli
 
 
 @pytest.mark.parametrize("args", [[], ["--text", ""], ["--text", " \t\n"], ["--live", "--text", "  "]])
@@ -41,3 +41,4 @@ def test_text_and_voice_requests_reach_session_setup_unchanged(monkeypatch, args
     assert request.text == ("  keep spaces  " if "--text" in args else None)
     assert request.voice == ("--voice" in args)
     assert request.voice_file == ("  voice sample.wav" if "--voice-file" in args else None)
+

@@ -1,9 +1,9 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// `open "name"`: the line instant commands send for "open Safari" and
-/// "open the Downloads folder" (src/freefall/instant.py).
+/// "open the Downloads folder" (src/kARA AI/instant.py).
 @Suite struct OpenCommandTests {
     @Test func parses() throws {
         #expect(CommandParser.parse("open \"Safari\"")?.command == .open(target: "Safari"))
@@ -52,3 +52,4 @@ import Testing
         #expect(resolve("~someone") == nil)
     }
 }
+

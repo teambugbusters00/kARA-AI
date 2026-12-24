@@ -1,4 +1,4 @@
-"""Fifth review of the safety gate (on #73 at fc0c6633), each
+﻿"""Fifth review of the safety gate (on #73 at fc0c6633), each
 reproduced with the fake planner and a fake decider scoring every action
 low. No real model is called.
 
@@ -10,17 +10,17 @@ low. No real model is called.
    when the run ended after a turn with a refused global shortcut.
 4. Windows Document and Linux terminal elements came in as "field", a text
    field that keeps focus (Rust: uia.rs and atspi.rs tests).
-Plus "Pagó" (paid) no longer reads as "pago" (payment).
+Plus "PagÃ³" (paid) no longer reads as "pago" (payment).
 """
 
 import asyncio
 
 import pytest
 
-from freefall.brain.loop import ActionTiming
-from freefall.commands import parse_line
-from freefall.decide.local import risky
-from freefall.elements import parse_table
+from kARA AI.brain.loop import ActionTiming
+from kARA AI.commands import parse_line
+from kARA AI.decide.local import risky
+from kARA AI.elements import parse_table
 
 from test_brain import make
 from test_elements import payload
@@ -97,12 +97,13 @@ def test_a_click_on_a_document_or_terminal_leaves_the_focus_unknown(monkeypatch,
     assert asked == [f"press return {UNKNOWN}"], asked
 
 
-# ------------------------------------------------ Pagó
-@pytest.mark.parametrize("text", ["Pagó", "PAGÓ", "Ya se pagó"])
+# ------------------------------------------------ PagÃ³
+@pytest.mark.parametrize("text", ["PagÃ³", "PAGÃ“", "Ya se pagÃ³"])
 def test_pago_past_tense_does_not_match(text):
     assert not risky(text), text
 
 
-@pytest.mark.parametrize("text", ["Pago", "Pagar ahora", "Pagó y pagar", "Délete"])
+@pytest.mark.parametrize("text", ["Pago", "Pagar ahora", "PagÃ³ y pagar", "DÃ©lete"])
 def test_pay_words_and_marked_risk_words_still_match(text):
     assert risky(text), text
+

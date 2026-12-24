@@ -1,4 +1,4 @@
-import FreefallClient
+﻿import kARA AIClient
 import SwiftUI
 
 /// History: tasks by day, each action with its six clocks
@@ -119,7 +119,7 @@ struct HistoryView: View {
         let cal = Calendar.current
         let day = cal.isDateInToday(t.started) ? "Today" : cal.isDateInYesterday(t.started) ? "Yesterday"
             : t.started.formatted(.dateTime.day().month(.abbreviated))
-        var s = "\(day) \(t.started.formatted(date: .omitted, time: .shortened)) · \(t.mode.capitalized) · \(t.steps.count) actions · \(String(format: "%.1f s", t.duration))"
+        var s = "\(day) \(t.started.formatted(date: .omitted, time: .shortened)) Â· \(t.mode.capitalized) Â· \(t.steps.count) actions Â· \(String(format: "%.1f s", t.duration))"
         if waited > 0 { s += String(format: ", %.1f s of it waiting for you", waited / 1000) }
         return s
     }
@@ -203,3 +203,4 @@ struct Hatch: View {
         }
     }
 }
+

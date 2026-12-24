@@ -1,8 +1,8 @@
-import AppKit
+﻿import AppKit
 import CoreImage
 import CoreMedia
 import Foundation
-import FreefallCore
+import kARA AICore
 import ImageIO
 import ScreenCaptureKit
 import UniformTypeIdentifiers
@@ -40,7 +40,7 @@ public struct CaptureOptions: Sendable {
     public var jpegQuality: Double = 0.7
     /// Send at least one frame this often even when nothing changed (s).
     public var heartbeat: Double = 1.0
-    /// Let the model see Freefall's own windows (overlay, popover).
+    /// Let the model see kARA AI's own windows (overlay, popover).
     public var includeOwnWindows = false
     /// Black out password manager windows (PasswordManagers) in every frame,
     /// on the whole screen and in Private mode. On unless Settings turns it off.
@@ -76,7 +76,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
     /// never sent to the brain.
     public var onLog: ((String) -> Void)?
     var stream: SCStream?
-    let queue = DispatchQueue(label: "freefall.capture")
+    let queue = DispatchQueue(label: "kARA AI.capture")
     var gate = FrameGate()
     var seq: UInt32 = 0
     var lastSent: Double = -1
@@ -136,7 +136,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
         if plan == .refuse {
             let why = options.targetApp.map { "target app '\($0)' has no capturable window; not capturing anything else" }
                 ?? "Private mode needs an app to share; not capturing anything"
-            throw NSError(domain: "Freefall", code: 2, userInfo: [NSLocalizedDescriptionKey: why])
+            throw NSError(domain: "kARA AI", code: 2, userInfo: [NSLocalizedDescriptionKey: why])
         }
         // With a target app, capture the display that holds its first
         // on-screen window (it may live on a secondary display).
@@ -147,7 +147,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
             displayID = d.displayID
         }
         guard let scDisplay = content.displays.first(where: { $0.displayID == displayID }) ?? content.displays.first else {
-            throw NSError(domain: "Freefall", code: 1, userInfo: [NSLocalizedDescriptionKey: "no display to capture"])
+            throw NSError(domain: "kARA AI", code: 1, userInfo: [NSLocalizedDescriptionKey: "no display to capture"])
         }
         fullDisplay = Displays.geometry(for: scDisplay.displayID)
         display = fullDisplay
@@ -188,7 +188,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
         if stopped { stop() }  // stop() raced the asynchronous start
     }
 
-    static let stoppedError = NSError(domain: "Freefall", code: 3, userInfo: [NSLocalizedDescriptionKey: "capture stopped"])
+    static let stoppedError = NSError(domain: "kARA AI", code: 3, userInfo: [NSLocalizedDescriptionKey: "capture stopped"])
 
     /// Set once by stop() (or when the bound process goes away); no frame is
     /// emitted afterwards.
@@ -418,7 +418,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
         return display
     }
 
-    /// The whole display, with Freefall's own windows left out except the
+    /// The whole display, with kARA AI's own windows left out except the
     /// drawing layer while the model may see its drawings (OwnWindowFilter).
     static func displayFilter(_ d: SCDisplay, content: SCShareableContent, includeOwn: Bool, me: pid_t) -> SCContentFilter {
         let layer = OwnWindows.drawLayer()
@@ -488,7 +488,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
     func wireMaskLog() {
         SecureFieldMask.shared.onLog = { [weak self] in self?.onLog?($0) }
     }
-    public static let needsAccessibility = "Freefall needs Accessibility access to hide password fields, so no screen is sent until it is allowed in System Settings > Privacy & Security > Accessibility."
+    public static let needsAccessibility = "kARA AI needs Accessibility access to hide password fields, so no screen is sent until it is allowed in System Settings > Privacy & Security > Accessibility."
 
     /// Password manager windows on screen now (Quartz points), blacked out
     /// with the password fields. Replaceable in tests.
@@ -750,3 +750,4 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
         return CGImageDestinationFinalize(dest) ? data as Data : nil
     }
 }
+

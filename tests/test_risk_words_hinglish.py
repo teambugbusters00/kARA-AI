@@ -1,4 +1,4 @@
-"""Hindi typed or spoken in Latin script (Hinglish) in the risk words.
+﻿"""Hindi typed or spoken in Latin script (Hinglish) in the risk words.
 
 Many Hindi speakers write Hindi in Latin letters: "bhej do" (send it),
 "hata dein" (remove), "kharidein" (buy), "bhugtan karein" (pay), "order
@@ -15,12 +15,12 @@ import asyncio
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide import base as q
-from freefall.decide.fake import FakeDecider
-from freefall.decide.local import LocalDecider, risky
-from freefall.elements import parse_table
-from freefall.safety.gate import SafetyGate
+from kARA AI.commands import parse_line
+from kARA AI.decide import base as q
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.decide.local import LocalDecider, risky
+from kARA AI.elements import parse_table
+from kARA AI.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 from gate_replay_cases import PLATFORMS, element
@@ -107,7 +107,7 @@ def test_hinglish_buttons_ask_at_a_low_score(platform, name):
 @pytest.mark.parametrize("platform", PLATFORMS)
 @pytest.mark.parametrize("name", ["Abhi kharidein", "Bhugtan karein", "Order karein", "Khareed lo"])
 def test_hinglish_pay_and_buy_buttons_ask_with_confirmations_off(platform, name):
-    # Payments ask whatever the confirmations setting, like "भुगतान करें".
+    # Payments ask whatever the confirmations setting, like "à¤­à¥à¤—à¤¤à¤¾à¤¨ à¤•à¤°à¥‡à¤‚".
     p = platform
     for text, els, kw in [
         ("press #2", [element(p, 2, "button", name)], {}),
@@ -176,7 +176,7 @@ STILL_ASKS = [
     "ye file delete mat karna",
     "Pay mat karo",
     "payment mat karo",
-    "मत भेजो",
+    "à¤®à¤¤ à¤­à¥‡à¤œà¥‹",
 ]
 
 
@@ -297,3 +297,4 @@ def test_everyday_hinglish_lines_do_not_ask(platform, i):
         for decider in (None, FakeDecider({"risk": 0})):
             got = everyday_action(platform, EVERYDAY[i], confirmations, decider)
             assert got == "allow", (EVERYDAY[i], confirmations, decider)
+

@@ -1,15 +1,15 @@
-"""Open menus, popovers, sheets and dialogs are targeted first: the brain
+﻿"""Open menus, popovers, sheets and dialogs are targeted first: the brain
 keeps the client's `layer`, marks it in the prompt and prefers it over a
 control with the same name behind it."""
 
 import asyncio
 
-from freefall.brain.prompt import system_prompt
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.live.resolve import match_ax
-from freefall.safety.gate import SafetyGate
+from kARA AI.brain.prompt import system_prompt
+from kARA AI.commands import parse_line
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.elements import parse_table
+from kARA AI.live.resolve import match_ax
+from kARA AI.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 
@@ -93,3 +93,4 @@ def test_ok_in_a_popover_of_a_delete_dialog_asks(monkeypatch):
 def test_ok_in_a_popover_without_a_dialog_runs(monkeypatch):
     el, v = _verdict(monkeypatch)
     assert "dialog" not in el and v.action != "confirm"
+

@@ -1,4 +1,4 @@
-//! Background mode for raw lines (click X Y, type, press): window messages
+﻿//! Background mode for raw lines (click X Y, type, press): window messages
 //! posted to the bound target only, pure. The user's pointer never moves and
 //! nothing goes to the foreground app: each message is posted to a window
 //! the real backend has checked belongs to the target instance (the window
@@ -9,8 +9,8 @@
 //! path. Posted messages do not change the keyboard state, so shortcuts with
 //! modifiers (ctrl+s) are refused here: they need drive mode.
 
-use freefall_client_core::lines::Button;
-use freefall_client_core::plan::PlannedEvent;
+use kARA AI_client_core::lines::Button;
+use kARA AI_client_core::plan::PlannedEvent;
 
 use crate::keys::{self, Vk};
 
@@ -203,7 +203,7 @@ mod tests {
     #[test]
     fn text_is_chars_and_named_keys_are_key_messages() {
         let ev = [
-            PlannedEvent::Unicode { text: "é😀".into() },
+            PlannedEvent::Unicode { text: "Ã©ðŸ˜€".into() },
             PlannedEvent::KeyDown { key: "return".into() },
             PlannedEvent::KeyUp { key: "return".into() },
             PlannedEvent::KeyDown { key: ";".into() },
@@ -305,3 +305,4 @@ mod tests {
         );
     }
 }
+

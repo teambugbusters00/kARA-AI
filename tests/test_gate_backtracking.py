@@ -1,4 +1,4 @@
-"""The deny patterns stay linear on adversarial input.
+﻿"""The deny patterns stay linear on adversarial input.
 
 Every prefix with every unit of clients/brain/gate/tests/fixtures/backtracking.json
 (pieces of each alternative of the deny patterns) is repeated n times and to
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from freefall.safety import gate as g
+from kARA AI.safety import gate as g
 
 DATA = json.loads(
     (Path(__file__).resolve().parents[1] / "clients/brain/gate/tests/fixtures/backtracking.json").read_text(
@@ -208,3 +208,4 @@ def test_the_growth_check_still_catches_a_quadratic_search():
 
 if __name__ == "__main__":
     _sweep(lambda line: print(line, flush=True))
+

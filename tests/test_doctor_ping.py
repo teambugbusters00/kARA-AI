@@ -1,13 +1,13 @@
-"""Exercise doctor through the real Gemini adapter without sending requests."""
+﻿"""Exercise doctor through the real Gemini adapter without sending requests."""
 
 from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import cli
-from freefall.config import Config
-from freefall.providers import gemini
-from freefall.providers.base import ProviderError
+from kARA AI import cli
+from kARA AI.config import Config
+from kARA AI.providers import gemini
+from kARA AI.providers.base import ProviderError
 
 
 @pytest.fixture
@@ -22,7 +22,7 @@ def doctor(monkeypatch, capsys):
     for check in ("pointer_check", "voice_check", "chatgpt_plan_check"):
         monkeypatch.setattr(cli, check, lambda cfg: ("ok", None))
 
-    from freefall.capture import displays
+    from kARA AI.capture import displays
 
     monkeypatch.setattr(displays, "list_displays", lambda: [])
     monkeypatch.setattr(displays, "cursor_position", lambda: (0, 0))
@@ -84,3 +84,4 @@ def test_only_selected_adapter_replaces_its_default(monkeypatch):
     assert cli._ping_specs(cfg) == ["claude:chosen", cli.DEFAULT_PING_MODELS["gemini"]]
     monkeypatch.delenv("TEST_A")
     assert cli._ping_specs(cfg) == [cli.DEFAULT_PING_MODELS["gemini"]]
+

@@ -1,4 +1,4 @@
-"""Only one of the three interrupts the run can get is the user.
+﻿"""Only one of the three interrupts the run can get is the user.
 
 A key or the mouse raises "user ...", the stale-plan watch raises
 "needs_replan" and a line the client rejected raises "command rejected"
@@ -13,16 +13,16 @@ Offline: scripted planner, fake decider, synthetic frames, dry-run backend.
 
 import asyncio
 
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.brain import Brain, BrainConfig
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import DisplayGeometry, Frame
+from kARA AI.act.executor import Executor
+from kARA AI.act.quartz import DryRunBackend
+from kARA AI.brain import Brain, BrainConfig
+from kARA AI.capture.ring import FrameRing
+from kARA AI.clock import SessionClock
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers.fake import FakeProvider
+from kARA AI.safety.gate import SafetyGate
+from kARA AI.safety.killswitch import KillSwitch
+from kARA AI.types import DisplayGeometry, Frame
 
 DISPLAY = DisplayGeometry(1, 0, 0, 1512, 982, 2.0)
 TAKEOVER = "The user interrupted; re-check the screen before acting."
@@ -160,3 +160,4 @@ def test_a_key_pressed_while_a_held_drag_is_let_go_is_a_takeover():
     assert idle.calls >= 1  # the next turn waited for the user to be idle
     assert TAKEOVER in turn_context(provider, 1)
     assert any("waiting for the user to be idle" in line for line in printed)
+

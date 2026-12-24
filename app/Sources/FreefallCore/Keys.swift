@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 
 /// Key names -> macOS virtual key codes (ANSI layout) and modifier flags.
-/// Mirrors `freefall/act/keys.py`.
+/// Mirrors `kARA AI/act/keys.py`.
 public enum Keys {
     public static let codes: [String: UInt16] = [
         // letters
@@ -26,11 +26,11 @@ public enum Keys {
     ]
 
     public static let aliases: [String: String] = [
-        "command": "cmd", "meta": "cmd", "super": "cmd", "win": "cmd", "⌘": "cmd",
-        "alt": "option", "opt": "option", "⌥": "option",
-        "ctrl": "control", "ctl": "control", "⌃": "control",
-        "⇧": "shift",
-        "enter": "return", "ret": "return", "↩": "return",
+        "command": "cmd", "meta": "cmd", "super": "cmd", "win": "cmd", "âŒ˜": "cmd",
+        "alt": "option", "opt": "option", "âŒ¥": "option",
+        "ctrl": "control", "ctl": "control", "âŒƒ": "control",
+        "â‡§": "shift",
+        "enter": "return", "ret": "return", "â†©": "return",
         "esc": "escape",
         "backspace": "delete", "bksp": "delete", "del": "forwarddelete",
         "pgup": "pageup", "pgdn": "pagedown", "page_up": "pageup", "page_down": "pagedown",
@@ -82,3 +82,4 @@ public enum Keys {
         keys.reduce(0) { $0 | (modifierFlags[$1] ?? 0) }
     }
 }
+

@@ -1,12 +1,12 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// A UserDefaults that keeps everything in a dictionary. Every accessor the
 /// code under test uses is overridden, so no preferences file is touched.
 final class MemoryDefaults: UserDefaults {
     private var values: [String: Any] = [:]
-    init() { super.init(suiteName: "freefall.tests.memory")! }
+    init() { super.init(suiteName: "kARA AI.tests.memory")! }
     override func object(forKey key: String) -> Any? { values[key] }
     override func set(_ value: Any?, forKey key: String) { values[key] = value }
     override func set(_ value: Bool, forKey key: String) { values[key] = value }
@@ -17,7 +17,7 @@ final class MemoryDefaults: UserDefaults {
 }
 
 /// Regression: on a Mac with several keyboard layouts, macOS switches the
-/// input source on ⌃Space, so holding Freefall's default talk shortcut changed
+/// input source on âŒƒSpace, so holding kARA AI's default talk shortcut changed
 /// the layout instead of talking.
 @Suite struct SystemShortcutsTests {
     let controlSpace = Shortcut(keyCode: 49, modifiers: [.control])
@@ -77,9 +77,9 @@ final class MemoryDefaults: UserDefaults {
             #expect(first.settings.talk == SystemShortcuts.fallbackTalk)
             #expect(first.settings.memoryEnabled == false)  // the rest of the settings are kept
             #expect(CompanionSettings.load(from: d).talk == SystemShortcuts.fallbackTalk)  // saved
-            #expect(SystemShortcuts.movedNote().contains("⌃⇧Space"))
+            #expect(SystemShortcuts.movedNote().contains("âŒƒâ‡§Space"))
 
-            // The next launch says nothing, and choosing ⌃Space on purpose is kept.
+            // The next launch says nothing, and choosing âŒƒSpace on purpose is kept.
             #expect(!CompanionSettings.load(from: d, symbolicHotKeys: nil, keyboardSources: 5).moved)
             old.save(to: d)
             let again = CompanionSettings.load(from: d, symbolicHotKeys: nil, keyboardSources: 5)
@@ -141,10 +141,11 @@ final class MemoryDefaults: UserDefaults {
     @Test func severalKeyboardsMoveTheDefaultTalkShortcut() {
         let talk = SystemShortcuts.defaultTalk(symbolicHotKeys: nil, keyboardSources: 2)
         #expect(talk == SystemShortcuts.fallbackTalk)
-        #expect(talk.display == "⌃⇧Space")
+        #expect(talk.display == "âŒƒâ‡§Space")
         #expect(ShortcutRules.allowed(talk))
         #expect(ShortcutRules.conflict(talk) == nil)
         #expect(!SystemShortcuts.holds(talk, symbolicHotKeys: nil, keyboardSources: 2))
         #expect(SystemShortcuts.note(controlSpace).contains("switches the keyboard input source"))
     }
 }
+

@@ -1,7 +1,7 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 final class FakePasteboard: PasteboardWriting {
     var items: [String] = []
@@ -54,7 +54,7 @@ final class FakeInputs: AudioInputListing {
         var config = SessionConfig()
         config.mode = .drive
         config.driveConsent = false
-        config.targetApp = "NoSuchApp-FreefallTests"
+        config.targetApp = "NoSuchApp-kARA AITests"
         config.flyToTargets = false
         let s = ClientSession(config: config)
         s.connection.sentTap = { _ in }
@@ -152,7 +152,7 @@ final class FakeInputs: AudioInputListing {
         #expect(sent.map(\.type) == [EventType.memorySet, EventType.memorySet])
         #expect(sent.map { $0.data["text"]?.string } == ["Recent tasks (newest first): open mail", ""])
         // Never over the brain's MAX_MEMORY_CHARS, counted in scalars.
-        s.setMemory(String(repeating: "👨‍👩‍👧‍👦", count: 400))
+        s.setMemory(String(repeating: "ðŸ‘¨â€ðŸ‘©â€ðŸ‘§â€ðŸ‘¦", count: 400))
         #expect(sent.last?.data["text"]?.string?.unicodeScalars.count == WireLimits.memoryChars)
     }
 
@@ -191,3 +191,4 @@ final class FakeInputs: AudioInputListing {
         #expect(mic.deviceID == nil && !mic.running)  // default device, never opened here
     }
 }
+

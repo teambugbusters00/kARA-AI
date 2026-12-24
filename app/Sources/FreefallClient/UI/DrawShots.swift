@@ -1,11 +1,11 @@
-import AppKit
-import FreefallCore
+﻿import AppKit
+import kARA AICore
 import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 
 /// Offscreen pictures of the drawing layer, for tests and the screenshot
-/// tool (`freefall-client draw-shots`). Nothing on screen is read: the background is a
+/// tool (`kARA AI-client draw-shots`). Nothing on screen is read: the background is a
 /// picture of FixtureApp that FixtureApp rendered itself.
 /// A plain macOS window frame around FixtureApp's offscreen picture.
 struct FixtureWindow: View {
@@ -136,3 +136,4 @@ public enum DrawShots {
         return render(view, size: size, scale: scale)
     }
 }
+

@@ -1,10 +1,10 @@
-import json
+﻿import json
 
 import httpx
 import pytest
 
-from freefall import catalog
-from freefall.config import Config
+from kARA AI import catalog
+from kARA AI.config import Config
 
 
 @pytest.mark.parametrize(
@@ -22,3 +22,4 @@ def test_tested_metadata_never_crashes_catalog_or_marks_arbitrary_values(tmp_pat
     assert [m.id for m in result.models if m.tested] == (
         ["example/model"] if isinstance(metadata["models"], dict) else []
     )
+

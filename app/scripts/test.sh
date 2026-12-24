@@ -1,4 +1,4 @@
-#!/bin/sh
+﻿#!/bin/sh
 # Run the Swift test suite.
 #
 # With full Xcode, plain `swift test` works. With Command Line Tools only,
@@ -9,9 +9,9 @@
 # folder, which needs its own rpath. Extra arguments go to swift test
 # (for example: scripts/test.sh --filter ParserTests).
 set -eu
-# Never the real ai.freefall.app Keychain items: a suite that forgets to set
+# Never the real ai.kARA AI.app Keychain items: a suite that forgets to set
 # KeychainStore.service still reads and writes a throwaway one.
-export FREEFALL_KEYCHAIN_SERVICE="${FREEFALL_KEYCHAIN_SERVICE:-ai.freefall.tests}"
+export kARA AI_KEYCHAIN_SERVICE="${kARA AI_KEYCHAIN_SERVICE:-ai.kARA AI.tests}"
 cd "$(dirname "$0")/.."
 CLT_FW=/Library/Developer/CommandLineTools/Library/Developer/Frameworks
 CLT_LIB=/Library/Developer/CommandLineTools/Library/Developer/usr/lib
@@ -23,3 +23,4 @@ if [ -d "$CLT_FW/Testing.framework" ] && ! xcrun --show-sdk-platform-path >/dev/
     "$@"
 fi
 exec swift test "$@"
+

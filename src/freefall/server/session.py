@@ -1,4 +1,4 @@
-"""One app, one task store and at most one acting turn at a time."""
+﻿"""One app, one task store and at most one acting turn at a time."""
 
 import asyncio
 import json
@@ -497,7 +497,7 @@ class Session:
         await self.emit(
             "session.created",
             session=self.id,
-            brain="freefall/0.2",
+            brain="kARA AI/0.2",
             provider=self.cfg.provider,
             decider=self.cfg.decider,
             # The app names every company these send data to in its disclosure,
@@ -673,7 +673,7 @@ class Session:
                 return
             failure = "Speech recognized. Task did not start."
             if is_stop(text):
-                # "stop", "arrête", "توقف" ...: stop like Esc twice, even while
+                # "stop", "arrÃªte", "ØªÙˆÙ‚Ù" ...: stop like Esc twice, even while
                 # a task runs (a new task would only be refused as busy).
                 failure = "Heard stop. Could not stop the task."
                 await self.stop()
@@ -775,7 +775,7 @@ class Session:
                     self.drop_audio()
                     await self.audio_error(
                         f"Over {MAX_TALK_S} s. Say it in parts.",
-                        f"That push to talk ran past {MAX_TALK_S} s, the most Freefall transcribes at a "
+                        f"That push to talk ran past {MAX_TALK_S} s, the most kARA AI transcribes at a "
                         "time. Nothing was sent. Say it in shorter parts, or type it.",
                     )
                     return
@@ -1338,7 +1338,7 @@ class Session:
     }
 
     def start_instant(self, text, intent, mode=None, decider=None, user=False):
-        """Run an instant command as a task of its own (src/freefall/instant.py)."""
+        """Run an instant command as a task of its own (src/kARA AI/instant.py)."""
         self.mode = mode or self.mode
         t = self.tasks.add(text, activate=True)
         if user:
@@ -1372,7 +1372,7 @@ class Session:
                     raise instant.InstantError(f"Nothing was done: the app stopped sending the screen ({why}).")
                 frame = self.ring.newest() or await self.ring.wait_first()
                 if frame is None:
-                    raise instant.InstantError("No screen frame yet: Freefall needs Screen Recording to act.")
+                    raise instant.InstantError("No screen frame yet: kARA AI needs Screen Recording to act.")
                 lines = instant.plan(intent, frame.width, frame.height, self.pointer_px(frame))
                 await self.publish_tasks()
                 await b.raw(lines)
@@ -1390,7 +1390,7 @@ class Session:
                 status = "no_change" if moved is False else "unchecked"
                 why = self.SCROLL_NOT_SEEN[status]
                 self.tasks.note(why, t.id)
-                await self.emit("error", code="instant", message=f"“{t.title[:80]}”: {why}"[:300])
+                await self.emit("error", code="instant", message=f"â€œ{t.title[:80]}â€: {why}"[:300])
             elif not ran:
                 self.stopped.add(t.id)
                 why = (
@@ -1405,7 +1405,7 @@ class Session:
                     )
                 )
                 why = self.INSTANT_ERRORS.get(why.split(":")[0], why)
-                await self.emit("error", code="instant", message=f"“{t.title[:80]}” did not run: {why}"[:300])
+                await self.emit("error", code="instant", message=f"â€œ{t.title[:80]}â€ did not run: {why}"[:300])
             else:
                 status = "done"
         except AgentActing as exc:
@@ -1631,7 +1631,7 @@ class Session:
                 await self.label("Listening")
 
     async def insert_answer(self, text):
-        """Type an answer Freefall gave into the focused field: one `type`
+        """Type an answer kARA AI gave into the focused field: one `type`
         line through the same path as MCP act (safety gate, current mode,
         client acknowledgement). Runs as the session job so Stop cancels it."""
         if not isinstance(text, str):
@@ -1828,3 +1828,4 @@ class Session:
                 return [asdict(a) for a in answers]
             case _:
                 raise ValueError("unknown operation")
+

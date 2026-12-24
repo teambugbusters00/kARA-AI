@@ -1,4 +1,4 @@
-"""One retry for a model blip, only before any line of the turn ran.
+﻿"""One retry for a model blip, only before any line of the turn ran.
 
 A single 429, 5xx, timeout or dropped stream used to end the task with "That
 did not work". The brain now plans the same turn once more after a short wait
@@ -12,9 +12,9 @@ import asyncio
 import httpx
 import pytest
 
-from freefall.decide.fake import FakeDecider
-from freefall.providers import _http
-from freefall.providers.base import ProviderError, blip_delay, next_step, parse_retry_after
+from kARA AI.decide.fake import FakeDecider
+from kARA AI.providers import _http
+from kARA AI.providers.base import ProviderError, blip_delay, next_step, parse_retry_after
 from test_brain import _clicks, _live
 from test_unreadable_reply_retry import Planner, turn_of
 
@@ -182,3 +182,4 @@ def test_the_turn_planned_again_still_gets_the_feedback_of_the_turn_before():
     assert said in failed, "turn 2 is told what went wrong in turn 1"
     assert said in retried, "and so is the same turn planned again"
     assert turn_of(provider.calls[1]) == turn_of(provider.calls[2])
+

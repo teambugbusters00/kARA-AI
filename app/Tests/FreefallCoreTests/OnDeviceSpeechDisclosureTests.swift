@@ -1,5 +1,5 @@
-import Testing
-@testable import FreefallCore
+﻿import Testing
+@testable import kARA AICore
 
 /// The on-device speech fallback sends nothing, and the disclosure page says so.
 @Suite struct OnDeviceSpeechDisclosureTests {
@@ -10,3 +10,4 @@ import Testing
         #expect(!Disclosure.recipients(provider: "OpenAI", model: nil, liveProvider: nil, openAIKey: true).contains("Apple"))
     }
 }
+

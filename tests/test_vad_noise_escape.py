@@ -1,4 +1,4 @@
-"""Noise escape: a steady sound well below the speech level after a request
+﻿"""Noise escape: a steady sound well below the speech level after a request
 (a fan or a hum near the mic) ends the utterance instead of holding it open;
 speech, its pauses and softer words are never cut short by it."""
 
@@ -7,8 +7,8 @@ import math
 import random
 from pathlib import Path
 
-from freefall.audio import EnergyVAD, read_wav
-from freefall.audio.sources import resample
+from kARA AI.audio import EnergyVAD, read_wav
+from kARA AI.audio.sources import resample
 
 RATE = 16000
 FIX = Path(__file__).parent / "fixtures" / "voice"
@@ -111,6 +111,7 @@ def test_recorded_speech_with_pauses_is_never_cut_before_it_ends():
 
 
 def _db(pcm):
-    from freefall.audio import rms_dbfs
+    from kARA AI.audio import rms_dbfs
 
     return rms_dbfs(pcm)
+

@@ -1,9 +1,9 @@
-"""MCP task status: how a task ended (public #1164), and task ids that never
+﻿"""MCP task status: how a task ended (public #1164), and task ids that never
 answer for another task (public #1159).
 
 #1164: a run that ends on a question to the user ("asked", #94) leaves the
-task "done", like a finished one, so an MCP client could not tell "Freefall
-needs your answer" from "Freefall finished". The MCP read paths now add an
+task "done", like a finished one, so an MCP client could not tell "kARA AI
+needs your answer" from "kARA AI finished". The MCP read paths now add an
 `outcome`; state, notes and ids are unchanged, and the app's task.updated
 schema stays as it is.
 
@@ -22,11 +22,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.server import Hub
-from freefall.server.session import Session
-from freefall.tasks import TaskStore
+from kARA AI.brain import RunResult
+from kARA AI.config import Config
+from kARA AI.server import Hub
+from kARA AI.server.session import Session
+from kARA AI.tasks import TaskStore
 
 
 def finish(session, task, status, summary):
@@ -145,9 +145,10 @@ def test_activating_a_second_task_queues_the_first_in_one_step():
 
 
 def test_a_zero_random_block_still_starts_ids_at_one(monkeypatch):
-    import freefall.server as server
+    import kARA AI.server as server
 
     monkeypatch.setattr(server, "_PROCESS_TASK_BASE", 0)
     monkeypatch.setattr(server, "_HUB_TASK_BLOCKS", iter([0]))
     hub = Hub(Config())
     assert hub.task_ids() == 1
+

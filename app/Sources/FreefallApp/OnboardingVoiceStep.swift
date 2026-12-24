@@ -1,5 +1,5 @@
-import FreefallClient
-import FreefallCore
+﻿import kARA AIClient
+import kARA AICore
 import SwiftUI
 
 /// Step 3, Voice: the talk shortcut, then speech to text. The on-device
@@ -15,7 +15,7 @@ extension OnboardingView {
             HStack(spacing: 10) {
                 Text("Hold").font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
                 if state.companion.talk == .defaultTalk {
-                    OBKeycap(text: "⌃ control")
+                    OBKeycap(text: "âŒƒ control")
                     Text("+").font(.title3).foregroundStyle(OB.ink2)
                     OBKeycap(text: "space")
                 } else {
@@ -65,7 +65,7 @@ extension OnboardingView {
                 Text("On-device speech needs Python 3.12 or 3.13 in this brain. You can still use the cloud, or set it up later in Settings > Voice.")
                     .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
             } else if speech.needsRuntime {
-                Text("On-device speech is not part of this brain. Freefall.dmg includes it. You can still use the cloud.")
+                Text("On-device speech is not part of this brain. kARA AI.dmg includes it. You can still use the cloud.")
                     .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 0) {
@@ -99,7 +99,7 @@ extension OnboardingView {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(m.name).font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
-                    Text(m.isDefault ? "Recommended · \(m.size)" : m.size).font(.callout).foregroundStyle(OB.ink2)
+                    Text(m.isDefault ? "Recommended Â· \(m.size)" : m.size).font(.callout).foregroundStyle(OB.ink2)
                 }
                 if case .downloading(let p) = s {
                     HStack(spacing: 8) {
@@ -189,3 +189,4 @@ struct OBProgressBar: View {
         .accessibilityValue("\(Int(value * 100)) percent")
     }
 }
+

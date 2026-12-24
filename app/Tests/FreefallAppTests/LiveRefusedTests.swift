@@ -1,6 +1,6 @@
-import FreefallCore
+﻿import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// #1237: Live is refused while the voice stays on this Mac, and the refusal
 /// names the setting that keeps it there. It used to name the "Voice stays on
@@ -59,3 +59,4 @@ import Testing
         #expect(OnboardingView(state: state, flow: .walked(to: .voice)).speechNote.contains("Live mode stays off"))
     }
 }
+

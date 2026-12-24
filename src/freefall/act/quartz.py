@@ -1,4 +1,4 @@
-"""Live input injection with Quartz CGEvent. Only used with --live.
+﻿"""Live input injection with Quartz CGEvent. Only used with --live.
 
 Every event we post carries OUR_TAG in kCGEventSourceUserData so the
 listen-only tap in `interrupt.py` can tell agent input from user input.
@@ -10,7 +10,7 @@ import time
 
 from .events import OSEvent
 
-OUR_TAG = 0x05C7D1FE  # "freefall" marker in kCGEventSourceUserData
+OUR_TAG = 0x05C7D1FE  # "kARA AI" marker in kCGEventSourceUserData
 
 
 class QuartzBackend:
@@ -171,3 +171,4 @@ class DryRunBackend:
 
     def post(self, e: OSEvent) -> None:
         self.posted.append(e)
+

@@ -1,4 +1,4 @@
-//! Links for `open`: port of `freefall/open_links.py` (`link_error`),
+﻿//! Links for `open`: port of `kARA AI/open_links.py` (`link_error`),
 //! with the parts of `urllib.parse` it relies on (`unquote`, `urlsplit` and
 //! its netloc checks, `hostname`, `port`) and of `ipaddress` that
 //! `urlsplit` uses for a bracketed host. No DNS, network or app lookup.
@@ -7,9 +7,9 @@
 
 use std::sync::OnceLock;
 
-use freefall_pycompat::pattern::Flags;
-use freefall_pycompat::re::PyRe;
-use freefall_pycompat::text::{is_printable, is_space, lower, nfkc_has_url_delimiter, strip};
+use kARA AI_pycompat::pattern::Flags;
+use kARA AI_pycompat::re::PyRe;
+use kARA AI_pycompat::text::{is_printable, is_space, lower, nfkc_has_url_delimiter, strip};
 
 pub const REFUSED: &str = "open_scheme_refused: use an HTTP or HTTPS link or a mailto draft";
 pub const INVALID: &str = "open_invalid_url: check the address and encode spaces as %20";
@@ -349,8 +349,9 @@ mod tests {
     #[test]
     fn unquote_decodes_ascii_runs_and_replaces_bad_utf8() {
         assert_eq!(unquote("a%20b"), "a b");
-        assert_eq!(unquote("%C3%A9"), "é");
-        assert_eq!(unquote("%C3é%A9"), "\u{fffd}é\u{fffd}");
+        assert_eq!(unquote("%C3%A9"), "Ã©");
+        assert_eq!(unquote("%C3Ã©%A9"), "\u{fffd}Ã©\u{fffd}");
         assert_eq!(unquote("%zz%4"), "%zz%4");
     }
 }
+

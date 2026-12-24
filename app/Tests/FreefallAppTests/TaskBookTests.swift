@@ -1,7 +1,7 @@
-import Foundation
-import FreefallCore
+﻿import Foundation
+import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 private func step(_ id: String, _ line: String) -> Step {
     Step(id: id, line: line, text: line, status: .done)
@@ -132,3 +132,4 @@ private func step(_ id: String, _ line: String) -> Step {
     let back = try JSONDecoder().decode([TaskRecord].self, from: try #require(HistoryStore.encoded([record], session: "s")))
     #expect(back[0].title == title && !back[0].titleIsRedacted)
 }
+

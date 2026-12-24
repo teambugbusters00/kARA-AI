@@ -1,9 +1,9 @@
-import Combine
+﻿import Combine
 import CoreGraphics
 import Foundation
 import Testing
-@testable import FreefallClient
-@testable import FreefallCore
+@testable import kARA AIClient
+@testable import kARA AICore
 
 /// An approved pointer action runs as soon as its target checks out; the
 /// companion flies alongside instead of holding the action until it lands (#70).
@@ -264,3 +264,4 @@ import Testing
         }
     }
 }
+

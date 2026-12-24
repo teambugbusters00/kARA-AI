@@ -1,4 +1,4 @@
-//! Top-level windows and process identity, pure: the real backend reads the
+﻿//! Top-level windows and process identity, pure: the real backend reads the
 //! raw values with EnumWindows, GetWindowThreadProcessId, IsWindowVisible,
 //! IsIconic, DwmGetWindowAttribute (DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS),
 //! GetClassNameW, EnumChildWindows (Store app frames only) and the process
@@ -6,7 +6,7 @@
 //! time (GetProcessTimes); a process counts as alive only while a zero-timeout
 //! wait on its handle times out (win/probe.rs), never from its exit time.
 
-use freefall_client_core::privacy::{TargetBinding, WindowInfo, is_password_manager, visible_vaults};
+use kARA AI_client_core::privacy::{TargetBinding, WindowInfo, is_password_manager, visible_vaults};
 
 /// Which monitor streams a re-enumerated layout invalidates (#748), pure:
 /// a stream (keyed by -(display index + 1)) survives only when its monitor
@@ -300,7 +300,7 @@ const MAX_TITLE: usize = 60;
 /// [`find_target`] over the raw window list. When no window matches, the
 /// error lists the visible top-level windows that were considered (title,
 /// process file name, and why each does not count), so a user can report
-/// what Freefall saw (public #1240, #863). `title` reads a window's title
+/// what kARA AI saw (public #1240, #863). `title` reads a window's title
 /// (GetWindowTextW); it is only called on that failure path.
 pub fn find_target_in(
     raws: &[RawWindow],
@@ -360,13 +360,13 @@ fn considered(
             let t = title(w.hwnd);
             let mut shown: String = t.chars().take(MAX_TITLE).collect();
             if t.chars().count() > MAX_TITLE {
-                shown.push('…');
+                shown.push('â€¦');
             }
             format!("  {shown:?} {file} (pid {pid}): {state}")
         })
         .collect();
     if visible.len() > MAX_CONSIDERED {
-        lines.push(format!("  … and {} more", visible.len() - MAX_CONSIDERED));
+        lines.push(format!("  â€¦ and {} more", visible.len() - MAX_CONSIDERED));
     }
     lines
 }
@@ -688,7 +688,7 @@ mod tests {
         assert!(!e.contains("window 7"), "hidden windows are not listed: {e}");
         assert!(
             e.contains(&format!(
-                "  \"{}…\" (process not readable) (pid 77): process not readable",
+                "  \"{}â€¦\" (process not readable) (pid 77): process not readable",
                 "x".repeat(60)
             )),
             "{e}"
@@ -698,7 +698,7 @@ mod tests {
         let many: Vec<RawWindow> = (1..=50).map(|h| raw(h, 9, [0, 0, 1, 1])).collect();
         let e = find_target_in(&many, "Word", &start, &|_| None, &|_| String::new()).unwrap_err();
         assert_eq!(e.lines().count(), 1 + MAX_CONSIDERED + 1, "{e}");
-        assert!(e.ends_with("  … and 10 more"), "{e}");
+        assert!(e.ends_with("  â€¦ and 10 more"), "{e}");
         let e = find_target_in(&[], "Word", &start, &store_image, &title).unwrap_err();
         assert!(e.ends_with("No visible window was found at all"), "{e}");
     }
@@ -740,7 +740,7 @@ mod tests {
     #[test]
     fn finds_the_target_by_executable_name() {
         assert!(exe_matches(r"C:\Windows\System32\notepad.exe", "Notepad"));
-        assert!(exe_matches(r"C:\x\freefall-fixture.exe", "freefall-fixture.exe"));
+        assert!(exe_matches(r"C:\x\kARA AI-fixture.exe", "kARA AI-fixture.exe"));
         assert!(!exe_matches(r"C:\x\notepad++.exe", "notepad"));
         assert!(!exe_matches(r"C:\x\a.exe", ""));
         let a = TargetBinding { pid: 1, start_time: 5 };
@@ -951,3 +951,4 @@ mod layout_tests {
         assert_eq!(stale_monitor_keys(&old, &shorter), vec![-2]);
     }
 }
+

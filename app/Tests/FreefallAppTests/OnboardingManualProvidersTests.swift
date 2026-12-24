@@ -1,6 +1,6 @@
-import FreefallCore
+﻿import kARA AICore
 import Testing
-@testable import FreefallApp
+@testable import kARA AIApp
 
 /// Regression (#759): onboarding's Configure manually list was its own
 /// hard-coded copy and left out DeepSeek, so a built-in key provider could not
@@ -26,3 +26,4 @@ import Testing
         #expect(known.contains(choice.value), "\(choice.value) is not in BrainLaunch.providers")
     }
 }
+

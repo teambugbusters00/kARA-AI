@@ -1,12 +1,12 @@
-import Foundation
+﻿import Foundation
 import Testing
-@testable import FreefallCore
+@testable import kARA AICore
 
 /// Settings persistence, shortcut rules, microphone choice, answer text,
 /// disclosure and the memory file. No microphone, no registered hotkeys.
 @Suite struct CompanionTests {
     func freshDefaults() -> UserDefaults {
-        let name = "freefall.tests.\(UUID().uuidString)"
+        let name = "kARA AI.tests.\(UUID().uuidString)"
         let d = UserDefaults(suiteName: name)!
         d.removePersistentDomain(forName: name)
         return d
@@ -17,7 +17,7 @@ import Testing
     @Test func defaultsKeepTheCurrentBehaviour() {
         let s = CompanionSettings.load(from: freshDefaults())
         #expect(s.talk == Shortcut.defaultTalk)
-        #expect(s.talk.display == "⌃Space")
+        #expect(s.talk.display == "âŒƒSpace")
         #expect(s.stop == nil)  // Esc twice only
         #expect(s.microphoneUID == nil)  // system default
         #expect(s.memoryEnabled)
@@ -33,8 +33,8 @@ import Testing
         s.save(to: d)
         let back = CompanionSettings.load(from: d)
         #expect(back == s)
-        #expect(back.talk.display == "⌥⌘K")
-        #expect(back.stop?.display == "⌃⌥⌘.")
+        #expect(back.talk.display == "âŒ¥âŒ˜K")
+        #expect(back.stop?.display == "âŒƒâŒ¥âŒ˜.")
     }
 
     @Test func unreadableOrUnsafeSavedSettingsFallBack() {
@@ -65,7 +65,7 @@ import Testing
             #expect(c?.message.contains("macOS") == true, "\(combo)")
             #expect(!ShortcutRules.allowed(s))
         }
-        #expect(ShortcutRules.conflict(Shortcut("cmd+space")!)?.message == "⌘Space is used by macOS for Spotlight.")
+        #expect(ShortcutRules.conflict(Shortcut("cmd+space")!)?.message == "âŒ˜Space is used by macOS for Spotlight.")
     }
 
     @Test func escapeAndPlainKeysAreRefused() {
@@ -98,7 +98,7 @@ import Testing
         #expect(Shortcut("cmd+shift") == nil)  // no key
         #expect(Shortcut("a+b") == nil)  // two keys
         #expect(Shortcut.modifiers(fromFlags: 0x0004_0000 | 0x0010_0000) == [.control, .cmd])
-        #expect(Shortcut(keyCode: 200, modifiers: [.cmd]).display == "⌘Key 200")
+        #expect(Shortcut(keyCode: 200, modifiers: [.cmd]).display == "âŒ˜Key 200")
         #expect(Shortcut.defaultTalk.words == "Control and Space")
         #expect(Shortcut("cmd+option+k")!.words == "Option, Command and K")
     }
@@ -148,7 +148,7 @@ import Testing
         #expect(AnswerText.forInsert(String(repeating: "a", count: 5000))?.count == CommandParser.maxTypeChars)
         // Limits count Unicode scalars, like the brain's Python len(): a thumbs-up
         // with a skin tone is 1 Character but 2 scalars.
-        let thumb = "👍🏽"
+        let thumb = "ðŸ‘ðŸ½"
         #expect(thumb.count == 1 && thumb.unicodeScalars.count == 2)
         let emoji = try #require(AnswerText.forInsert(String(repeating: thumb, count: 1500)))  // 1500 Characters, 3000 scalars
         #expect(emoji.unicodeScalars.count == WireLimits.typeChars)
@@ -162,7 +162,7 @@ import Testing
     func scratchDir() -> URL {
         // Inside the package build folder, never /tmp.
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().appendingPathComponent(".build/test-scratch/\(UUID().uuidString)/.freefall")
+            .deletingLastPathComponent().appendingPathComponent(".build/test-scratch/\(UUID().uuidString)/.kARA AI")
         return root
     }
 
@@ -228,3 +228,4 @@ import Testing
         #expect(MemoryStore.statedPreference(in: "open Safari") == nil)
     }
 }
+

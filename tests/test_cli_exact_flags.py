@@ -1,10 +1,10 @@
-"""The CLI takes whole flag names only (public #63 follow-up): before,
+﻿"""The CLI takes whole flag names only (public #63 follow-up): before,
 argparse read `--yes` as --yes-live and `--no-c` as --no-confirm, so a short
 typed command could turn a new agent's checks off."""
 
 import pytest
 
-from freefall.cli import build_parser
+from kARA AI.cli import build_parser
 
 
 @pytest.mark.parametrize(
@@ -27,3 +27,4 @@ def test_a_flag_prefix_is_an_error(argv, capsys):
 def test_whole_flags_still_parse():
     args = build_parser().parse_args(["run", "--text", "x", "--live", "--yes-live", "--no-confirm"])
     assert args.live and args.yes_live and args.text == "x"
+
